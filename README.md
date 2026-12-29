@@ -12,9 +12,11 @@ A research companion to Jared Reser’s [Adaptive Neurodiversity](https://adapti
 
 Search **Profiles** by name, ID, research question or proposed attribute. Filter by group and profile type. In **Attributes**, browse the 12 domains, open a task and follow its links back to relevant profile questions. Press `/` to focus search and `Esc` to close a detail view.
 
-Select **Compare** on two profiles, or open the Compare tab for Autism and ADHD. Select a name to change it. The table shows which measures the questions propose. Unlisted measures have no implied value. Use **Copy link** to return to a pair and **Print** for a handout. The handout keeps research proposals and study excerpts on separate pages.
+Each profile includes a **working interpretation** of its research question and links to the papers it draws on. Open **How to test this** for a proposed follow-up. Try [sleep and sustained attention](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/profiles?detail=P022) or [imagery and spatial reasoning](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/profiles?detail=P009).
 
-When both profiles have study notes on a measure, you can read those notes side by side. Try [persistence in borderline traits and diagnosed BPD](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/compare/P020/P041?measure=A014). Check whether the tasks, populations and outcomes are comparable before drawing conclusions. A study on each profile alone cannot establish a difference between them.
+Select **Compare** on two profiles, or open the Compare tab for Autism and ADHD. Select a name to change it. Expand **Compare working interpretations** for an overview of both questions. The table shows which measures the questions propose. Unlisted measures have no implied value. Use **Copy link** to return to a pair and **Print** for a handout. The handout keeps research proposals and study excerpts on separate pages.
+
+When both profiles have study notes on a measure, you can read those notes side by side. Try [persistence in borderline traits and diagnosed BPD](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/compare/P020/P041?measure=A014&interpretations=open). A link preserves the selected measure and expanded interpretations. Expanding the interpretations also includes them and their proposed tests in the handout. Check whether the tasks, populations and outcomes are comparable before drawing conclusions. A study on each profile alone cannot establish a difference between them.
 
 **Evidence** connects each study note with a profile, an attribute, a published source and a limit on interpretation. Search by author, ID or term. Compare [two foraging tasks](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?profile=P002&attribute=A051) or follow the [threat response](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?topic=Threat+responses) and [Iterative Updating](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?topic=Iterative+Updating) topics across profiles. See the [readable index](EVIDENCE.md) on GitHub.
 
@@ -42,9 +44,9 @@ npm run dev
 
 For tests, install Chromium once with `npx playwright install chromium`, or point `CHROMIUM_PATH` at an existing executable. The test server uses port 4173 on the loopback interface.
 
-The React and TypeScript app reads all four CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
+The React and TypeScript app reads all five CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
 
-The sharing preview uses the public URL in `index.html`. If the site moves, change `og:image` there. Run `node tools/share-image.mjs` to render a new card after changing the artwork or catalog totals. This optional command uses the same Chromium installation as the tests.
+Printed comparisons and links copied from the standalone HTML point to the public site. If the site moves, change both `rel="canonical"` and `og:image` in `index.html`. Run `node tools/share-image.mjs` to render a new card after changing the artwork or catalog totals. This optional command uses the same Chromium installation as the tests.
 
 Search terms, filters and IDs can appear in the URL fragment of a copied link. The app uses local storage for the theme. It has no analytics, login or ratings service.
 
@@ -93,7 +95,7 @@ Each domain contains six attributes. Select a domain for definitions and example
 
 ## Working with the data
 
-The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. The [evidence.csv](data/evidence.csv) table connects these IDs to published findings. [Open questions](data/open_questions.csv) records a reason and suggested test for every proposed pairing without a study note. The [project brief](PROJECT_CONTEXT.md#study-notes) documents the selection process and limitations. Earlier ratings and the original application remain separate. The catalog cannot diagnose anyone or estimate an individual’s abilities.
+The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. The [evidence.csv](data/evidence.csv) table connects these IDs to published findings. [Working interpretations](data/interpretations.csv) links each research question to a synthesis, cited note IDs and a proposed test. [Open questions](data/open_questions.csv) records a reason and suggested test for every proposed pairing without a study note. The [project brief](PROJECT_CONTEXT.md#study-notes) documents the selection process and limitations. Earlier ratings and the original application remain separate. The catalog cannot diagnose anyone or estimate an individual’s abilities.
 
 The first 23 profile IDs and 48 attribute IDs match the earlier draft. Additional entries have `origin=added`. Profile questions link to attributes through the space-separated IDs in `focus_attributes`.
 

@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, ChevronDown, CirclePlus, Copy, Plus, Search, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Profile } from './catalog'
+import { publicLink } from './navigation'
 
 export function SearchBox({ value, set, placeholder, shortcut = false }: {
   value: string
@@ -62,24 +63,22 @@ export function ExternalLink({ href, children }: { href: string, children: React
 }
 
 export function CopyLink() {
-  return location.protocol === 'file:' ? null : <ClipboardButton/>
-}
-
-function ClipboardButton() {
+  const portable = import.meta.env.MODE === 'standalone'
   const [status, setStatus] = useState('')
   useEffect(() => {
     const timer = window.setTimeout(() => setStatus(''), 2500)
     return () => clearTimeout(timer)
   }, [status])
   async function copy() {
+    const url = portable ? publicLink(location.hash) : location.href
     try {
-      await navigator.clipboard.writeText(location.href)
+      await navigator.clipboard.writeText(url)
       setStatus('Link copied')
     } catch {
-      window.prompt('Copy this link', location.href)
+      window.prompt('Copy this link', url)
     }
   }
-  return <button className="action" onClick={copy} aria-live="polite">
+  return <button className="action" onClick={copy} aria-live="polite" title={portable ? 'Copy link to the public site' : undefined}>
     {status ? <Check size={16} /> : <Copy size={16} />}{status || 'Copy link'}
   </button>
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Download, FlaskConical, WifiOff } from 'lucide-react'
 import questionsUrl from '../data/open_questions.csv?url'
+import interpretationUrl from '../data/interpretations.csv?url'
 import profilesUrl from '../data/profiles.csv?url'
 import attributesUrl from '../data/attributes.csv?url'
 import { EvidenceDownloads } from './StudyNotes'
@@ -51,7 +52,7 @@ function Access() {
       window.removeEventListener('offline', update)
     }
   }, [])
-  if (standalone) return <p className="access">The catalog is included in this file. External references require internet access.</p>
+  if (standalone) return <p className="access">The catalog is included in this file. Copy link creates a public website link to the same view. External references require internet access.</p>
   return <p className="access">
     {ready && (online ? <CheckCircle2 size={17}/> : <WifiOff size={17}/>)}
     {ready
@@ -92,6 +93,7 @@ export function About() {
     <section>
       <h2>How to read the catalog</h2>
       <p><strong>Profiles can overlap.</strong> The seven groups include conditions, traits, states and research scenarios. A person may fit several descriptions or move between states. The drawings are decorative.</p>
+      <p><strong>Working interpretations address the original questions.</strong> Open a profile or expand the interpretations in Compare to see what the selected studies suggest, what remains uncertain and how to test the idea. The suggested tests are proposals.</p>
       <p><strong>Attributes describe what to measure.</strong> Each has a definition and an example task. The suggested links in Compare indicate what a research question asks about. An unlisted measure falls outside that question.</p>
       <p><strong>Study notes summarize selected papers.</strong> In the <a className="text-link" href="#/evidence">evidence library</a>, a direct match covers the profile and the attribute. A related study uses a different population, measure or setting. Both can report a difference, mixed results or no clear difference. These labels describe how closely a study fits the question.</p>
       <p><strong>Check the original paper.</strong> The AI-assisted notes draw on abstracts and selected full texts. They have not had independent expert review. Each note links to its source and describes a limitation. <a className="text-link" href="#/evidence?view=questions">Open questions</a> explain why some proposed measures still lack a study note.</p>
@@ -103,6 +105,7 @@ export function About() {
       <div className="downloads">
         <a className="action" download="profiles.csv" href={profilesUrl}><Download size={16}/>Profiles CSV</a>
         <a className="action" download="attributes.csv" href={attributesUrl}><Download size={16}/>Attributes CSV</a>
+        <a className="action" download="interpretations.csv" href={interpretationUrl}><Download size={16}/>Interpretations CSV</a>
         <EvidenceDownloads/>
         <a className="action" href={questionsUrl} download="open_questions.csv"><Download size={16}/>Open questions CSV</a>
       </div>

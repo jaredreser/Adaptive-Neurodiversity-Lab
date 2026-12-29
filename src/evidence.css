@@ -77,6 +77,18 @@
 .study-footer svg { color: var(--primary) }
 
 /* Detail windows and side-by-side excerpts use the same wording as the library. */
+.interpretation { min-width: 0; margin-top: 22px; padding-block: 20px; border-block: 1px solid var(--line) }
+.interpretation > h3 { margin-bottom: 9px; font-size: 18px; letter-spacing: -.025em; overflow-wrap: anywhere }
+.interpretation p { font-size: 15px; line-height: 1.55; text-wrap: pretty }
+.interpretation .caution { font-size: 13px }
+.citations { display: flex; gap: 8px 15px; margin: 12px 0 16px; flex-wrap: wrap }
+.citations a { font-size: 14px }
+.interpretation summary, .paired-interpretations > summary { color: var(--primary); cursor: pointer; font-weight: 510 }
+.interpretation summary { font-size: 15px }
+.interpretation details p { margin-top: 8px }
+.paired-interpretations { margin: -20px 0 36px }
+.paired-interpretations > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+.paired-interpretations .interpretation { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: 14px }
 .short-studies { margin-top: 26px; min-width: 0 }
 .short-studies h3 { font-size: 19px; margin-bottom: 10px }
 .short-studies .text-link { gap: 6px }
@@ -103,6 +115,8 @@
   .map-tools { grid-template-columns: 1fr 1fr 1fr; gap: 10px }
 }
 @media (max-width: 755px) {
+  .paired-interpretations { margin: -12px 0 26px; font-size: 15px }
+  .paired-interpretations > div { grid-template-columns: 1fr; gap: 0 }
   .evidence { padding-block: 34px }
   .evidence .section-title { gap: 8px }
   .evidence h1 { font-size: clamp(25px, 6.5vw, 36px); margin-top: 7px }

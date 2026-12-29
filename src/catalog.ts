@@ -27,10 +27,14 @@ export interface Profile extends ProfileRow {
   focus: Attribute[]
 }
 
-export function read<T extends { id: string }>(source: string) {
+export function parseCsv<T>(source: string) {
   const { data, errors } = Papa.parse<T>(source, { header: true, skipEmptyLines: true })
   if (errors.length) throw new Error(errors[0].message)
-  return data.sort((a, b) => a.id.localeCompare(b.id))
+  return data
+}
+
+export function read<T extends { id: string }>(source: string) {
+  return parseCsv<T>(source).sort((a, b) => a.id.localeCompare(b.id))
 }
 
 export const attributes = read<Attribute>(attributeCsv)

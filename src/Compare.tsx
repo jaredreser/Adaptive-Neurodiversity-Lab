@@ -1,4 +1,4 @@
-import { StudyNotes } from './StudyNotes'
+import { Interpretation, StudyNotes } from './StudyNotes'
 import { useState } from 'react'
 import { ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronRight, CircleHelp, Columns2, Plus, Printer, X } from 'lucide-react'
 import { accent, profileIndex, Signature } from './Artwork'
@@ -6,7 +6,7 @@ import { cell } from './evidence'
 import { attributes, profiles, matches, sourceName, type Profile } from './catalog'
 import { CopyLink, ExternalLink, SearchBox, type Selection } from './Controls'
 import { Modal, CloseButton } from './Detail'
-import { compareHref, openDetail, updateFilters } from './navigation'
+import { compareHref, openDetail, publicLink, updateFilters } from './navigation'
 
 export function Picker({ except, options, choose, close }: {
   except?: Profile, options?: Profile[], choose: (p: Profile) => void, close: () => void
@@ -81,7 +81,9 @@ export function Compare({ pair, params }: { pair: [Profile, Profile], params: UR
   const common = attributes.filter(item => cell(a, item).notes.length && cell(b, item).notes.length)
   const filter = params.get('measure')
   const measure = filter ? common.find(item => item.id === filter) : common.find(item => shared.includes(item))
-  const swapFilter = filter && (measure || filter === 'all') ? '?measure=' + filter : ''
+  const interpretations = params.get('interpretations') === 'open'
+  const view = { measure: filter === 'all' ? filter : measure?.id, interpretations }
+  const online = publicLink(compareHref(a, b, view))
   return <div className="wrap comparison-page">
     <div className="section-title">
       <div><div className="eyebrow"><Columns2 size={17}/>Side by side</div>
@@ -95,10 +97,19 @@ export function Compare({ pair, params }: { pair: [Profile, Profile], params: UR
     <div className="pair">
       <ComparisonCard key={a.id} profile={a} change={() => setChanging(a)}/>
       <ComparisonCard key={b.id} profile={b} change={() => setChanging(b)}/>
-      <a className="swap icon-btn" href={compareHref(b, a) + swapFilter} aria-label="Swap profiles" title="Swap profiles">
+      <a className="swap icon-btn" href={compareHref(b, a, view)} aria-label="Swap profiles" title="Swap profiles">
         <ArrowLeftRight size={17}/>
       </a>
     </div>
+    <details open={interpretations} className="paired-interpretations screen-only">
+      <summary onClick={event => {
+        event.preventDefault()
+        updateFilters({ interpretations: interpretations ? '' : 'open' })
+      }}>Compare working interpretations</summary>
+      <h2 className="print-only">Working interpretations</h2>
+      <p className="caution">These AI-assisted interpretations address each original question separately. They have not had independent expert review.</p>
+      <div>{pair.map(p => <Interpretation key={p.id} profile={p} pair/>)}</div>
+    </details>
     <section className="measures">
       <h2>Attributes to investigate</h2>
       <p>{shared.length
@@ -121,6 +132,7 @@ export function Compare({ pair, params }: { pair: [Profile, Profile], params: UR
         </tbody>
       </table>
       <p className="caution"><span className="screen-only">Select an attribute for its definition and example task. </span>Background sources provide context for the profiles. They do not establish comparative results.</p>
+      <a className="print-only print-link" href={online}>{online}</a>
     </section>
     <section className="paired-studies">
       <h2>Study notes{measure && <span className="print-only"> · {measure.name}</span>}</h2>
@@ -139,7 +151,7 @@ export function Compare({ pair, params }: { pair: [Profile, Profile], params: UR
     </section>
     {changing !== null && <Picker except={changing === a ? b : a} close={() => setChanging(null)}
       choose={p => {
-        location.hash = changing === a ? compareHref(p, b) : compareHref(a, p)
+        location.hash = changing === a ? compareHref(p, b, { interpretations }) : compareHref(a, p, { interpretations })
         setChanging(null)
       }}/>}
   </div>

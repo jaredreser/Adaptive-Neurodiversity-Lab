@@ -72,6 +72,12 @@ The map uses `direct` if any direct note exists. Otherwise it shows `related` if
 
 Before adding a note, identify the comparison population, task, outcome and result in the paper. Check how recruitment, medication, support, phase, age, selection variables and measurement overlap affect interpretation. Record conflicting findings separately and identify null results explicitly. Run `python tools/catalog.py --write` and `python tools/catalog.py`. The validator checks joins, IDs, source formats and citation consistency. Scientific interpretation still requires reading the source.
 
+### Working interpretations
+
+[Interpretations](data/interpretations.csv) links each original question to a concise synthesis and a possible next test. Use the profile ID as the unique key. The space-separated `note_ids` must all belong to that profile. The site and [profile index](PROFILES.md) cite each underlying article once, including when it informs multiple measures. A paper may inform only part of an interpretation. Distinguish across-study comparisons, associations within a sample and direct tests of the original question. Never use a group difference on one task to assign a person a trait.
+
+Keep interpretations separate from the source questions and observations. A synthesis is a reading of selected results. A `next_test` is an idea for how to reduce uncertainty. Neither is an independently reviewed clinical conclusion. When adding or amending a study note, check whether the interpretation, citation list or follow-up question should change. Run both catalog commands and review the generated text. The validator verifies the links, while review of the studies is needed to judge what they support.
+
 ### Unanswered proposals
 
 [Open questions](data/open_questions.csv) contains one row per original proposal without a study note. The stable key uses the numeric parts of the profile and attribute IDs, for example `G012-030`. Each row explains an inference to avoid (`reason`) and suggests an observation that could answer the question (`test`). The validator requires exactly one entry per uncovered proposal. On adding the first relevant paper for a pairing, move any remaining caveat into the study limitation and remove the corresponding open question. A related study can still leave the original question unanswered. Absence from this file does not indicate that a question is settled.
@@ -86,6 +92,6 @@ The [models](src/models.ts) use invented parameters. No equation consumes profil
 
 ## Catalog website
 
-The [website](README.md#interactive-site) reads the four CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
+The [website](README.md#interactive-site) reads the five CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
 
 Autism and ADHD illustrate a shared proposed measure, hyperfocus. Users can substitute any two distinct profiles. Compare separately offers measures with a study note for each profile. It defaults to the first shared proposal with notes on both sides, or shows up to two notes per profile if none qualify. A pair of papers does not establish a head-to-head difference. The site includes no profile ratings, estimates or rankings. Models of teams and clustering remain proposals.

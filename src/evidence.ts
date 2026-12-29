@@ -1,7 +1,8 @@
 import Papa from 'papaparse'
+import interpretationCsv from '../data/interpretations.csv?raw'
 import questionsCsv from '../data/open_questions.csv?raw'
 import csv from '../data/evidence.csv?raw'
-import { attributes, findAttribute, findProfile, normalize, profiles, read, type Attribute, type Profile } from './catalog'
+import { attributes, findAttribute, findProfile, normalize, parseCsv, profiles, read, type Attribute, type Profile } from './catalog'
 
 interface StudyRow {
   id: string
@@ -32,6 +33,25 @@ export const studies: Study[] = read<StudyRow>(csv).map(row => {
   ].join(' '))
   return { ...row, profile, attribute, searchText }
 })
+
+interface InterpretationRow {
+  profile_id: string
+  note_ids: string
+  interpretation: string
+  next_test: string
+}
+
+// Cite each paper once, even when a single paper contributes several measures.
+const byNote = new Map(studies.map(s => [s.id, s]))
+export const interpretations = new Map(parseCsv<InterpretationRow>(interpretationCsv).map(row => {
+  const citations = new Map<string, Study>()
+  for (const id of row.note_ids.split(' ')) {
+    const study = byNote.get(id)
+    if (!study || study.profile_id !== row.profile_id) throw new Error('Invalid study link ' + id)
+    citations.set(study.source_url, study)
+  }
+  return [row.profile_id, { ...row, sources: [...citations.values()] }]
+}))
 
 interface QuestionRow {
   id: string
@@ -87,6 +107,8 @@ export function cell(p: Profile, a: Attribute) {
     proposed ? 'proposed' : 'unreviewed'
   return { notes, proposed, fit } as const
 }
+
+export const proposals = profiles.flatMap(p => p.focus.map(a => cell(p, a)))
 
 export function coverageCsv() {
   const rows = profiles.flatMap(p => attributes.map(a => {

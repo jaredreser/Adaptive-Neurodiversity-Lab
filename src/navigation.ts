@@ -11,6 +11,11 @@ export const pages = {
 }
 export type Page = keyof typeof pages
 
+export function publicLink(fragment: string) {
+  const root = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href
+  return (root || location.href.split('#')[0]) + fragment
+}
+
 function route(hash = location.hash) {
   const [path, query] = hash.slice(2).split('?')
   const [page, left, right] = path.split('/')
@@ -37,8 +42,11 @@ export function useRoute() {
   return useMemo(() => route(hash), [hash])
 }
 
-export function compareHref(a: Profile, b: Profile) {
-  return `#/compare/${a.id}/${b.id}`
+export function compareHref(a: Profile, b: Profile, options?: { measure?: string | null, interpretations?: boolean }) {
+  const params = new URLSearchParams()
+  if (options?.measure) params.set('measure', options.measure)
+  if (options?.interpretations) params.set('interpretations', 'open')
+  return `#/compare/${a.id}/${b.id}` + (params.size ? '?' + params : '')
 }
 
 function updatedHash(changes: Record<string, string>) {

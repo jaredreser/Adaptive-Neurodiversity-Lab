@@ -41,7 +41,7 @@ def anchor(label):
     return label.lower().replace(",", "").replace(" ", "-")
 
 
-def render(ps, attrs):
+def render(ps, attrs, interpretations):
     lookup = {a["id"]: a for a in attrs}
     collections = groups(ps, "group")
     domains = groups(attrs, "domain")
@@ -54,7 +54,10 @@ def render(ps, attrs):
              "Background links introduce the topic and may cover a narrower population. "
              "The linked attributes are starting points for a test. They carry no implied score.", "",
              "P001–P023 retain the original names. P024–P050 extend the catalog. "
-             "Rows can overlap. A person may match several descriptions or move between states.", ""]
+             "Rows can overlap. A person may match several descriptions or move between states.", "",
+             "Each [working interpretation](data/interpretations.csv) draws on selected papers. "
+             "These AI-assisted readings have not had independent expert review. Check the linked sources "
+             "and the limitations in [Study notes](EVIDENCE.md). The suggested tests are proposals.", ""]
     lines.extend(f"- [{name}](#{anchor(name)}) ({len(rows)})" for name, rows in collections.items())
     for name, rows in collections.items():
         lines += ["", "## " + name, ""]
@@ -68,9 +71,14 @@ def render(ps, attrs):
             for key in ids:
                 a = lookup[key]
                 links.append(f"[{key} {a['name']}](ATTRIBUTES.md#{anchor(a['domain'])})")
+            reading, citations = interpretations[p["id"]]
             lines += [f"### {p['id']} · {p['name']}", "",
                       f"**{p['kind']}.** {p['scope']} [Background]({p['background_url']})", "",
-                      f"*{p['research_question']}*", "", " · ".join(links), ""]
+                      f"*{p['research_question']}*", "", " · ".join(links), "",
+                      "**Working interpretation**", "", reading["interpretation"], "",
+                      " · ".join(f"[{s['first_author']} ({s['year']})]({s['source_url']})"
+                                 for s in citations), "",
+                      "**How to test this**", "", reading["next_test"], ""]
     profiles = "\n".join(lines).rstrip() + "\n"
     lines = ["# 72 attributes", "",
              "[Overview](README.md) · [50 profiles](PROFILES.md) · [Study notes](EVIDENCE.md) · [CSV](data/attributes.csv)", "",
@@ -154,18 +162,43 @@ def validate_questions(questions, notes, ps):
     require(not remaining, f"Add a test or study note for the uncovered proposals {sorted(remaining)}")
 
 
-def render_evidence(ps, attrs):
-    notes = read(ROOT / "data" / "evidence.csv")
+def validate_interpretations(ps, notes):
+    """Keep each synthesis traceable to its profile's study notes."""
+    source = {n["id"]: n for n in notes}
+    expected = {p["id"] for p in ps}
+    result = {}
+    for r in read(ROOT / "data" / "interpretations.csv"):
+        require(list(r) == ["profile_id", "note_ids", "interpretation", "next_test"] and
+                all(v and v == v.strip() and not re.search(r"[\r\n|]", v) and v[0] not in "=+-@"
+                    for v in r.values()), "Malformed working interpretation")
+        pid = r["profile_id"]
+        require(pid in expected and pid not in result, f"Unknown or duplicate interpretation for {pid}")
+        ids = r["note_ids"].split(" ")
+        require(len(ids) == len(set(ids)) and
+                all(key in source and source[key]["profile_id"] == pid for key in ids),
+                f"Check study note IDs for {pid}")
+        citations = {source[key]["source_url"]: source[key] for key in ids}
+        result[pid] = (r, list(citations.values()))
+    require(expected == result.keys(), f"Missing interpretations for {expected - result.keys()}")
+    return result
+
+
+def render_evidence(ps, attrs, notes):
     papers, pairs = validate_evidence(notes, ps, attrs)
     questions = read(ROOT / "data" / "open_questions.csv")
     validate_questions(questions, notes, ps)
     by_profile = groups(notes, "profile_id")
     lookup = {a["id"]: a for a in attrs}
+    proposed = {(p["id"], a) for p in ps for a in p["focus_attributes"].split()}
+    direct = len(proposed & {(s["profile_id"], s["attribute_id"]) for s in notes if s["fit"] == "direct"})
+    related = len(proposed) - direct - len(questions)
     lines = ["# Study notes", "",
              "[Overview](README.md) · [Profiles](PROFILES.md) · [Attributes](ATTRIBUTES.md) · "
              "[CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)", "",
              f"{len(notes)} notes from {papers} papers cover {pairs} of {len(ps)*len(attrs):,} pairings "
              f"across {len(by_profile)} profiles. Multiple notes can refer to the same paper.", "",
+             f"Of the {len(proposed)} pairings in the original questions, {direct} have a direct match, "
+             f"{related} have related studies only and {len(questions)} have no study note here yet.", "",
              "A **direct match** studies the profile and measure. A **related study** differs in population, "
              "task or setting. Either can report mixed results or no clear difference. These labels describe "
              "scope. They cannot establish evidence quality or predict an individual’s behavior.", "",
@@ -230,8 +263,10 @@ def main():
     options = parser.parse_args()
     ps = load("profiles", "P", 50, 23)
     attrs = load("attributes", "A", 72, 48)
-    views = render(ps, attrs)
-    views["EVIDENCE.md"] = render_evidence(ps, attrs)
+    notes = read(ROOT / "data" / "evidence.csv")
+    evidence = render_evidence(ps, attrs, notes)
+    views = render(ps, attrs, validate_interpretations(ps, notes))
+    views["EVIDENCE.md"] = evidence
     if options.original:
         check_original(options.original, ps, attrs)
     for filename, contents in views.items():

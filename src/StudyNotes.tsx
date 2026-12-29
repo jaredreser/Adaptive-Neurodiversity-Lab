@@ -2,7 +2,7 @@ import { BookOpen, Circle, CircleDot, Download, Minus, Diamond } from 'lucide-re
 import evidenceUrl from '../data/evidence.csv?url'
 import type { Attribute, Profile } from './catalog'
 import { ExternalLink } from './Controls'
-import { coverageCsv, fitLabels, notesFor, openQuestions, studyHref, type Study } from './evidence'
+import { coverageCsv, fitLabels, interpretations, notesFor, openQuestions, studyHref, type Study } from './evidence'
 
 const symbols = { direct: CircleDot, related: Diamond, proposed: Circle, unreviewed: Minus }
 
@@ -43,6 +43,24 @@ export function Reference({ study: s, compact }: { study: Study, compact?: boole
     <span>{s.design}</span>
     {!compact && <cite>{s.title}</cite>}
   </div>
+}
+
+export function Interpretation({ profile, pair = false }: { profile: Profile, pair?: boolean }) {
+  const reading = interpretations.get(profile.id)
+  if (!reading) return null
+  return <section className="interpretation" data-profile={profile.id}>
+    <h3>{pair ? profile.name : 'Working interpretation'}</h3>
+    <p>{reading.interpretation}</p>
+    <div className="citations">
+      {reading.sources.map(s =>
+        <ExternalLink key={s.source_url} href={s.source_url}>{s.first_author} ({s.year})</ExternalLink>)}
+    </div>
+    <details>
+      <summary>How to test this</summary>
+      <p>{reading.next_test}</p>
+    </details>
+    {!pair && <p className="caution">AI-assisted reading of selected papers. No independent expert review.</p>}
+  </section>
 }
 
 export function StudyNotes({ entry, pair = false, measure }: {

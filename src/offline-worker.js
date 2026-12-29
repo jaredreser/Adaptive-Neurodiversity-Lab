@@ -31,6 +31,14 @@ self.addEventListener('fetch', event => {
   const key = url.href === scope ? new URL('index.html', scope).href : url.href
   if (!assets.has(key)) return
   event.respondWith((async () => {
+    // Get the current HTML on return visits, even before the next worker activates.
+    // Keep the last complete release together for slow or offline connections.
+    if (request.mode === 'navigate') {
+      try {
+        const response = await fetch(request, { cache: 'no-cache', signal: AbortSignal.timeout(3000) })
+        if (response.ok) return response
+      } catch { /* Use the precached page. */ }
+    }
     const cache = await caches.open(cacheName)
     return (await cache.match(key)) || fetch(request)
   })())

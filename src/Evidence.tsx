@@ -3,7 +3,7 @@ import { BookOpen, BookOpenText, CircleHelp, Download, ChartNoAxesCombined, Flas
 import questionsUrl from '../data/open_questions.csv?url'
 import { attributes, domains, findAttribute, findProfile, groups, normalize, profiles } from './catalog'
 import { CopyLink, SearchBox, Select } from './Controls'
-import { cell, fitLabels, openQuestions, pairCount, papers, studies, studyHref, topics, total, type Study } from './evidence'
+import { cell, fitLabels, openQuestions, pairCount, papers, proposals, studies, studyHref, topics, total, type Study } from './evidence'
 import { openDetail, updateFilters } from './navigation'
 import { EvidenceDownloads, Finding, Match, Reference } from './StudyNotes'
 
@@ -50,9 +50,10 @@ function Proposal({ question }: { question: typeof openQuestions[number] }) {
 }
 
 function OpenQuestions() {
-  const proposedCount = profiles.reduce((n, p) => n + p.focus.length, 0)
+  const direct = proposals.filter(p => p.fit === 'direct').length
+  const related = proposals.filter(p => p.fit === 'related').length
   return <div className="questions">
-    <p>The catalog proposes {proposedCount} profile and attribute pairings. These {openQuestions.length} have no study note here yet. We explain what remains uncertain and suggest how to test it. Published studies may exist beyond our reading list.</p>
+    <p>Of the {proposals.length} pairings proposed in the original research questions, <strong>{direct} have a direct match</strong> and <strong>{related} have related studies only</strong>. The remaining {openQuestions.length} have no study note here yet. Published studies may exist beyond this collection.</p>
     {openQuestions.map(q => <article className="study" key={q.id}>
       <div className="note-heading">
         <Match fit="proposed"/>

@@ -2,7 +2,9 @@
 
 [Overview](README.md) · [Profiles](PROFILES.md) · [Attributes](ATTRIBUTES.md) · [CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)
 
-168 notes from 155 papers cover 158 of 3,600 pairings across 50 profiles. Multiple notes can refer to the same paper.
+177 notes from 161 papers cover 164 of 3,600 pairings across 50 profiles. Multiple notes can refer to the same paper.
+
+Of the 102 pairings in the original questions, 36 have a direct match, 61 have related studies only and 5 have no study note here yet.
 
 A **direct match** studies the profile and measure. A **related study** differs in population, task or setting. Either can report mixed results or no clear difference. These labels describe scope. They cannot establish evidence quality or predict an individual’s behavior.
 
@@ -266,6 +268,16 @@ In a study of 28 children with ADHD and 28 comparison children, both groups were
 
 [Event-, Time- and Activity-Based Prospective Memory in Children with ADHD](https://pubmed.ncbi.nlm.nih.gov/31760762/)
 
+#### A008 · Hyperfocus · E002-12
+
+**Related study** · Association study · Hupfeld (2019)
+
+Across two samples of 251 and 372 adults, those with more ADHD symptoms reported more frequent hyperfocus during schoolwork, hobbies and screen use.
+
+**Limit** This comparison used symptom levels across adults with and without ADHD. A relationship across symptom scores can coexist with little difference between two diagnostic groups. The questionnaire did not measure attention during the activities.
+
+[Living "in the zone": hyperfocus in adult ADHD](https://pubmed.ncbi.nlm.nih.gov/30267329/)
+
 ### P003 · AuDHD
 
 #### A008 · Hyperfocus · E003-01
@@ -373,6 +385,26 @@ After two weeks of finger-tapping practice, children with developmental coordina
 **Limit** All 59 children had at least one of the two conditions. The study leaves open how much a second task would affect performance compared with peers without either condition.
 
 [Procedural learning and automatization process in children with developmental coordination disorder and/or developmental dyslexia](https://pubmed.ncbi.nlm.nih.gov/26241333/)
+
+#### A013 · Working memory capacity · E006-03
+
+**Direct match** · Systematic review · Lachambre (2021)
+
+In a review of 41 studies on attention and executive function, children with developmental coordination disorder had more difficulty with working memory tasks on average. Co-occurring conditions appeared to contribute to differences on verbal tasks.
+
+**Limit** Tasks varied in language and movement demands. Working memory scores alone cannot tell us how well a child remembers a specific movement sequence after practice.
+
+[Attentional and executive functions in children and adolescents with developmental coordination disorder and the influence of comorbid disorders: A systematic review of the literature](https://pubmed.ncbi.nlm.nih.gov/34086687/)
+
+#### A045 · Inhibition · E006-04
+
+**Related study** · Systematic review · Lachambre (2021)
+
+A review of 41 studies of attention and executive function in children and adolescents with developmental coordination disorder identified difficulties with inhibitory control.
+
+**Limit** Inhibitory control includes more than stopping a planned movement. The review covered several executive functions, and the tasks and co-occurring conditions varied.
+
+[Attentional and executive functions in children and adolescents with developmental coordination disorder and the influence of comorbid disorders: A systematic review of the literature](https://pubmed.ncbi.nlm.nih.gov/34086687/)
 
 ### P007 · Tourette syndrome
 
@@ -630,6 +662,16 @@ Ten people who experience colors for musical pitch classes named the ink color o
 
 [Automaticity of pitch class-color synesthesia as revealed by a Stroop-like effect](https://pubmed.ncbi.nlm.nih.gov/30978617/)
 
+#### A003 · Tactile sensitivity · E008-04
+
+**Related study** · Group comparison · Banissy (2009)
+
+Participants whose synesthesia involved touch showed greater tactile sensitivity on sensory tests. For participants whose synesthesia involved color, the researchers found greater sensitivity to color.
+
+**Limit** The finding depended on which sensation accompanied a cue. Performance on a sensory test leaves open how strongly someone feels ordinary contact in daily life.
+
+[Enhanced sensory perception in synaesthesia](https://pubmed.ncbi.nlm.nih.gov/19533108/)
+
 ### P009 · Aphantasia
 
 #### A023 · Spatial reasoning · E009-01
@@ -727,6 +769,26 @@ Among 105 university students doing a paper-folding test, those with higher sens
 **Limit** Participants reported strain, but speed and accuracy did not change in parallel. The catalog asks about interference with activities, which a subjective rating alone cannot establish.
 
 [The impact of noise exposure, time pressure, and cognitive load on objective task performance and subjective sensory overload and fatigue](https://pubmed.ncbi.nlm.nih.gov/39868545/)
+
+#### A001 · Visual discrimination · E023-03
+
+**Related study** · Association study · Gerstenberg (2012)
+
+Among 89 psychology students, higher sensory processing sensitivity scores went with better performance on a visual search task. Students with higher scores also reported more stress after the task.
+
+**Limit** The study concerned one visual task in students. It cannot establish better detection across the senses or show whether someone distinguishes similar tones in quiet.
+
+[Sensory-processing sensitivity predicts performance on a visual search task followed by an increase in perceived stress](https://doi.org/10.1016/j.paid.2012.04.019)
+
+#### A068 · Stress reactivity · E023-04
+
+**Related study** · Association study · Gerstenberg (2012)
+
+In a visual search study of 89 students, participants with higher sensory processing sensitivity scores reported more stress after the task, alongside better task performance.
+
+**Limit** Stress was self-reported. A difference in stress after a task does not by itself establish a larger change from each participant’s baseline, or that better performance caused stress.
+
+[Sensory-processing sensitivity predicts performance on a visual search task followed by an increase in perceived stress](https://doi.org/10.1016/j.paid.2012.04.019)
 
 ## Anxiety, stress and sleep
 
@@ -1060,6 +1122,16 @@ On a task offering possible monetary rewards, people with depressive symptoms be
 
 [Motivational deficits in effort-based decision making in individuals with subsyndromal depression, first-episode and remitted depression patients](https://pubmed.ncbi.nlm.nih.gov/25262638/)
 
+#### A070 · Effort conservation · E015-03
+
+**Related study** · Systematic review · Horne (2021)
+
+A review of 43 articles linked depression and reduced pleasure to less willingness to work for rewards. The relationship was more consistent for physical effort than mental effort.
+
+**Limit** The review covered depression broadly. The results depended on how researchers measured effort and cannot isolate how hard someone finds the first step of an activity.
+
+[Depression and the willingness to expend cognitive and physical effort for rewards: A systematic review](https://pubmed.ncbi.nlm.nih.gov/34274800/)
+
 ### P016 · Hypomanic traits
 
 #### A040 · Ambition · E016-01
@@ -1123,6 +1195,16 @@ In a study of 38 unmedicated inpatients with severe major depression and 38 matc
 **Limit** The study did not isolate the effect of anhedonia. Time to begin an assigned movement tells us little about initiating a personally chosen activity without a prompt.
 
 [Differential patterns of psychomotor functioning in unmedicated melancholic and nonmelancholic depressed patients](https://pubmed.ncbi.nlm.nih.gov/15203295/)
+
+#### A070 · Effort conservation · E032-06
+
+**Related study** · Systematic review · Horne (2021)
+
+Across a review of 43 articles on depression and anhedonia, reduced pleasure was associated with less willingness to work for rewards. Evidence was more consistent for physical than mental work.
+
+**Limit** The studies varied in how they measured motivation. A choice to expend less effort cannot establish a difference in metabolism or how much pleasure an individual experienced.
+
+[Depression and the willingness to expend cognitive and physical effort for rewards: A systematic review](https://pubmed.ncbi.nlm.nih.gov/34274800/)
 
 ### P033 · Bipolar disorder between episodes
 
@@ -1531,6 +1613,16 @@ In a verbal memory study, 47 participants with borderline personality disorder p
 **Limit** The study compared interference conditions. It did not vary the number of updates or measure how long a prior cue affected later judgments.
 
 [Emotion-induced memory dysfunction in borderline personality disorder](https://pubmed.ncbi.nlm.nih.gov/19894145/)
+
+#### A058 · Rejection expectancy · E041-05
+
+**Related study** · Meta-analysis · Cavicchioli (2020)
+
+A review of 39 studies reported a large difference in expectations of rejection between groups with and without borderline personality disorder across several situations.
+
+**Limit** The studies used a range of situations and measures. The review does not tell us the probability someone assigns to rejection after a particular ambiguous message or whether the expectation proves accurate.
+
+[Rejection sensitivity in borderline personality disorder and the cognitive-affective personality system: A meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/31478717/)
 
 ### P042 · Grandiose narcissistic traits
 

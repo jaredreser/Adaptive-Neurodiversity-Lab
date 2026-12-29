@@ -1,4 +1,4 @@
-import { StudyNotes } from './StudyNotes'
+import { Interpretation, StudyNotes } from './StudyNotes'
 import { ArrowLeft, ChevronRight, CircleHelp, FlaskConical, Layers, X } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { accent, profileIndex, Signature } from './Artwork'
@@ -54,6 +54,7 @@ function ProfileInfo({ p, selection }: { p: Profile, selection: Selection }) {
           <ChevronRight size={18}/>
         </button>)}
       </div>
+      <Interpretation profile={p}/>
       <StudyNotes entry={p}/>
       <h3>Background reading</h3>
       <ExternalLink href={p.background_url}>{sourceName(p)}</ExternalLink>

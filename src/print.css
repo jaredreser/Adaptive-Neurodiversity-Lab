@@ -12,7 +12,7 @@
   main { min-height: 0 }
   .wrap { width: 100%; max-width: none }
   header, footer, .skip, .tray, .actions, .swap, .comparison svg, .hero-art, .toolbar, .card-bottom { display: none }
-  .comparison-page { padding: 0; font-size: 10pt }
+  .comparison-page { display: flex; flex-direction: column; padding: 0; font-size: 10pt }
   .comparison-page::before { content: 'Adaptive Neurodiversity Lab'; display: block; color: var(--primary); margin: 0 0 4pt; font-weight: 600 }
   .comparison-page .eyebrow { display: none }
   .comparison-page h1 { margin: 0; font-size: 20pt }
@@ -40,10 +40,23 @@
   .measures svg { display: none }
   .linked span { position: static; clip-path: none }
   .measures .caution { font-size: 8pt }
+  .print-link { margin-top: 6pt; display: block; font-size: 8pt; color: var(--primary); overflow-wrap: anywhere }
   .card { break-inside: avoid; padding-bottom: 10pt }
 }
 @media print {
   .paired-studies { break-before: page; margin-top: 0 }
+  .paired-interpretations[open] { display: block; order: 1; margin: 16pt 0 0; break-inside: avoid }
+  .paired-interpretations > summary, .paired-interpretations svg { display: none }
+  .paired-interpretations > h2, .paired-studies h2 { font-size: 15pt }
+  .paired-interpretations > p { margin-top: 5pt }
+  .paired-interpretations > div { gap: 12pt; grid-template-columns: 1fr 1fr }
+  .paired-interpretations .interpretation { margin-top: 7pt; padding: 8pt; border-radius: 7pt }
+  .interpretation > h3 { font-size: 11pt; margin-bottom: 5pt }
+  .interpretation .citations { margin-block: 6pt; gap: 3pt 9pt }
+  .interpretation .citations a { font-size: 8pt }
+  .interpretation details::details-content { content-visibility: visible }
+  .interpretation details summary { font-size: 9pt; list-style: none }
+  .interpretation details p { margin-top: 3pt }
   .paired-studies .study-pair { display: block }
   .paired-studies .short-studies { border: 0; margin-top: 12pt; padding: 0 }
   .paired-studies .short-studies > a, .reference svg, .evidence-tabs, .topics, .map-tools, .downloads { display: none }

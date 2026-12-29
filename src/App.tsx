@@ -64,7 +64,9 @@ export function App() {
   const [selected, setSelected] = useState<Profile[]>([])
   const [lastComparison, setLastComparison] = useState('#/compare')
   const [picking, setPicking] = useState<{ first: Profile, compare: boolean }>()
-  const currentPair = compareHref(...pair)
+  const currentPair = compareHref(...pair, {
+    measure: params.get('measure'), interpretations: params.get('interpretations') === 'open',
+  })
   const [replacement, setReplacement] = useState<Profile>()
   const selection = {
     selected,

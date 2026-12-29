@@ -115,7 +115,7 @@ test('the production site and all CSVs work offline', async ({page, context}) =>
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByText(/Reading the offline catalog/)).toBeVisible()
-  for (const file of ['profiles.csv', 'attributes.csv', 'evidence.csv', 'open_questions.csv']) {
+  for (const file of ['profiles.csv', 'attributes.csv', 'evidence.csv', 'open_questions.csv', 'interpretations.csv']) {
     const download = page.waitForEvent('download')
     await page.locator('a[download="' + file + '"]').click()
     const path = await (await download).path()
@@ -132,6 +132,27 @@ test('the production site and all CSVs work offline', async ({page, context}) =>
   await page.getByRole('navigation').getByText('Profiles').click()
   await expect(page.locator('article')).toHaveCount(50)
   await expect.poll(() => page.locator('.hero-art img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+})
+
+test('a return visit prefers the public page and preserves the complete offline copy', async ({page, context}) => {
+  await page.goto('/#/about')
+  await expect(page.getByText(/ready for offline use/)).toBeVisible()
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  // Simulate a previous release in this test's private browser context.
+  await page.evaluate(async () => {
+    const cache = await caches.open((await caches.keys()).find(id => id.startsWith('adaptive-neurodiversity:'))!)
+    const key = new URL('index.html', document.baseURI)
+    const cached = (await cache.match(key))!
+    const html = (await cached.text()).replace('<html lang="en">', '<html lang="en" data-earlier-version="yes">')
+    await cache.put(key, new Response(html, {headers:{'content-type':'text/html; charset=utf-8'}}))
+  })
+  await page.reload()
+  await expect(page.locator('h1')).toHaveText('About the lab')
+  await expect(page.locator('html')).not.toHaveAttribute('data-earlier-version', 'yes')
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-earlier-version','yes')
+  await expect(page.getByText(/Reading the offline catalog/)).toBeVisible()
 })
 
 test('narrow screens support selection and long clinical labels', async ({page}) => {
@@ -191,6 +212,12 @@ test('a downloaded HTML copy is usable offline without any other files', async (
   await page.keyboard.press('Escape')
   await page.getByRole('navigation').getByText('Compare').click()
   await expect(page.locator('.comparison')).toHaveCount(2)
+  const shared = page.waitForEvent('dialog')
+  const copy = page.getByRole('button',{ name: 'Copy link' }).click()
+  const dialog = await shared
+  expect(dialog.defaultValue()).toBe('https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/compare')
+  await dialog.dismiss()
+  await copy
   await page.getByRole('navigation').getByText('Evidence').click()
   await page.getByRole('searchbox').fill('Barack')
   await expect(page.locator('.study').first()).toContainText('Foraging efficiency')

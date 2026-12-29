@@ -10,6 +10,7 @@ function records(path: string) {
 const sources = records('data/evidence.csv')
 const profiles = records('data/profiles.csv')
 const attributes = records('data/attributes.csv')
+const interpretations = records('data/interpretations.csv')
 
 function coverage(p: typeof profiles[number], a: typeof attributes[number]) {
   const notes = sources.filter(s => s.profile_id === p.id && s.attribute_id === a.id)
@@ -44,6 +45,61 @@ test('every study preserves the cited finding, limits, design and paper, includi
   await expect(page.getByRole('status')).toContainText('3 notes from 1 paper')
 })
 
+test('all working interpretations show the correct profile, follow-up test and deduplicated sources', async ({page}) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({width: 320, height: 720})
+  await page.emulateMedia({reducedMotion: 'reduce'})
+  await page.goto('/#/profiles')
+  await expect(page.locator('.profile')).toHaveCount(profiles.length)
+  for (const item of interpretations) {
+    await page.goto('/#/profiles?q=' + item.profile_id + '&detail=' + item.profile_id)
+    const reading = page.locator('dialog .interpretation')
+    await expect(reading).toHaveAttribute('data-profile', item.profile_id)
+    await expect(reading.locator(':scope > p').first()).toHaveText(item.interpretation)
+    const urls = item.note_ids.split(' ').map(id => sources.find(s => s.id === id)!.source_url)
+    expect(await reading.locator('.citations a').evaluateAll(links => links.map(a => a.getAttribute('href'))))
+      .toEqual([...new Set(urls)])
+    await reading.locator('summary').click()
+    await expect(reading.locator('details p')).toHaveText(item.next_test)
+    expect(await page.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
+})
+
+test('paired interpretations follow their profiles when swapped, changed and reopened', async ({page}) => {
+  await page.setViewportSize({width: 375, height: 820})
+  await page.goto('/#/compare/P020/P041?measure=A014')
+  const pair = page.locator('.paired-interpretations')
+  await pair.getByText('Compare working interpretations').click()
+  await expect(page).toHaveURL(/measure=A014&interpretations=open$/)
+  await expect(page.locator('.print-link')).toHaveAttribute('href',
+    'https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/compare/P020/P041?measure=A014&interpretations=open')
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.print-link')).toBeVisible()
+  await expect(pair.getByText('Working interpretations', {exact: true})).toBeVisible()
+  await page.emulateMedia({ media: 'screen' })
+  await expect(pair.locator('h3')).toHaveText(['Borderline traits', 'Borderline personality disorder'])
+  await page.getByRole('link', {name: 'Swap profiles'}).click()
+  await expect(pair.locator('h3')).toHaveText(['Borderline personality disorder', 'Borderline traits'])
+  await expect(pair.locator('.interpretation').first()).toContainText('ambiguous faces')
+  await page.getByRole('button', {name: /Change profile, currently P020/}).click()
+  await page.getByRole('dialog').getByRole('searchbox').fill('P002')
+  await page.getByRole('dialog').locator('.related button').click()
+  await expect(page).toHaveURL(/compare\/P041\/P002\?interpretations=open$/)
+  await page.reload()
+  await expect(pair.locator('.interpretation').first()).toBeVisible()
+  await page.getByRole('navigation').getByText('About').click()
+  await page.getByRole('navigation').getByText('Compare').click()
+  await expect(pair.locator('.interpretation').last()).toBeVisible()
+  await expect(pair.locator('h3')).toHaveText(['Borderline personality disorder', 'ADHD'])
+  await expect(pair.locator('.interpretation').last()).toContainText('repetitive attention tests')
+  const citations = pair.locator('.interpretation').last()
+  await expect(citations.getByRole('link', {name: 'Groen (2020)'})).toHaveAttribute('href','https://pubmed.ncbi.nlm.nih.gov/33126147/')
+  await expect(citations.getByRole('link', {name: 'Hupfeld (2019)'})).toHaveAttribute('href','https://pubmed.ncbi.nlm.nih.gov/30267329/')
+  await pair.locator('summary').first().press('Enter')
+  await expect(pair.locator('.interpretation').first()).toBeHidden()
+  await expect(page).toHaveURL(/compare\/P041\/P002$/)
+})
+
 test('paired readings, proposal-only cells and no-study filters stay distinct', async ({ page }) => {
   await page.goto('/#/evidence?view=map&domain=Ecological+decisions')
   await page.getByRole('link', { name: /^ADHD · Foraging efficiency/ }).click()
@@ -62,6 +118,12 @@ test('paired readings, proposal-only cells and no-study filters stay distinct', 
   await expect(page.locator('.gap-test')).toContainText('Proposed test')
   await page.getByRole('link', { name: 'All open questions' }).click()
   await expect(page.locator('.questions article')).toHaveCount(records('data/open_questions.csv').length)
+  const proposed = profiles.flatMap(p => attributes.filter(a => p.focus_attributes.split(' ').includes(a.id))
+    .map(a => coverage(p, a)))
+  await expect(page.locator('.questions strong')).toHaveText([
+    proposed.filter(r => r.coverage === 'direct').length + ' have a direct match',
+    proposed.filter(r => r.coverage === 'related').length + ' have related studies only',
+  ])
   await page.getByRole('link', {name: 'Study notes', exact: true}).click()
   await page.getByRole('searchbox').fill('no such match')
   await expect(page.getByText('No matching study notes')).toBeVisible()
