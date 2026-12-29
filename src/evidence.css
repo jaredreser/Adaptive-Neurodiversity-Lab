@@ -2,19 +2,22 @@
 .evidence .section-title { margin-bottom: 15px; align-items: end }
 .evidence h1 { font-size: clamp(36px, 4vw, 52px); margin-top: 12px }
 .library-intro, .map-intro { max-width: 800px; text-wrap: pretty }
+.methods { max-width: 800px; margin-top: 10px; font-size: 15px }
+.methods summary { color: var(--primary); font-weight: 510; cursor: pointer }
+.methods p { margin-top: 10px; font-size: inherit }
 .evidence strong, .finding strong { color: var(--text); font-weight: 570 }
 .evidence-tabs { display: flex; align-items: center; gap: 30px; margin: 23px 0 21px; border-bottom: 1px solid var(--line) }
 .evidence-tabs a { display: flex; align-items: center; gap: 8px; height: 50px; color: var(--copy); font-weight: 530; border-bottom: 2px solid transparent }
 .evidence-tabs a[aria-current] { color: var(--primary); border-color: var(--primary) }
 .evidence-tabs a:hover { color: var(--text) }
-.topics, .topics button, .map-caption, .map-caption label, .map-key, .match, .study-footer h2, .reference {
+.topics, .topics button, .study-choices, .study-choices button, .map-caption, .map-caption label, .map-key, .match, .study-footer h2, .reference {
   display: flex; align-items: center; gap: 8px;
 }
-.topics { flex-wrap: wrap; margin: 18px 0; color: var(--muted); font-size: 14px }
+.topics, .study-choices { flex-wrap: wrap; margin: 18px 0; color: var(--muted); font-size: 14px }
 .topics span { margin-right: 5px }
-.topics button { color: var(--copy); border-radius: 18px; border: 1px solid var(--line); padding: 7px 13px }
-.topics button:hover { color: var(--text); border-color: var(--edge) }
-.topics [aria-pressed=true] { color: var(--primary); border-color: var(--primary); background: var(--mint-bg) }
+.topics button, .study-choices button { color: var(--copy); border-radius: 18px; border: 1px solid var(--line); padding: 7px 13px }
+.topics button:hover, .study-choices button:hover { color: var(--text); border-color: var(--edge) }
+.topics [aria-pressed=true], .study-choices [aria-pressed=true] { color: var(--primary); border-color: var(--primary); background: var(--mint-bg) }
 .study-tools { display: grid; grid-template-columns: minmax(290px, 2.1fr) 1fr 1fr minmax(167px, .85fr) }
 .study-tools .select, .map-tools .select { width: auto }
 .study-list { border-top: 1px solid var(--line) }
@@ -83,7 +86,8 @@
 .short-study .reference { margin-top: 12px }
 .paired-studies { margin-top: 44px }
 .paired-studies > p { margin-top: 12px }
-.paired-studies > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
+.study-choices { margin-bottom: 0 }
+.paired-studies .study-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
 .paired-studies .short-studies { background: var(--panel); border-radius: 14px; border: 1px solid var(--line); padding: 22px }
 .paired-studies .short-studies h3 { font-size: 22px; overflow-wrap: anywhere }
 .paired-studies .finding p { font-size: 15px }
@@ -117,7 +121,7 @@
   .coverage { font-size: 13px }
   .coverage thead button { padding: 11px 6px; hyphens: auto }
   .study h2 button + button { font-size: 15px }
-  .paired-studies > div { grid-template-columns: 1fr; gap: 0 }
+  .paired-studies .study-pair { grid-template-columns: 1fr; gap: 0 }
   .paired-studies .short-studies { padding: 17px }
   .study-tools .select { padding-inline: 10px; gap: 6px }
   .study-tools .select svg:first-child { display: none }
@@ -138,4 +142,23 @@
   .topics button { padding-inline: 8px }
   .evidence-tabs { font-size: 14px; gap: 17px }
   .evidence-tabs a { gap: 5px }
+}
+
+.questions > p { max-width: 780px; text-wrap: pretty; margin-bottom: 22px }
+.questions .study { grid-template-columns: 25% 1fr auto; align-items: start }
+.questions > .action { margin-top: 24px }
+.proposal p:first-child { color: var(--text) }
+.proposal h3 { font-size: 15px; color: var(--primary); font-weight: 550; margin-block: 17px 6px; display: flex; align-items: center; gap: 7px; letter-spacing: 0 }
+.unresolved-link { display: block; margin-top: 18px; text-align: left }
+.gap-test { padding-block: 20px; border-top: 1px solid var(--line) }
+.gap-test h2 { margin-bottom: 12px }
+.gap-test p { max-width: 790px }
+.gap-test .text-link { margin-top: 18px }
+@media (max-width: 1000px) {
+  .questions .study { grid-template-columns: 29% 1fr }
+  .questions .study > a { justify-content: start }
+}
+@media (max-width: 540px) {
+  .evidence-tabs a svg { display: none }
+  .evidence-tabs { gap: 6px; justify-content: space-between; font-size: clamp(12px, 3.4vw, 15px) }
 }

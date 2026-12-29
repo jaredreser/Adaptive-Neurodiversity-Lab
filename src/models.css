@@ -1,0 +1,103 @@
+.models {
+  --second: #c6a6ff;
+  max-width: 1140px;
+  padding-block: 44px 72px;
+}
+[data-theme=light] .models { --second: #6b3eb2 }
+.models .section-title { align-items: end; margin-bottom: 12px }
+.models h1 { font-size: clamp(36px, 4vw, 52px); margin-top: 12px }
+.models .evidence-tabs { margin-bottom: 30px }
+.model-main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 5%; align-items: center }
+.parameters h2 { font-size: clamp(24px, 2.25vw, 32px) }
+.parameters p { margin: 12px 0 24px; text-wrap: pretty }
+.sliders { display: grid; gap: 17px; margin-bottom: 18px }
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; line-height: 1.45; font-variant-numeric: tabular-nums }
+.slider label { font-weight: 490 }
+.slider strong { color: var(--primary); font-weight: 590 }
+.slider input { grid-column: 1 / -1; margin: 0; width: 100%; height: 35px; cursor: pointer; accent-color: var(--primary) }
+.slider small { font-size: 13px; color: var(--muted) }
+.slider small:last-child { text-align: right }
+.plot {
+  background: var(--panel); border: 1px solid var(--line); padding: 26px 29px;
+  border-radius: 16px; color: var(--copy); font-size: 14px; font-variant-numeric: tabular-nums;
+}
+.plot figcaption { color: var(--text); font-size: 17px; font-weight: 550; letter-spacing: -.015em }
+.plot-lines { position: relative; height: clamp(195px, 16vw, 250px); margin: 31px 14px 32px 45px }
+.plot-lines svg { width: 100%; height: 100%; overflow: visible; position: absolute }
+.plot-lines polyline { stroke: var(--primary); stroke-width: 3; stroke-linejoin: round }
+.plot-lines polyline + polyline { stroke: var(--second); stroke-dasharray: 7 5 }
+.guide { position: absolute; width: 100%; height: 1px; background: var(--edge) }
+.guide span, .axis-point { position: absolute; color: var(--muted); font-size: 13px }
+.guide span { right: calc(100% + 12px); top: 0; transform: translateY(-50%) }
+.axis-point { top: calc(100% + 8px); transform: translateX(-50%) }
+.axis-label { text-align: center; font-weight: 490 }
+.cursor { position: absolute; height: 100%; border-left: 1px dashed var(--copy) }
+.line-0 { --series: var(--primary); --radius: 50%; --angle: 0deg }
+.line-1 { --series: var(--second); --radius: 1px; --angle: 45deg }
+.pin, .predictions i {
+  display: inline-block; width: 12px; height: 12px; background: var(--series); border-radius: var(--radius);
+  transform: rotate(var(--angle)); flex-shrink: 0;
+}
+.pin { position: absolute; transform: translate(-50%,50%) rotate(var(--angle)); box-shadow: 0 0 0 2px var(--panel) }
+.pin.line-0 { height: 19px; width: 19px }
+.pin.line-1 { height: 10px; width: 10px }
+.predictions {
+  border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-top: 20px; padding-top: 19px;
+}
+.predictions div { display: flex; flex-direction: column; justify-content: space-between; gap: 5px }
+.predictions span { display: flex; gap: 10px; align-items: center }
+.predictions i { width: 9px; height: 9px }
+.predictions strong { font-size: clamp(17px, 1.6vw, 23px); font-weight: 570; letter-spacing: -.025em; color: var(--series) }
+.model-reading { margin-top: 37px; padding-top: 28px; border-top: 1px solid var(--line) }
+.model-reading h2 { font-size: 23px; display: flex; align-items: center; gap: 9px; margin-bottom: 10px }
+.model-reading h2 svg { color: var(--primary) }
+.model-reading p { max-width: 805px; line-height: 1.65 }
+.model-reading details { padding-block: 18px 28px }
+.model-reading summary { color: var(--primary); font-size: 15px; font-weight: 500; cursor: pointer }
+.model-reading details p { margin-top: 12px }
+.reading-links { display: flex; gap: 15px 32px; flex-wrap: wrap }
+.reading-links a { font-size: 15px }
+.alarm-counts { border-collapse: collapse; margin-top: 15px; width: min(100%, 720px); font-size: 15px }
+.alarm-counts caption { text-align: left; font-weight: 540; margin-bottom: 8px }
+.alarm-counts th { font-weight: 520 }
+.alarm-counts tr > * { padding: 10px; border-bottom: 1px solid var(--edge); text-align: right }
+.alarm-counts thead tr { background: var(--surface); color: var(--copy) }
+.alarm-counts tr > *:first-child { text-align: left; width: 43% }
+
+@media(max-width: 900px) {
+  .model-main { gap: 3%; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) }
+  .plot { padding: 20px }
+  .predictions { gap: 14px }
+  .predictions span { gap: 7px }
+}
+@media(max-width: 755px) {
+  .models { padding-block: 30px 52px }
+  .models h1 { font-size: clamp(25px, 6vw, 36px); margin-top: 6px }
+  .models .section-title { gap: 6px }
+  .models .section-title .action { font-size: 13px; padding-inline: 10px; min-height: 36px }
+  .models .evidence-tabs { gap: 12px; margin-bottom: 20px; justify-content: space-between }
+  .model-main { grid-template-columns: minmax(0,1fr); gap: 20px }
+  .model-reading { margin-top: 26px; padding-top: 22px }
+  .models p { font-size: 15px }
+  .parameters p { margin-block: 10px 15px }
+  .sliders { gap: 12px; margin-bottom: 10px }
+  .slider input { height: 32px }
+  .plot { display: flex; flex-direction: column }
+  .plot figcaption { order: -2 }
+  .predictions { order: -1; margin: 14px 0 0; padding: 0 0 14px; border-top: 0; border-bottom: 1px solid var(--line) }
+  .plot-lines { height: 175px }
+}
+@media(max-width: 520px) {
+  .models .action svg, .models .evidence-tabs svg { display: none }
+  .models .evidence-tabs { font-size: clamp(12px, 3.45vw, 15px); gap: 6px }
+  .models h1 { font-size: clamp(22px, 6vw, 30px) }
+  .plot { padding: 16px 14px }
+  .plot-lines { margin-left: 38px; margin-right: 10px }
+  .plot figcaption { font-size: 16px }
+  .predictions span { font-size: 13px; gap: 6px }
+  .predictions strong { font-size: 16px }
+  .alarm-counts { font-size: 13px }
+  .alarm-counts tr > * { padding: 9px 5px }
+  .slider { font-size: 15px }
+}

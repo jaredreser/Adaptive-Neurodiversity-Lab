@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Download, FlaskConical, WifiOff } from 'lucide-react'
+import questionsUrl from '../data/open_questions.csv?url'
 import profilesUrl from '../data/profiles.csv?url'
 import attributesUrl from '../data/attributes.csv?url'
 import { EvidenceDownloads } from './StudyNotes'
@@ -80,10 +81,20 @@ export function About() {
       </details>)}
     </section>
     <section>
+      <h2>Try a model</h2>
+      <p>Change one assumption at a time. These examples use invented values to explore a hypothesis. No parameter comes from an individual or a clinical group.</p>
+      <div className="resources">
+        <a className="text-link" href="#/models?case=foraging">Patch foraging</a>
+        <a className="text-link" href="#/models?case=threat">Threat detection</a>
+        <a className="text-link" href="#/models?case=updating">Memory updating</a>
+      </div>
+    </section>
+    <section>
       <h2>How to read the catalog</h2>
       <p><strong>Profiles can overlap.</strong> The seven groups include conditions, traits, states and research scenarios. A person may fit several descriptions or move between states. The drawings are decorative.</p>
       <p><strong>Attributes describe what to measure.</strong> Each has a definition and an example task. The suggested links in Compare indicate what a research question asks about. An unlisted measure falls outside that question.</p>
       <p><strong>Study notes summarize selected papers.</strong> In the <a className="text-link" href="#/evidence">evidence library</a>, a direct match covers the profile and the attribute. A related study uses a different population, measure or setting. Both can report a difference, mixed results or no clear difference. These labels describe how closely a study fits the question.</p>
+      <p><strong>Check the original paper.</strong> The AI-assisted notes draw on abstracts and selected full texts. They have not had independent expert review. Each note links to its source and describes a limitation. <a className="text-link" href="#/evidence?view=questions">Open questions</a> explain why some proposed measures still lack a study note.</p>
       <p><strong>No scores or rankings.</strong> This collection is selective. It cannot establish scientific consensus, diagnose anyone or estimate an individual’s abilities. Several notes can come from the same paper, and reviews can cover some of the same participants as individual studies.</p>
     </section>
     <section>
@@ -93,6 +104,7 @@ export function About() {
         <a className="action" download="profiles.csv" href={profilesUrl}><Download size={16}/>Profiles CSV</a>
         <a className="action" download="attributes.csv" href={attributesUrl}><Download size={16}/>Attributes CSV</a>
         <EvidenceDownloads/>
+        <a className="action" href={questionsUrl} download="open_questions.csv"><Download size={16}/>Open questions CSV</a>
       </div>
       <Access/>
       <div className="resources">

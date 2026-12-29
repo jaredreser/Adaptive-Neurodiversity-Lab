@@ -44,7 +44,7 @@
 }
 @media print {
   .paired-studies { break-before: page; margin-top: 0 }
-  .paired-studies > div { display: block }
+  .paired-studies .study-pair { display: block }
   .paired-studies .short-studies { border: 0; margin-top: 12pt; padding: 0 }
   .paired-studies .short-studies > a, .reference svg, .evidence-tabs, .topics, .map-tools, .downloads { display: none }
   .short-study { break-inside: avoid; margin-top: 6pt; padding-top: 6pt }

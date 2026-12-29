@@ -1,8 +1,9 @@
 import { useRef } from 'react'
-import { BookOpen, BookOpenText, ChartNoAxesCombined, FlaskConical, Grid3X3, Layers, Library, SearchX, Users, X } from 'lucide-react'
+import { BookOpen, BookOpenText, CircleHelp, Download, ChartNoAxesCombined, FlaskConical, Grid3X3, Layers, Library, SearchX, Users, X } from 'lucide-react'
+import questionsUrl from '../data/open_questions.csv?url'
 import { attributes, domains, findAttribute, findProfile, groups, normalize, profiles } from './catalog'
 import { CopyLink, SearchBox, Select } from './Controls'
-import { cell, fitLabels, pairCount, papers, studies, studyHref, topics, total, type Study } from './evidence'
+import { cell, fitLabels, openQuestions, pairCount, papers, studies, studyHref, topics, total, type Study } from './evidence'
 import { openDetail, updateFilters } from './navigation'
 import { EvidenceDownloads, Finding, Match, Reference } from './StudyNotes'
 
@@ -21,6 +22,8 @@ function Topics({ params }: Params) {
       onClick={() => updateFilters({ topic: current === t ? '' : t.name, domain: '', attribute: '' })}>
       {t.name}{current === t && <X size={14}/>}
     </button>)}
+    {current && <a className="text-link" href={'#/models?case=' + current.model}>
+      <FlaskConical size={16}/>Try the model</a>}
   </div>
 }
 
@@ -38,11 +41,39 @@ function StudyEntry({ study: s }: { study: Study }) {
   </article>
 }
 
+function Proposal({ question }: { question: typeof openQuestions[number] }) {
+  return <div className="proposal">
+    <p>{question.reason}</p>
+    <h3><FlaskConical size={17}/>Proposed test</h3>
+    <p>{question.test}</p>
+  </div>
+}
+
+function OpenQuestions() {
+  const proposedCount = profiles.reduce((n, p) => n + p.focus.length, 0)
+  return <div className="questions">
+    <p>The catalog proposes {proposedCount} profile and attribute pairings. These {openQuestions.length} have no study note here yet. We explain what remains uncertain and suggest how to test it. Published studies may exist beyond our reading list.</p>
+    {openQuestions.map(q => <article className="study" key={q.id}>
+      <div className="note-heading">
+        <Match fit="proposed"/>
+        <h2>
+          <button onClick={() => openDetail(q.profile.id)}>{q.profile.name}</button>
+          <button onClick={() => openDetail(q.attribute.id)}>{q.attribute.name}</button>
+        </h2>
+      </div>
+      <Proposal question={q}/>
+      <a className="text-link" href={studyHref(q.profile, q.attribute)}>Open this question</a>
+    </article>)}
+    <a className="action" href={questionsUrl} download="open_questions.csv"><Download size={16}/>Open questions CSV</a>
+  </div>
+}
+
 function LibraryView({ params }: Params) {
   const toolbar = useRef<HTMLDivElement>(null)
   const profile = findProfile(params.get('profile') || '')
   const attribute = findAttribute(params.get('attribute') || '')
   const topic = topicFor(params)
+  const gap = openQuestions.find(q => q.profile === profile && q.attribute === attribute)
   const query = params.get('q') || ''
   const words = normalize(query).split(' ')
   const fit = params.get('fit')
@@ -87,7 +118,12 @@ function LibraryView({ params }: Params) {
           : 'The original question does not list this measure.'} Open the attribute for a suggested task.</p>
       </div>
     </details>}
-    {notes.length ? <div className="study-list">{notes.map(s => <StudyEntry key={s.id} study={s}/>)}</div> :
+    {gap && <section className="gap-test">
+      <h2>Open question</h2>
+      <Proposal question={gap}/>
+      <a className="text-link" href="#/evidence?view=questions">All open questions</a>
+    </section>}
+    {gap ? null : notes.length ? <div className="study-list">{notes.map(s => <StudyEntry key={s.id} study={s}/>)}</div> :
       <div className="empty">
         <SearchX size={32}/>
         <h2>No matching study notes</h2>
@@ -160,6 +196,7 @@ function MapView({ params }: Params) {
 
 export function Evidence({ params }: Params) {
   const map = params.get('view') === 'map'
+  const questions = params.get('view') === 'questions'
   const topic = topicFor(params)
   const suffix = topic ? 'topic=' + encodeURIComponent(topic.name) : ''
   return <div className="wrap evidence">
@@ -169,17 +206,24 @@ export function Evidence({ params }: Params) {
       <div className="actions"><CopyLink/></div>
     </div>
     <p className="library-intro">A <strong>direct match</strong> studies the profile and measure. A <strong>related study</strong> differs in population, task or setting. Either can find a difference, mixed results or no clear difference.</p>
+    <details className="methods">
+      <summary>How we selected and summarized studies</summary>
+      <p>We looked for papers on the catalog’s proposed measures and related tasks. The AI-assisted notes draw on abstracts and selected full texts. They have not had independent expert review. Check the linked paper before citing a result.</p>
+      <p>This is a selective reading list. A match describes scope. It does not grade study quality or predict individual behavior. Multiple notes can draw on one paper.</p>
+    </details>
     <div className="evidence-tabs">
-      <a aria-current={map ? undefined : 'page'} href={'#/evidence' + (suffix ? '?' + suffix : '')}>
+      <a aria-current={map || questions ? undefined : 'page'} href={'#/evidence' + (suffix ? '?' + suffix : '')}>
         <BookOpenText size={18}/>Study notes</a>
       <a aria-current={map ? 'page' : undefined} href={'#/evidence?view=map' + (suffix ? '&' + suffix : '')}>
         <Grid3X3 size={17}/>Evidence map</a>
+      <a aria-current={questions ? 'page' : undefined} href="#/evidence?view=questions">
+        <CircleHelp size={17}/>Open questions</a>
     </div>
     {map && <p className="map-intro">Study notes cover <strong>{pairCount} of {total.toLocaleString('en-US')} pairings</strong>. Proposals identify questions to test. A dash marks a gap in this collection.</p>}
-    {map ? <MapView params={params}/> : <LibraryView params={params}/>}
+    {questions ? <OpenQuestions/> : map ? <MapView params={params}/> : <LibraryView params={params}/>}
     <div className="study-footer">
       <h2><BookOpen size={21}/>Data and methods</h2>
-      <p>We selected papers to illustrate the catalog’s questions. The collection leaves much of the literature unreviewed. A match describes scope. It does not grade study quality or predict individual behavior. Multiple notes can draw on one paper.</p>
+      <p>See <a className="text-link" href="#/about">About the lab</a> for the scope of the review, study limitations and all data files. Check the original sources before using these AI-assisted summaries.</p>
       <div className="downloads"><EvidenceDownloads/></div>
       <p>Both downloads include the full collection regardless of filters. The map preserves proposals and all study IDs separately.</p>
     </div>

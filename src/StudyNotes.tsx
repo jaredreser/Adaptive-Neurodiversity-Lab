@@ -2,7 +2,7 @@ import { BookOpen, Circle, CircleDot, Download, Minus, Diamond } from 'lucide-re
 import evidenceUrl from '../data/evidence.csv?url'
 import type { Attribute, Profile } from './catalog'
 import { ExternalLink } from './Controls'
-import { coverageCsv, fitLabels, notesFor, studyHref, type Study } from './evidence'
+import { coverageCsv, fitLabels, notesFor, openQuestions, studyHref, type Study } from './evidence'
 
 const symbols = { direct: CircleDot, related: Diamond, proposed: Circle, unreviewed: Minus }
 
@@ -45,10 +45,14 @@ export function Reference({ study: s, compact }: { study: Study, compact?: boole
   </div>
 }
 
-export function StudyNotes({ entry, pair = false }: { entry: Profile | Attribute, pair?: boolean }) {
+export function StudyNotes({ entry, pair = false, measure }: {
+  entry: Profile | Attribute, pair?: boolean, measure?: Attribute,
+}) {
   const isProfile = 'focus' in entry
   const href = isProfile ? studyHref(entry) : studyHref(undefined, entry)
-  const notes = notesFor(entry)
+  const all = notesFor(entry)
+  const unresolved = openQuestions.filter(q => q.profile === entry || q.attribute === entry)
+  const notes = measure ? all.filter(s => s.attribute === measure) : all.slice(0, 2)
   if (!notes.length) return <section className="short-studies">
     <h3>Study notes</h3>
     <p>No study note for this {isProfile ? 'profile' : 'attribute'} yet. A gap in this collection leaves the question open.</p>
@@ -56,9 +60,9 @@ export function StudyNotes({ entry, pair = false }: { entry: Profile | Attribute
   return <section className="short-studies">
     <h3>{pair ? entry.name : 'Study notes'}</h3>
     <a className="text-link" href={href}><BookOpen size={16}/>
-      {notes.length === 1 ? 'Read study note' : 'See all ' + notes.length + ' study notes'}</a>
+      {all.length === 1 ? 'Read study note' : 'See all ' + all.length + ' study notes'}</a>
     {!pair && <p className="caution">A direct match covers the profile and measure. Related studies differ in their sample or task. Neither label rates the strength of the evidence.</p>}
-    {notes.slice(0, 2).map(s =>
+    {notes.map(s =>
       <div key={s.id} className="short-study">
         <div className="note-heading">
           <h4>{isProfile ? s.attribute.name : s.profile.name}</h4>
@@ -67,5 +71,8 @@ export function StudyNotes({ entry, pair = false }: { entry: Profile | Attribute
         <Finding study={s} />
         <Reference study={s} compact/>
       </div>)}
+    {unresolved.map(q => <a key={q.id} className="unresolved-link text-link" href={studyHref(q.profile, q.attribute)}>
+      Open question · {isProfile ? q.attribute.name : q.profile.name}
+    </a>)}
   </section>
 }

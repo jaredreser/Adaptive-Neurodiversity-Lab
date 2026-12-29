@@ -2,10 +2,11 @@ import { StudyNotes } from './StudyNotes'
 import { useState } from 'react'
 import { ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronRight, CircleHelp, Columns2, Plus, Printer, X } from 'lucide-react'
 import { accent, profileIndex, Signature } from './Artwork'
-import { profiles, matches, sourceName, type Profile } from './catalog'
+import { cell } from './evidence'
+import { attributes, profiles, matches, sourceName, type Profile } from './catalog'
 import { CopyLink, ExternalLink, SearchBox, type Selection } from './Controls'
 import { Modal, CloseButton } from './Detail'
-import { compareHref, openDetail } from './navigation'
+import { compareHref, openDetail, updateFilters } from './navigation'
 
 export function Picker({ except, options, choose, close }: {
   except?: Profile, options?: Profile[], choose: (p: Profile) => void, close: () => void
@@ -70,12 +71,17 @@ function ComparisonCard({ profile: p, change }: { profile: Profile, change: () =
   </article>
 }
 
-export function Compare({ pair }: { pair: [Profile, Profile] }) {
+export function Compare({ pair, params }: { pair: [Profile, Profile], params: URLSearchParams }) {
   const [changing, setChanging] = useState<Profile | null>(null)
   const [a, b] = pair
   const focus = [...new Set([...a.focus, ...b.focus])]
   const shared = focus.filter(item => a.focus.includes(item) && b.focus.includes(item))
   const measures = [...shared, ...focus.filter(item => !shared.includes(item))]
+  // Evidence overlap and overlap between the original questions are independent.
+  const common = attributes.filter(item => cell(a, item).notes.length && cell(b, item).notes.length)
+  const filter = params.get('measure')
+  const measure = filter ? common.find(item => item.id === filter) : common.find(item => shared.includes(item))
+  const swapFilter = filter && (measure || filter === 'all') ? '?measure=' + filter : ''
   return <div className="wrap comparison-page">
     <div className="section-title">
       <div><div className="eyebrow"><Columns2 size={17}/>Side by side</div>
@@ -89,7 +95,7 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
     <div className="pair">
       <ComparisonCard key={a.id} profile={a} change={() => setChanging(a)}/>
       <ComparisonCard key={b.id} profile={b} change={() => setChanging(b)}/>
-      <a className="swap icon-btn" href={compareHref(b, a)} aria-label="Swap profiles" title="Swap profiles">
+      <a className="swap icon-btn" href={compareHref(b, a) + swapFilter} aria-label="Swap profiles" title="Swap profiles">
         <ArrowLeftRight size={17}/>
       </a>
     </div>
@@ -117,9 +123,19 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
       <p className="caution"><span className="screen-only">Select an attribute for its definition and example task. </span>Background sources provide context for the profiles. They do not establish comparative results.</p>
     </section>
     <section className="paired-studies">
-      <h2>Study notes</h2>
+      <h2>Study notes{measure && <span className="print-only"> · {measure.name}</span>}</h2>
       <p>These papers may use different tasks or populations. Reading them side by side cannot establish a difference between the two profiles. Direct matches cover the profile and measure. Related studies differ in sample or task.</p>
-      <div>{pair.map(p => <StudyNotes key={p.id} entry={p} pair/>)}</div>
+      {common.length > 0 ?
+        <div className="study-choices screen-only" role="group" aria-label="Compare study notes by shared measure">
+          <span>Show</span>
+          <button aria-pressed={!measure} onClick={() => updateFilters({ measure: 'all' })}>Selected notes</button>
+          {common.map(item => <button key={item.id} aria-label={'Compare notes on ' + item.name}
+            aria-pressed={measure === item} onClick={() => updateFilters({ measure: item.id })}>
+            {item.name}
+          </button>)}
+        </div> :
+        <p className="caution">There is no measure with a study note for both profiles yet. These excerpts cover different questions.</p>}
+      <div className="study-pair">{pair.map(p => <StudyNotes key={p.id} entry={p} pair measure={measure}/>)}</div>
     </section>
     {changing !== null && <Picker except={changing === a ? b : a} close={() => setChanging(null)}
       choose={p => {

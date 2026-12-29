@@ -7,6 +7,7 @@ import { Detail } from './Detail'
 import { Compare, Tray, Picker } from './Compare'
 import mark from './mark.svg'
 import { LightMode } from './Artwork'
+import { Models } from './Models'
 import { Evidence } from './Evidence'
 import { About } from './About'
 
@@ -106,7 +107,8 @@ export function App() {
       choosePartner={selected.length === 1 ? () => setPicking({ first: selected[0], compare: true }) : undefined} />
     <main id="main" tabIndex={-1}>
       {page === 'about' ? <About/> :
-        page === 'compare' ? <Compare pair={pair} /> :
+        page === 'compare' ? <Compare pair={pair} params={params} /> :
+        page === 'models' ? <Models params={params}/> :
         page === 'evidence' ? <Evidence params={params}/> :
         <Catalog isProfiles={page === 'profiles'} params={params} selection={selection}/>}
     </main>

@@ -115,7 +115,7 @@ test('the production site and all CSVs work offline', async ({page, context}) =>
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByText(/Reading the offline catalog/)).toBeVisible()
-  for (const file of ['profiles.csv', 'attributes.csv', 'evidence.csv']) {
+  for (const file of ['profiles.csv', 'attributes.csv', 'evidence.csv', 'open_questions.csv']) {
     const download = page.waitForEvent('download')
     await page.locator('a[download="' + file + '"]').click()
     const path = await (await download).path()
@@ -159,7 +159,7 @@ for (const theme of ['dark', 'light']) {
   test('accessibility checks in ' + theme + ' mode', async ({page}) => {
     test.setTimeout(60_000)
     await page.addInitScript(theme => localStorage.setItem('anl-theme', theme), theme)
-    for (const route of ['profiles', 'attributes', 'profiles?detail=P041', 'compare/P001/P002', 'evidence?topic=Threat+responses', 'evidence?view=map', 'about']) {
+    for (const route of ['profiles', 'attributes', 'profiles?detail=P041', 'compare/P001/P002', 'evidence?topic=Threat+responses', 'evidence?view=map', 'evidence?view=questions', 'models?case=threat', 'models?case=updating', 'about']) {
       await page.goto('/#/' + route)
       await expect(page.locator('h1')).toBeVisible()
       const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()

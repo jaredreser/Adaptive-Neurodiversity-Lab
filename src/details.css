@@ -135,7 +135,9 @@ html:has(.tray) { scroll-padding-bottom: 104px }
   .comparison { padding: 0 13px 16px; border-radius: 12px }
   .choose { flex-direction: column; align-items: flex-start; position: relative; gap: 4px; padding: 16px 0 13px }
   .choose .signature { width: 55px }
-  .choose > svg { position: absolute; right: 0; top: 28px }
+  .comparison + .comparison .signature { margin-left: 12px }
+  .choose > svg { position: absolute; right: 12px; top: 33px }
+  .swap { top: 23px; width: 40px; height: 40px }
   .choose b { font-size: 18px }
   .choose .code { font-size: 11px }
   .comp-context { padding: 14px 0 0 }
@@ -144,7 +146,7 @@ html:has(.tray) { scroll-padding-bottom: 104px }
   .comparison p:not(.family) { font-size: 14px; line-height: 1.5 }
   .question { margin-top: 14px; padding: 14px 0 }
   .question h3 { font-size: 13px; line-height: 1.3 }
-  .question svg, .swap { display: none }
+  .question svg { display: none }
   .measures h2 { font-size: 22px }
   .measures table { font-size: 13px }
   .measures th, .measures td { padding: 14px 9px; font-size: 13px }

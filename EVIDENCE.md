@@ -2,11 +2,15 @@
 
 [Overview](README.md) · [Profiles](PROFILES.md) · [Attributes](ATTRIBUTES.md) · [CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)
 
-102 notes from 92 papers cover 98 of 3,600 pairings across 50 profiles. Multiple notes can refer to the same paper.
+168 notes from 155 papers cover 158 of 3,600 pairings across 50 profiles. Multiple notes can refer to the same paper.
 
 A **direct match** studies the profile and measure. A **related study** differs in population, task or setting. Either can report mixed results or no clear difference. These labels describe scope. They cannot establish evidence quality or predict an individual’s behavior.
 
+These AI-assisted summaries draw on abstracts and selected full texts. They have not had independent expert review. Check the original paper before citing a result.
+
 This collection is selective. An unlisted pairing remains open. The original research questions and the studies summarized here may concern different attributes.
+
+[Proposals still missing study notes](#open-questions) · [Open questions CSV](data/open_questions.csv)
 
 - [Development and learning](#development-and-learning)
 - [Perception and cognitive variation](#perception-and-cognitive-variation)
@@ -39,6 +43,116 @@ In a study of 18 autistic and 22 comparison adolescents, autistic teenagers repo
 **Limit** Brain signals the researchers used to track hyperfocus did not clearly differ between groups. The small study leaves open how well the laboratory task captures everyday absorption.
 
 [Investigating autistic hyperfocus and monotropism: Limited convergence of event-related potentials, laboratory tasks, and questionnaire responses](https://pubmed.ncbi.nlm.nih.gov/42318288/)
+
+#### A003 · Tactile sensitivity · E001-03
+
+**Direct match** · Group comparison · Cascio (2008)
+
+Autistic adults and comparison adults detected light touch at similar thresholds on the palm and forearm. Autistic participants were more sensitive to vibration on the forearm.
+
+**Limit** Sensitivity differed with the stimulus and the body site. Detecting a touch says little about whether someone welcomes it or finds it distracting.
+
+[Tactile perception in adults with autism: a multidimensional psychophysical study](https://pubmed.ncbi.nlm.nih.gov/17415630/)
+
+#### A004 · Peripheral awareness · E001-04
+
+**Related study** · Group comparison · Swettenham (2014)
+
+While judging lines, 24 autistic children detected and identified an unexpected extra stimulus more often than 39 peers matched on age and IQ. Making the line task harder reduced detection in the comparison group.
+
+**Limit** The study tested noticing something unexpected. It did not establish how awareness changes with distance from the point of focus.
+
+[Seeing the unseen: autism involves reduced susceptibility to inattentional blindness](https://pubmed.ncbi.nlm.nih.gov/24417193/)
+
+#### A005 · Change detection · E001-05
+
+**Direct match** · Group comparison · Fletcher-Watson (2012)
+
+Children in an autistic sample missed fewer changes to nonsocial features of a scene than expected from the comparison norms.
+
+**Limit** The authors describe studies with conflicting results. The finding is specific to the scenes and procedure used here. It does not establish an advantage for changes involving people.
+
+[Attenuation of change blindness in children with autism spectrum disorders](https://pubmed.ncbi.nlm.nih.gov/22882373/)
+
+#### A006 · Sensory filtering · E001-06
+
+**Direct match** · Systematic review · Ruiz Callejo (2023)
+
+A review of 20 studies found that autistic listeners generally understood speech in steady noise as well as comparison listeners. More difficulty emerged when the noise changed over time or when other voices competed for attention.
+
+**Limit** Speech perception draws on language skills and the timing of sounds as well as filtering. A single test with background noise may miss a listener’s difficulty with overlapping conversations.
+
+[A systematic review on speech-in-noise perception in autism](https://pubmed.ncbi.nlm.nih.gov/37797728/)
+
+#### A009 · Attentional breadth · E001-07
+
+**Direct match** · Group comparison · Tullo (2024)
+
+On a task that required tracking multiple moving objects, 55 autistic participants initially scored lower than 55 peers. The group difference was no longer clear after accounting for differences in fluid reasoning.
+
+**Limit** The autistic group had no co-occurring attention deficit diagnosis. Tracking moving targets requires several skills. Adjusting for reasoning changes which question the comparison answers.
+
+[Characterizing Attention Resource Capacity in Autism: A Multiple Object Tracking Study](https://pubmed.ncbi.nlm.nih.gov/37344729/)
+
+#### A019 · Abstract reasoning · E001-08
+
+**Direct match** · Group comparison · Morsanyi (2010)
+
+Autistic children and comparison children matched on age, IQ and working memory performed similarly on a visual pattern test and on analogies involving familiar objects.
+
+**Limit** The matching criteria matter. This result concerns children with similar scores on several other measures and cannot establish the distribution of reasoning abilities across groups.
+
+[Analogical reasoning ability in autistic and typically developing children](https://pubmed.ncbi.nlm.nih.gov/20590722/)
+
+#### A020 · Systemizing · E001-09
+
+**Direct match** · Group comparison · Baron-Cohen (2003)
+
+In the second part of a questionnaire study, 47 autistic adults reported a stronger tendency to analyze or build systems than 47 matched comparison adults.
+
+**Limit** The scale asks about a person’s interests and preferences. It cannot establish how accurately someone learns a new system. The original study recruited a narrow subset of autistic adults.
+
+[The systemizing quotient: an investigation of adults with Asperger syndrome or high-functioning autism, and normal sex differences](https://pubmed.ncbi.nlm.nih.gov/12639333/)
+
+#### A029 · Improvisation · E001-10
+
+**Related study** · Group comparison · Brezis (2017)
+
+In a movement game with an expert partner, 34 autistic adults achieved moments of close synchronization during improvisation. Those moments were less frequent and shorter on average than for 35 comparison adults.
+
+**Limit** The outcome was synchrony with a partner. The study did not evaluate how useful or inventive a response was when someone had to improvise alone.
+
+[Patterns of Joint Improvisation in Adults with Autism Spectrum Disorder](https://pubmed.ncbi.nlm.nih.gov/29114236/)
+
+#### A036 · Interpersonal coordination · E001-11
+
+**Direct match** · Meta-analysis · Carnevali (2024)
+
+A review pooling 13 studies of 512 pairs found less synchronized movement on average in mixed pairs of autistic and nonautistic partners than in pairs of nonautistic partners.
+
+**Limit** Coordination is an outcome of the pair. Tasks and ages varied. The result cannot assign the difference to one partner or describe how two autistic partners coordinate.
+
+[Interpersonal motor synchrony in autism: a systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/38439792/)
+
+#### A030 · Conceptual synthesis · E001-12
+
+**Related study** · Group comparison · Adornetti (2020)
+
+Twelve autistic children had more difficulty than 15 comparison children putting pictures in order to tell a coherent story. The groups were matched on age, schooling and IQ.
+
+**Limit** The children reconstructed an existing story. This small study did not ask them to combine unrelated concepts into an original explanation.
+
+[An investigation of visual narrative comprehension in children with autism spectrum disorders](https://pubmed.ncbi.nlm.nih.gov/32383009/)
+
+#### A035 · Persuasion · E001-13
+
+**Related study** · Group comparison · To (2016)
+
+In a study of 20 Chinese schoolchildren, autistic children and matched peers persisted in persuasion attempts to a similar degree. The autistic group received lower ratings for the strategies they used. Both groups did better in role-play.
+
+**Limit** The researchers scored strategies and persistence. Those measures do not establish whether a listener actually changed their mind. Cultural expectations and task instructions may affect the ratings.
+
+[Persuasion in Chinese School-Age Children With and Without Autism Spectrum Disorders](https://doi.org/10.1177/1088357614547888)
 
 ### P002 · ADHD
 
@@ -102,6 +216,56 @@ A review of 38 studies found lower average performance among adults with ADHD on
 
 [Attention-deficit/hyperactivity disorder (ADHD) and working memory in adults: a meta-analytic review](https://pubmed.ncbi.nlm.nih.gov/23688211/)
 
+#### A039 · Curiosity · E002-07
+
+**Direct match** · Association study · Le Cunff (2026)
+
+In a UK survey of 521 adults, participants reporting an ADHD diagnosis described greater curiosity on average. Hyperactive and impulsive traits were associated with curiosity after accounting for inattention, age, gender and education.
+
+**Limit** Participants rated their own curiosity and reported their diagnosis. The study did not test how often they sought new information or whether it helped them learn.
+
+[Hyperactive-impulsive ADHD traits predict higher curiosity in adults: evidence from a cross-sectional study](https://pubmed.ncbi.nlm.nih.gov/41957638/)
+
+#### A042 · Frustration tolerance · E002-08
+
+**Direct match** · Group comparison · Seymour (2019)
+
+In a study of children aged 10 to 14, the 37 children with ADHD were more likely than the 30 comparison children to quit a frustrating computer tracing task.
+
+**Limit** Quitting one tracing task measures persistence under those specific conditions. It gives little information about how a child responds to a setback in an activity they choose.
+
+[Frustration Tolerance in Youth With ADHD](https://pubmed.ncbi.nlm.nih.gov/27282378/)
+
+#### A047 · Adaptability · E002-09
+
+**Direct match** · Group comparison · Alsop (2016)
+
+When the response that earned more frequent rewards changed without warning, children with and without ADHD shifted toward it. The change was smaller among the 97 children with ADHD in this study of 167 children.
+
+**Limit** Rewards were intermittent. A task with explicit instructions or certain feedback might produce a different pattern. This experiment measured one kind of adjustment.
+
+[Behavioral sensitivity to changing reinforcement contingencies in attention-deficit hyperactivity disorder](https://pubmed.ncbi.nlm.nih.gov/27079299/)
+
+#### A043 · Reaction speed · E002-10
+
+**Related study** · Meta-analysis · Kofler (2013)
+
+In a review of 319 studies, response times varied more from trial to trial in ADHD groups than in typically developing comparison groups. After accounting for that variability, average response time showed no clear slowing.
+
+**Limit** The review pooled different tasks across ages. They did not all involve a simple signal. An average can conceal occasional long delays, and variability was also common in other clinical groups.
+
+[Reaction time variability in ADHD: a meta-analytic review of 319 studies](https://pubmed.ncbi.nlm.nih.gov/23872284/)
+
+#### A054 · Opportunity capture · E002-11
+
+**Related study** · Group comparison · Yang (2019)
+
+In a study of 28 children with ADHD and 28 comparison children, both groups were similarly successful at remembering to act when a particular event occurred. The ADHD group did less well on the activity they were doing at the same time.
+
+**Limit** Remembering a planned action is only part of noticing and taking a brief opportunity. The children did not have to decide whether an unexpected reward justified interrupting their activity.
+
+[Event-, Time- and Activity-Based Prospective Memory in Children with ADHD](https://pubmed.ncbi.nlm.nih.gov/31760762/)
+
 ### P003 · AuDHD
 
 #### A008 · Hyperfocus · E003-01
@@ -146,6 +310,16 @@ A review of 76 studies found lower average reading and listening comprehension s
 
 [A meta-analytic review of comprehension deficits in students with dyslexia](https://pubmed.ncbi.nlm.nih.gov/34532777/)
 
+#### A019 · Abstract reasoning · E004-03
+
+**Related study** · Group comparison · Jacobs (2021)
+
+Adults with dyslexia and peers matched on nonverbal ability were similarly accurate when solving multiple-choice reasoning problems with words or pictures. Adults with dyslexia more often preferred combining verbal and spatial strategies.
+
+**Limit** The task required drawing conclusions from given premises. It did not test discovering a new rule from examples or comparing speech with print.
+
+[Dyslexia and syllogistic reasoning in adults: Differences in strategy usage](https://pubmed.ncbi.nlm.nih.gov/33594786/)
+
 ### P005 · Dyscalculia
 
 #### A024 · Computational speed · E005-01
@@ -165,6 +339,16 @@ Among children ages 8 to 12, 37 with developmental dyscalculia responded more sl
 In a study of children referred for learning assessments, both the 43 with dyscalculia and the 100 without it scored lower on working memory and processing speed than on verbal comprehension and perceptual reasoning.
 
 **Limit** The pattern appeared in both groups. The researchers could not reliably identify dyscalculia from this set of test scores among children matched on overall IQ.
+
+[Low discriminative power of WISC cognitive profile in developmental dyscalculia](https://pubmed.ncbi.nlm.nih.gov/36933361/)
+
+#### A019 · Abstract reasoning · E005-03
+
+**Related study** · Group comparison · Lunardon (2023)
+
+Among 143 children referred for assessment of learning difficulties, perceptual reasoning was a relative strength compared with processing speed and working memory. This pattern appeared in both the dyscalculia and comparison groups.
+
+**Limit** The reasoning index combines several skills. It cannot isolate rule discovery, and the referral sample limits comparison with children in general.
 
 [Low discriminative power of WISC cognitive profile in developmental dyscalculia](https://pubmed.ncbi.nlm.nih.gov/36933361/)
 
@@ -212,6 +396,36 @@ In a study of rewarded key presses, a model estimated a stronger effect of rewar
 
 [Dopamine-dependent reinforcement of motor skill learning: evidence from Gilles de la Tourette syndrome](https://pubmed.ncbi.nlm.nih.gov/21727098/)
 
+#### A066 · Motor automaticity · E007-03
+
+**Related study** · Group comparison · Avanzino (2011)
+
+In a finger movement study, 11 children with Tourette syndrome made more errors than comparison children using one hand. When both hands were required, the comparison group lost a little accuracy while the Tourette group showed no clear additional loss.
+
+**Limit** Using two hands changes the movement itself. The experiment did not measure how accurately a well-practiced movement continued during a separate attention task.
+
+[Movement lateralization and bimanual coordination in children with Tourette syndrome](https://pubmed.ncbi.nlm.nih.gov/21932301/)
+
+#### A017 · Procedural memory · E007-04
+
+**Direct match** · Group comparison · Takács (2017)
+
+In a sequence learning task, children with Tourette syndrome, ADHD, both diagnoses or neither diagnosis all learned the hidden pattern. The researchers found no clear difference in learning between the four groups.
+
+**Limit** The Tourette-only group included 13 children. The study examined learning a particular sequence. It cannot settle whether a different task or a longer delay would reveal a difference.
+
+[Procedural learning in Tourette syndrome, ADHD, and comorbid Tourette-ADHD: Evidence from a probabilistic sequence learning task](https://pubmed.ncbi.nlm.nih.gov/28710940/)
+
+#### A017 · Procedural memory · E007-05
+
+**Direct match** · Group comparison · Takács (2018)
+
+Over two days of practice, children with Tourette syndrome showed a larger sequence learning effect than comparison children on each day. Their extra sequence knowledge fell back to the comparison level overnight.
+
+**Limit** The study distinguishes learning during practice from retaining the extra gain overnight. This finding cannot establish a general advantage for learning all kinds of routines.
+
+[Is procedural memory enhanced in Tourette syndrome? Evidence from a sequence learning task](https://pubmed.ncbi.nlm.nih.gov/28964503/)
+
 ### P011 · Cognitive disengagement syndrome
 
 #### A007 · Sustained attention · E011-01
@@ -233,6 +447,26 @@ In a review of 115 studies of children and adults, more cognitive disengagement 
 **Limit** Some estimates were imprecise. The studies measured symptoms and performance at the same time, so they cannot show whether symptoms cause difficulty with everyday interruptions.
 
 [Hyperactivity-impulsivity, inattention, and cognitive disengagement syndrome: A meta-analytic investigation of overlapping and differential cognitive associations](https://pubmed.ncbi.nlm.nih.gov/41989410/)
+
+#### A010 · Switching speed · E011-03
+
+**Direct match** · Association study · Tamm (2024)
+
+Among 263 children aged 8 to 12, more cognitive disengagement symptoms were associated with slower switching between task rules after accounting for inattentive ADHD symptoms.
+
+**Limit** The children also worked more slowly on several other tasks. The study cannot tell us whether the delay was specific to changing rules.
+
+[Neurocognition in children with cognitive disengagement syndrome: accurate but slow](https://pubmed.ncbi.nlm.nih.gov/36864603/)
+
+#### A067 · Baseline alertness · E011-04
+
+**Related study** · Association study · Langberg (2014)
+
+In college students, reports of cognitive disengagement and daytime sleepiness overlapped, especially on tiredness and lethargy items. The two measures still captured distinguishable experiences.
+
+**Limit** The study used an earlier term for cognitive disengagement and asked about sleepiness across situations. It did not isolate wakefulness during quiet rest.
+
+[Are sluggish cognitive tempo and daytime sleepiness distinct constructs?](https://pubmed.ncbi.nlm.nih.gov/24611789/)
 
 ### P024 · Developmental language disorder
 
@@ -256,6 +490,26 @@ Forty children with a language impairment benefited from pictures on reasoning p
 
 [Deductive reasoning in children with specific language impairment](https://pubmed.ncbi.nlm.nih.gov/20306626/)
 
+#### A063 · Statistical learning · E024-03
+
+**Direct match** · Group comparison · Lukács (2021)
+
+In a study of 36 children, both groups showed signs of learning sound and visual sequences as they encountered them. Children with developmental language disorder had more difficulty showing what they had learned on several later tests.
+
+**Limit** Answering questions about a pattern places different demands on memory and communication from using that pattern as a sequence unfolds. The two measures can give different answers.
+
+[Online Statistical Learning in Developmental Language Disorder](https://pubmed.ncbi.nlm.nih.gov/34646126/)
+
+#### A019 · Abstract reasoning · E024-04
+
+**Related study** · Meta-analysis · Gallinat (2014)
+
+Across 131 studies, children meeting an earlier definition of specific language impairment scored lower on nonverbal cognitive tests than same-age peers, on average.
+
+**Limit** These tests assessed more than rule discovery. This review did not compare the same problems with simpler instructions. Current definitions of developmental language disorder also differ.
+
+[Differences in the performance of children with specific language impairment and their typically developing peers on nonverbal cognitive tests: a meta-analysis](https://pubmed.ncbi.nlm.nih.gov/24686912/)
+
 ### P025 · Intellectual disability
 
 #### A013 · Working memory capacity · E025-01
@@ -277,6 +531,16 @@ Fourteen adults with intellectual disability practiced planting zucchini seeds w
 **Limit** Without a comparison group, the study cannot separate the effects of practice, instruction and video. Long-term retention remains unclear.
 
 [Procedural Learning through Action Observation: Preliminary Evidence from Virtual Gardening Activity in Intellectual Disability](https://pubmed.ncbi.nlm.nih.gov/34207553/)
+
+#### A048 · Behavioral initiation · E025-03
+
+**Related study** · Review · Barczak (2022)
+
+A review of 47 single-case studies reported gains in work skills with self-management support, including starting tasks and moving independently between activities.
+
+**Limit** Participants had a range of intellectual and developmental disabilities. The support methods and target behaviors varied, and the review cannot establish how often individuals would start without any cues.
+
+[Self-management of vocational skills for people with significant intellectual disabilities: A systematic review](https://pubmed.ncbi.nlm.nih.gov/33596682/)
 
 ### P026 · Down syndrome
 
@@ -322,6 +586,16 @@ During a play session, 10 preschoolers with Williams syndrome were more willing 
 
 [Social approach in pre-school children with Williams syndrome: the role of the face](https://pubmed.ncbi.nlm.nih.gov/20070473/)
 
+#### A018 · Spatial memory · E027-03
+
+**Direct match** · Group comparison · Julian (2019)
+
+Adults with Williams syndrome remembered locations relative to a landmark about as well as the comparison groups. They were less accurate when they had to use the boundary of the space instead.
+
+**Limit** The study used a navigation task with two kinds of reference points. Results for these cues cannot establish how a person finds their way in a familiar neighborhood.
+
+[Dissociable spatial memory systems revealed by typical and atypical human development](https://pubmed.ncbi.nlm.nih.gov/30176106/)
+
 ## Perception and cognitive variation
 
 ### P008 · Synesthesia
@@ -345,6 +619,16 @@ People who associate letters or numbers with colors performed above average on s
 **Limit** The study focused on one form of synesthesia. It leaves open whether a conflicting color would interfere with recall.
 
 [Grapheme-colour synaesthesia yields an ordinary rather than extraordinary memory advantage: evidence from a group study](https://pubmed.ncbi.nlm.nih.gov/20169501/)
+
+#### A011 · Distractor resistance · E008-03
+
+**Related study** · Group comparison · Itoh (2019)
+
+Ten people who experience colors for musical pitch classes named the ink color of a written pitch more slowly when the ink conflicted with the color they associated with that pitch.
+
+**Limit** The interfering color came from the same item. A mismatch between two features of one cue may affect performance differently from an unrelated interruption.
+
+[Automaticity of pitch class-color synesthesia as revealed by a Stroop-like effect](https://pubmed.ncbi.nlm.nih.gov/30978617/)
 
 ### P009 · Aphantasia
 
@@ -412,6 +696,16 @@ On a test of attention, 55 children identified as intellectually gifted made few
 
 [Alerting, orienting, and executive control in intellectually gifted children](https://pubmed.ncbi.nlm.nih.gov/34288569/)
 
+#### A019 · Abstract reasoning · E012-03
+
+**Related study** · Group comparison · Duan (2013)
+
+Among 184 children aged 9 to 13, the 91 identified as gifted were faster and more accurate than peers on three processing tasks, including abstract matching.
+
+**Limit** Matching abstract items is different from inferring a general rule. Recruitment by high test performance may also select for skills the study measures.
+
+[The speed of information processing of 9- to 13-year-old intellectually gifted children](https://pubmed.ncbi.nlm.nih.gov/23654024/)
+
 ### P023 · High sensory sensitivity
 
 #### A002 · Auditory discrimination · E023-01
@@ -478,13 +772,33 @@ Across 40 eye-tracking papers, more anxiety or fear symptoms showed small associ
 
 [Eye tracking evidence of threat-related attentional bias in anxiety- and fear-related disorders: A systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/35279537/)
 
+#### A012 · Vigilance · E013-05
+
+**Related study** · Experiment · Kimble (2014)
+
+In an experiment with 71 participants, people instructed to watch for possible threats made more eye fixations and scanned a wider area of neutral pictures than participants in two comparison conditions. Their reported anxiety did not clearly change.
+
+**Limit** The researchers varied how people watched for threats. The reverse question remains open. Would increasing anxiety itself cause more monitoring?
+
+[The impact of hypervigilance: evidence for a forward feedback loop](https://pubmed.ncbi.nlm.nih.gov/24507631/)
+
+#### A038 · Threat sensitivity · E013-06
+
+**Direct match** · Experiment · Quigley (2012)
+
+After an anxiety induction, participants spent more time looking at threatening images relative to neutral images. The researchers saw this shift across levels of trait anxiety. Positive images showed no comparable change.
+
+**Limit** The baseline block always came first. Longer looks do not tell us how often a person checked for danger or whether a threat was correctly identified.
+
+[The effects of trait and state anxiety on attention to emotional images: an eye-tracking study](https://pubmed.ncbi.nlm.nih.gov/22646929/)
+
 ### P014 · Obsessive-compulsive traits
 
 #### A064 · Evidence threshold · E014-01
 
 **Direct match** · Group comparison · Hauser (2017)
 
-When extra clues were free, participants with higher obsessive-compulsive trait scores sampled more information and earned more points than the lower-scoring group. Both groups sampled less when clues cost something.
+When extra clues were free, participants with higher obsessive-compulsive trait scores sampled more information and performed better than the lower-scoring group. Both groups sampled less when clues cost something.
 
 **Limit** Gathering new clues differs from checking the same clue again. This result does not establish a benefit from repeated checking.
 
@@ -499,6 +813,16 @@ A review of 29 studies found that repeated checking reduced confidence in memory
 **Limit** Many experiments used nonclinical samples without selecting for checking traits. Remembering a checked action captures only one aspect of memory for events.
 
 [Memory confidence and memory accuracy deterioration following repeated checking: A systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/37001246/)
+
+#### A005 · Change detection · E014-03
+
+**Related study** · Group comparison · Jaafari (2013)
+
+When comparing two images, participants with diagnosed OCD looked back and forth more often than controls. More checking was associated with lower working memory span.
+
+**Limit** The task tracked gaze during comparison. It did not test how often a repeated check caught a new change. Everyday checking traits may differ from clinical OCD.
+
+[Forgetting what you have checked: a link between working memory impairment and checking behaviors in obsessive-compulsive disorder](https://pubmed.ncbi.nlm.nih.gov/21924871/)
 
 ### P019 · PTSD-related hypervigilance
 
@@ -521,6 +845,16 @@ Across 11 eye-tracking studies, groups with PTSD more consistently kept looking 
 **Limit** The studies compared PTSD groups, without isolating people experiencing hypervigilance. Gaze duration alone cannot measure how strongly someone feels threatened.
 
 [Attention to threat in posttraumatic stress disorder as indexed by eye-tracking indices: a systematic review](https://pubmed.ncbi.nlm.nih.gov/30178728/)
+
+#### A069 · Recovery speed · E019-03
+
+**Related study** · Group comparison · Norte (2013)
+
+After listening to personal trauma reminders, heart rates remained elevated in 19 participants with PTSD while those of 16 trauma-exposed comparison participants returned to baseline during observation.
+
+**Limit** The PTSD group took medication, and the study linked sustained heart rate to re-experiencing symptoms. It did not isolate hypervigilance or measure how long someone continued checking after a safety signal.
+
+[They know their trauma by heart: an assessment of psychophysiological failure to recover in PTSD](https://pubmed.ncbi.nlm.nih.gov/23273551/)
 
 ### P022 · Insomnia
 
@@ -554,6 +888,16 @@ A 48-study review found lower average scores with insomnia on working memory tas
 
 [Insomnia and cognitive performance: A systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/31522135/)
 
+#### A067 · Baseline alertness · E022-04
+
+**Direct match** · Group comparison · Lichstein (1994)
+
+In a study of 20 middle-aged adults with insomnia and 20 adults without sleep problems, daytime sleepiness ratings showed no clear group difference after a night in the lab. Measures of falling asleep and pupil response also failed to distinguish the groups.
+
+**Limit** This small, older study focused on one form of insomnia. Sleepiness during a lab visit may differ from fatigue or sustained attention during a normal day.
+
+[Daytime sleepiness in insomnia: behavioral, biological and subjective indices](https://pubmed.ncbi.nlm.nih.gov/7701180/)
+
 ### P028 · Social anxiety under evaluation
 
 #### A058 · Rejection expectancy · E028-01
@@ -575,6 +919,16 @@ In a study of 39 young women, the socially anxious group expected fewer positive
 **Limit** This small sample and one peer-feedback task limit how widely we can apply the finding.
 
 [Will they like me? Neural and behavioral responses to social-evaluative peer feedback in socially and non-socially anxious females](https://pubmed.ncbi.nlm.nih.gov/29524466/)
+
+#### A055 · Social boldness · E028-03
+
+**Related study** · Association study · Dawel (2019)
+
+In a study of 141 participants, higher social anxiety was associated with less willingness to approach people showing genuine smiles. The association was weaker for polite smiles. Participants were similarly able to judge which smiles were genuine.
+
+**Limit** Participants rated willingness from images. The study did not observe them starting an interaction or compare a private task with one performed in front of an audience.
+
+[Reduced willingness to approach genuine smilers in social anxiety explained by potential for social evaluation, not misperception of smile authenticity](https://pubmed.ncbi.nlm.nih.gov/30585120/)
 
 ### P029 · OCD with contamination concerns
 
@@ -598,6 +952,26 @@ After extensive practice, participants with OCD continued a learned avoidance re
 
 [Enhanced avoidance habits in obsessive-compulsive disorder](https://pubmed.ncbi.nlm.nih.gov/23510580/)
 
+#### A021 · Causal reasoning · E029-03
+
+**Related study** · Group comparison · Vaghi (2019)
+
+When an action became less effective at producing an outcome, 27 participants with OCD kept making it more often than 27 controls. Their explicit judgments of the action’s effectiveness showed no corresponding difficulty.
+
+**Limit** The sample covered OCD broadly. It did not isolate contamination concerns. What participants judged to be effective and what they kept doing gave different information.
+
+[Action-Outcome Knowledge Dissociates From Behavior in Obsessive-Compulsive Disorder Following Contingency Degradation](https://pubmed.ncbi.nlm.nih.gov/30545754/)
+
+#### A062 · Belief revision · E029-04
+
+**Related study** · Experiment · Conley (2018)
+
+In a study of 74 people with contamination concerns, the group receiving feedback encouraging less threatening interpretations of ambiguous scenarios showed a decline in threat interpretations. The random-feedback group showed no clear decline.
+
+**Limit** These were nonclinical participants. The study did not measure how much each individual revised a probability after the same counterexample. Different results within groups alone cannot establish a difference between the groups.
+
+[Experimental modification of dysfunctional interpretations in individuals with contamination concerns](https://pubmed.ncbi.nlm.nih.gov/29161610/)
+
 ### P030 · PTSD-related avoidance
 
 #### A038 · Threat sensitivity · E030-01
@@ -609,6 +983,26 @@ In a task with trauma-related images, women with PTSD earned fewer points when t
 **Limit** The study did not select participants by avoidance symptoms alone. Choices also reflect how people weigh the point reward and the distress of seeing an image.
 
 [Sacrificing reward to avoid threat: Characterizing PTSD in the context of a trauma-related approach-avoidance conflict task](https://pubmed.ncbi.nlm.nih.gov/32437204/)
+
+#### A012 · Vigilance · E030-02
+
+**Related study** · Group comparison · Coll (2022)
+
+People with PTSD spent less time looking at the eyes of sad faces than two comparison groups. Looking time was associated with avoidance symptoms. The study found no corresponding group difference for happy or neutral faces.
+
+**Limit** Time looking at part of a face gives limited information about how often someone scans for hazards. Avoidance and frequent monitoring could coexist.
+
+[Avoidance behaviour generalizes to eye processing in posttraumatic stress disorder](https://pubmed.ncbi.nlm.nih.gov/35479300/)
+
+#### A050 · Exploratory sampling · E030-03
+
+**Related study** · Group comparison · May (2020)
+
+In a gambling task, 24 people with PTSD expected less reward than 29 trauma-exposed controls from options with ambiguous payoffs. The evidence that they chose those options less often was inconclusive.
+
+**Limit** The researchers did not isolate avoidance symptoms. Choosing an ambiguous gamble differs from sampling a new option to learn how it pays.
+
+[Reward Processing and Decision-Making in Posttraumatic Stress Disorder](https://pubmed.ncbi.nlm.nih.gov/32800308/)
 
 ### P031 · Dissociative detachment
 
@@ -631,6 +1025,16 @@ In a randomized study of 50 volunteers, the group exposed to a dissociation indu
 **Limit** Ratings of pleasantness are only one aspect of emotion. These short-term responses do not establish the intensity of emotions in daily life.
 
 [Evidence for subjective emotional numbing following induced acute dissociation](https://pubmed.ncbi.nlm.nih.gov/31176137/)
+
+#### A007 · Sustained attention · E031-03
+
+**Related study** · Association study · Helton (2011)
+
+In a study of 34 people, those reporting more dissociative experiences showed a larger decline in performance during a sustained attention task when distracting pictures were negative. The association was absent with neutral pictures.
+
+**Limit** The questionnaire assessed a tendency to have dissociative experiences. It did not establish whether participants felt detached during the task.
+
+[Dissociative tendencies and right-hemisphere processing load: effects on vigilance performance](https://pubmed.ncbi.nlm.nih.gov/20952213/)
 
 ## Mood and activation
 
@@ -700,6 +1104,26 @@ When told to ignore one of two word lists, people with depression, with or witho
 
 [Updating emotional content in working memory: a depression-specific deficit?](https://pubmed.ncbi.nlm.nih.gov/24747511/)
 
+#### A037 · Reward sensitivity · E032-04
+
+**Related study** · Diary study · Wu (2017)
+
+Over one week of repeated reports, 41 adults with major depression described less anticipated and experienced pleasure from daily activities than 39 comparison participants. Both groups predicted the pleasure they would experience fairly accurately.
+
+**Limit** The study did not select specifically for anhedonia. Expecting less pleasure and responding less to increases in a reward are different questions.
+
+[Anticipatory and consummatory pleasure and displeasure in major depressive disorder: An experience sampling study](https://pubmed.ncbi.nlm.nih.gov/27936838/)
+
+#### A048 · Behavioral initiation · E032-05
+
+**Related study** · Group comparison · Pier (2004)
+
+In a study of 38 unmedicated inpatients with severe major depression and 38 matched peers, the depression group took longer to start and carry out assigned tasks. Movement slowing was more evident in the subgroup with melancholic depression.
+
+**Limit** The study did not isolate the effect of anhedonia. Time to begin an assigned movement tells us little about initiating a personally chosen activity without a prompt.
+
+[Differential patterns of psychomotor functioning in unmedicated melancholic and nonmelancholic depressed patients](https://pubmed.ncbi.nlm.nih.gov/15203295/)
+
 ### P033 · Bipolar disorder between episodes
 
 #### A040 · Ambition · E033-01
@@ -722,6 +1146,36 @@ A meta-analysis found lower average performance on working memory tests among pe
 
 [Domain-specific cognitive function in euthymic bipolar disorder: a systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/41189467/)
 
+#### A046 · Risk tolerance · E033-03
+
+**Related study** · Group comparison · Chandler (2009)
+
+When researchers described equivalent choices as losses instead of gains, the shift toward riskier choices was smaller in 20 people with bipolar disorder between episodes than in 20 comparison participants.
+
+**Limit** The study examined the change with framing in an unmedicated sample with bipolar II or an unspecified bipolar presentation. It cannot establish a general preference for risk or describe choices during mania.
+
+[Altered risk-aversion and risk-seeking behavior in bipolar disorder](https://pubmed.ncbi.nlm.nih.gov/19615669/)
+
+#### A071 · Sleep duration with ample opportunity · E033-04
+
+**Related study** · Group comparison · Verkooijen (2017)
+
+In a 14-day study using activity monitors, researchers found no clear differences in sleep measures between people with bipolar I disorder who were between episodes and controls. Mood symptoms helped explain a sleep duration difference in the broader sample.
+
+**Limit** The study recorded everyday schedules without ensuring ample opportunity to sleep. It did not account for medication. Observed sleep duration cannot establish sleep need.
+
+[An actigraphy study investigating sleep in bipolar I patients, unaffected siblings and controls](https://pubmed.ncbi.nlm.nih.gov/27792970/)
+
+#### A037 · Reward sensitivity · E033-05
+
+**Related study** · Group comparison · Gago (2022)
+
+Monetary rewards sped responses in people with bipolar disorder between episodes and in controls. The group in mania slowed down under reward, and the group in bipolar depression showed no clear change.
+
+**Limit** The study compared four separate groups of 30 people. All participants with bipolar disorder were taking medication. Response speed cannot establish a person’s willingness to work for a reward.
+
+[The effects of reward and frustration in patients with bipolar disorder: Evidence from a computerized task with non-contingent feedback](https://pubmed.ncbi.nlm.nih.gov/34715178/)
+
 ### P034 · Bipolar disorder during mania
 
 #### A045 · Inhibition · E034-01
@@ -743,6 +1197,26 @@ In a task offering money for work, 33 people with bipolar disorder during mania 
 **Limit** The comparison involved separate groups. The abstract does not specify bipolar subtype or establish how the same people chose between episodes.
 
 [Motivational differences in unipolar and bipolar depression, manic bipolar, acute and stable phase schizophrenia](https://pubmed.ncbi.nlm.nih.gov/33571794/)
+
+#### A048 · Behavioral initiation · E034-03
+
+**Related study** · Group comparison · Minassian (2011)
+
+In three sessions in a room with novel objects, 12 people hospitalized during mania moved more and interacted with more objects than 21 comparison participants.
+
+**Limit** Exploring more objects may differ from starting a chosen project. This small study does not establish how often projects were completed or how the same people behaved after recovery.
+
+[Repeated assessment of exploration and novelty seeking in the human behavioral pattern monitor in bipolar disorder patients and healthy individuals](https://pubmed.ncbi.nlm.nih.gov/21912623/)
+
+#### A064 · Evidence threshold · E034-04
+
+**Related study** · Group comparison · Can (2019)
+
+On a task asking people to identify a jar from beads drawn in sequence, 37 participants with bipolar disorder and 30 controls showed no clear difference in how many beads they requested. Mania symptom scores did not clearly track task performance.
+
+**Limit** The study did not isolate a group in a current manic episode. It leaves open whether someone’s threshold changes from one phase to another.
+
+[Investigating the jumping to conclusion bias in bipolar disorder](https://pubmed.ncbi.nlm.nih.gov/30987559/)
 
 ### P035 · Bipolar disorder during depression
 
@@ -784,9 +1258,19 @@ Among 182 university students, higher positive schizotypy scores showed no clear
 
 **Direct match** · Association study · Koivisto (2024)
 
-In a study of 213 adults inventing uses for objects, participants reporting more unusual experiences received lower creativity ratings that combined novelty and appropriateness after adjustment for other traits. The researchers found no clear association with the distance in meaning between the object and its suggested uses.
+In a study of 213 adults inventing uses for objects, participants reporting more unusual experiences received lower creativity ratings that combined novelty and appropriateness after adjustment for other traits.
 
 **Limit** Five judges rated ideas for one kind of task. Statistical adjustment for other traits can change the association, so this result needs replication.
+
+[Schizotypy and Creativity: Divergent Thinking, Inhibitory Control, and the Spontaneous Flow of Thought](https://doi.org/10.1080/10400419.2024.2438609)
+
+#### A026 · Associative distance · E017-03
+
+**Direct match** · Association study · Koivisto (2024)
+
+Among 213 adults inventing uses for common objects, scores for unusual experiences showed no clear association with the distance in meaning between an object and its proposed uses after adjustment for other traits.
+
+**Limit** The measure compares an answer with the starting object. It cannot establish how far participants moved from one successive thought to the next.
 
 [Schizotypy and Creativity: Divergent Thinking, Inhibitory Control, and the Spontaneous Flow of Thought](https://doi.org/10.1080/10400419.2024.2438609)
 
@@ -824,6 +1308,16 @@ In a nonclinical sample of 233 people, people with higher negative schizotypy sc
 
 [Impact of Overall and Specific Dimensions of Schizotypy on Theory of Mind](https://pubmed.ncbi.nlm.nih.gov/39719133/)
 
+#### A056 · Attachment seeking · E036-02
+
+**Related study** · Diary study · Kwapil (2012)
+
+In a study of 412 young adults reporting daily experiences, higher negative schizotypy scores were associated with less social contact and interest. When with others, people with higher scores more often wanted to be alone.
+
+**Limit** General interest in company is different from seeking support from someone familiar in a difficult moment. The survey did not vary the availability of support.
+
+[The expression of positive and negative schizotypy in daily life: an experience sampling study](https://pubmed.ncbi.nlm.nih.gov/22716971/)
+
 ### P037 · Disorganized schizotypy
 
 #### A026 · Associative distance · E037-01
@@ -845,6 +1339,16 @@ Among 60 people without a history of mental illness, those reporting more cognit
 **Limit** Category naming also requires rapid word generation. It cannot establish how much conceptual knowledge someone has retained.
 
 [Disorganised schizotypy is selectively associated with poorer semantic processing in non-clinical individuals](https://pubmed.ncbi.nlm.nih.gov/28646791/)
+
+#### A030 · Conceptual synthesis · E037-03
+
+**Related study** · Group comparison · Marggraf (2019)
+
+When speaking while doing another task, 47 participants selected for schizotypy showed more disorganized speech than 51 comparison participants.
+
+**Limit** The researchers selected for schizotypy broadly. They did not isolate the disorganized dimension or ask participants to integrate the same ideas into an explanation.
+
+[Speech production and disorganization in schizotypy: Investigating the role of cognitive and affective systems](https://pubmed.ncbi.nlm.nih.gov/30991167/)
 
 ### P038 · Schizophrenia with prominent positive symptoms
 
@@ -890,6 +1394,26 @@ Across eight studies of people with schizophrenia, those with more severe negati
 
 [Effort-Cost Decision-making Among Individuals With Schizophrenia: A Systematic Review and Meta-analysis](https://pubmed.ncbi.nlm.nih.gov/37043223/)
 
+#### A048 · Behavioral initiation · E039-03
+
+**Direct match** · Association study · Trémeau (2012)
+
+Among 50 inpatients with schizophrenia, researchers observed how often people started purposeful activities on their own. The observations agreed moderately to strongly with three clinical scales of negative symptoms.
+
+**Limit** Some scale items already assess motivation and initiation. The study examined agreement between measures in a hospital setting and did not test what changed with external prompts.
+
+[Behavioral validation of avolition in schizophrenia](https://pubmed.ncbi.nlm.nih.gov/22398126/)
+
+#### A048 · Behavioral initiation · E039-04
+
+**Related study** · Group comparison · Fuller (1999)
+
+In a small study, five people with schizophrenia and prominent negative symptoms showed smaller preparatory brain signals before self-initiated finger movements. The difference did not appear when a tone prompted movement.
+
+**Limit** The result concerns electrical activity before a movement. It cannot establish whether an external prompt helps someone begin an everyday task.
+
+[Movement-related potentials prior to self-initiated movements are impaired in patients with schizophrenia and negative signs](https://pubmed.ncbi.nlm.nih.gov/10422718/)
+
 ### P040 · Schizophrenia in symptomatic remission
 
 #### A061 · Working memory updating rate · E040-01
@@ -911,6 +1435,26 @@ After a first episode of psychosis, participants who later met full remission cr
 **Limit** The sample included diagnoses beyond schizophrenia. Only 17 participants met full remission criteria, making smaller differences hard to detect.
 
 [Changes in memory performance over a 12-month period in relation to achieving symptomatic remission after a first-episode psychosis](https://pubmed.ncbi.nlm.nih.gov/24512651/)
+
+#### A007 · Sustained attention · E040-03
+
+**Related study** · Longitudinal study · Fukumoto (2014)
+
+Among 63 participants with schizophrenia who completed follow-up, the 33 who met remission criteria had higher earlier scores on two sustained attention tests than the 30 who did not.
+
+**Limit** The study assessed attention before confirming remission at six months. Only 63 of 337 enrolled participants completed these measures. The study cannot show that remission improved attention.
+
+[Relation between remission status and attention in patients with schizophrenia](https://pubmed.ncbi.nlm.nih.gov/24313598/)
+
+#### A048 · Behavioral initiation · E040-04
+
+**Related study** · Group comparison · Fervaha (2014)
+
+In a daily activity study, 28 people in symptomatic remission after a first episode of schizophrenia reported as many activities as 28 matched peers. They spent less time doing activities classified as effortful.
+
+**Limit** Time spent on an activity and the number of activities started without help are different measures. The study did not track the same people across an episode and remission.
+
+[Daily activity patterns in remitted first-episode schizophrenia](https://pubmed.ncbi.nlm.nih.gov/24813789/)
 
 ## Personality and relationships
 
@@ -938,11 +1482,11 @@ Before a simulated exclusion game, students with borderline features took longer
 
 #### A061 · Working memory updating rate · E020-03
 
-**Direct match** · Group comparison · Esmaeilian (2021)
+**Related study** · Group comparison · Esmaeilian (2021)
 
 Before a social exclusion game, students with borderline features took longer than comparison students to discard faces expressing anger or pain in a memory updating task. The groups did not differ clearly in how updating changed after the game.
 
-**Limit** The task tested emotional faces in undergraduates. It measured one step in replacing information. An effect for that step may differ with neutral material or a different memory load.
+**Limit** Discarding an old face is only one step in updating. This study did not determine the fastest pace at which students could replace one item accurately while retaining the others.
 
 [Emotional working memory updating in individuals with borderline personality features](https://pubmed.ncbi.nlm.nih.gov/33476888/)
 
@@ -968,6 +1512,26 @@ In a study of 25 women with borderline personality disorder and a control group,
 
 [Recognition of facial affect in Borderline Personality Disorder](https://pubmed.ncbi.nlm.nih.gov/18419234/)
 
+#### A068 · Stress reactivity · E041-03
+
+**Related study** · Group comparison · Deckers (2015)
+
+After a social stress task, the 22 participants with borderline personality disorder reported a larger increase in negative emotions than either comparison group. Their physiological responses were smaller.
+
+**Limit** Negative emotion, perceived stress and physiological arousal measure different aspects of a response. This experiment cannot identify a single general level of stress reactivity.
+
+[The influence of stress on social cognition in patients with borderline personality disorder](https://pubmed.ncbi.nlm.nih.gov/25459898/)
+
+#### A014 · Persistence · E041-04
+
+**Related study** · Group comparison · Mensebach (2009)
+
+In a verbal memory study, 47 participants with borderline personality disorder performed less well than 70 controls when negative emotional material interfered with the task. Other conditions showed no clear difference.
+
+**Limit** The study compared interference conditions. It did not vary the number of updates or measure how long a prior cue affected later judgments.
+
+[Emotion-induced memory dysfunction in borderline personality disorder](https://pubmed.ncbi.nlm.nih.gov/19894145/)
+
 ### P042 · Grandiose narcissistic traits
 
 #### A057 · Status motivation · E042-01
@@ -989,6 +1553,16 @@ Across three samples totaling 482 adults, people scoring higher on the assertive
 **Limit** Participants rated intentions. The researchers did not observe goal pursuit or vary the visibility of a person’s rank.
 
 [Aiming (too) high: Narcissism and unrealistic goal setting](https://pmc.ncbi.nlm.nih.gov/articles/PMC11178282/)
+
+#### A057 · Status motivation · E042-03
+
+**Related study** · Association study · Mahadevan (2022)
+
+People who scored higher on grandiose narcissism reported a stronger desire for status and a stronger sense of having attained it. There was no corresponding association with wanting social inclusion.
+
+**Limit** Wanting status and believing one has it differ from spending effort to earn a visible rank. The study does not establish how much work participants would choose to do.
+
+[Desperately Seeking Status: How Desires for, and Perceived Attainment of, Status and Inclusion Relate to Grandiose and Vulnerable Narcissism](https://pubmed.ncbi.nlm.nih.gov/34112051/)
 
 ### P043 · Histrionic traits
 
@@ -1023,6 +1597,16 @@ In two community studies of a money-sharing game, participants reporting more su
 **Limit** The studies measured interpretations of the partners’ choices. The researchers had no independent measure of partners’ motives against which to score accuracy.
 
 [Paranoia, sensitization and social inference: findings from two large-scale, multi-round behavioural experiments](https://pubmed.ncbi.nlm.nih.gov/32269791/)
+
+#### A049 · Threat discrimination · E044-03
+
+**Related study** · Group comparison · Combs (2013)
+
+In a nonclinical sample, 26 people with higher paranoia scores were less accurate at identifying subtle negative expressions than 31 peers with lower scores. They also attributed more hostility in ambiguous social situations.
+
+**Limit** Recognizing expressions is different from telling whether someone poses an actual threat. The study cannot establish discrimination of real threats at a fixed alarm threshold.
+
+[Social cognition and social functioning in nonclinical paranoia](https://pubmed.ncbi.nlm.nih.gov/23445398/)
 
 ### P045 · Schizoid traits
 
@@ -1094,6 +1678,16 @@ A meta-analysis found that groups with higher psychopathy scores tended to score
 
 [Refining the link between psychopathy, antisocial behavior, and empathy: A meta-analytical approach across different conceptual frameworks](https://pubmed.ncbi.nlm.nih.gov/35349788/)
 
+#### A060 · Cooperative contribution · E021-03
+
+**Related study** · Meta-analysis · Gunschera (2022)
+
+Across economic games, higher scores on psychopathy measures were associated with less cooperation on average. How scores related to total earnings depended on which game participants played.
+
+**Limit** The studies used broad measures and several kinds of cooperation. They cannot isolate one facet or establish what a particular person would contribute to a shared resource.
+
+[Social economic decision-making and psychopathy: A systematic review and meta-analysis](https://pubmed.ncbi.nlm.nih.gov/36403791/)
+
 ### P048 · Boldness
 
 #### A038 · Threat sensitivity · E048-01
@@ -1105,6 +1699,56 @@ Among 180 students, higher scores on the triarchic Boldness scale were associate
 **Limit** A reflexive blink gives limited information about protective choices, felt stress or how well a person performs under pressure.
 
 [Deficient aversive-potentiated startle and the triarchic model of psychopathy: The role of boldness](https://pubmed.ncbi.nlm.nih.gov/27033014/)
+
+#### A052 · Loss aversion · E048-02
+
+**Related study** · Experiment · Schulreich (2016)
+
+In two experiments, people gave more weight to potential monetary losses after seeing fearful faces than after seeing neutral faces. This shift was smaller at higher levels of fearless dominance.
+
+**Limit** Fearless dominance and triarchic boldness are related scales with different items. This interaction concerns a response to a cue and leaves general loss aversion open.
+
+[Incidental fear cues increase monetary loss aversion](https://pubmed.ncbi.nlm.nih.gov/26595436/)
+
+#### A046 · Risk tolerance · E048-03
+
+**Related study** · Association study · Snowden (2017)
+
+In a task that rewarded inflating a virtual balloon until it might burst, higher triarchic Boldness scores accounted for most of the association between psychopathy scores and risk taking.
+
+**Limit** The task changed both possible earnings and the risk of losing them. It cannot isolate risk tolerance at equal expected value or indicate how someone behaves in social situations.
+
+[Risk taking and the triarchic model of psychopathy](https://pubmed.ncbi.nlm.nih.gov/28293987/)
+
+#### A055 · Social boldness · E048-04
+
+**Related study** · Association study · Hall (2014)
+
+Among undergraduates, higher scores on a measure of triarchic Boldness went with higher self-reported social confidence and influence. The correlation with the Social Potency scale was 0.47.
+
+**Limit** Table 3 compares two self-report scales that cover similar ideas. The researchers did not count how often people actually initiated an unfamiliar interaction.
+
+[Development and validation of Triarchic construct scales from the psychopathic personality inventory](https://pubmed.ncbi.nlm.nih.gov/24447280/)
+
+#### A068 · Stress reactivity · E048-05
+
+**Related study** · Association study · Hall (2014)
+
+Among undergraduates, higher scores on a measure of triarchic Boldness were associated with lower scores on a questionnaire about proneness to stress. The correlation with the Stress Reaction scale was −0.36.
+
+**Limit** This is the same sample as the social confidence result in Table 3. General self-reports do not measure how much someone’s stress rose above baseline during a particular challenge.
+
+[Development and validation of Triarchic construct scales from the psychopathic personality inventory](https://pubmed.ncbi.nlm.nih.gov/24447280/)
+
+#### A007 · Sustained attention · E048-06
+
+**Related study** · Association study · Carlson (2010)
+
+Among 60 undergraduates performing a continuous attention task, higher scores on a scale of fearless dominance were linked to faster responses and differences in electrical signals recorded from the scalp.
+
+**Limit** The scale differs from triarchic Boldness. Average response speed cannot establish how well accuracy holds up over time or under pressure.
+
+[ERPs on a continuous performance task and self-reported psychopathic traits: P3 and CNV augmentation are associated with Fearless Dominance](https://pubmed.ncbi.nlm.nih.gov/20723576/)
 
 ### P049 · Meanness
 
@@ -1128,6 +1772,16 @@ In a sample consisting mostly of students, higher scores on the triarchic Meanne
 
 [Callousness and Affective Face Processing: Clarifying the Neural Basis of Behavioral-Recognition Deficits Through the Use of Brain Event-Related Potentials](https://pmc.ncbi.nlm.nih.gov/articles/PMC7009726/)
 
+#### A060 · Cooperative contribution · E049-03
+
+**Related study** · Association study · Driessen (2021)
+
+In a trust game with 86 participants, higher overall psychopathy scores were linked to less reciprocity. A model of choices linked the affective dimension of the questionnaire to how much weight participants gave to fairness.
+
+**Limit** The questionnaire did not isolate triarchic Meanness. Returning money to a partner differs from contributing to a shared goal. The model cannot establish a person’s motives or conduct outside the task.
+
+[Moral strategies and psychopathic traits](https://pubmed.ncbi.nlm.nih.gov/34472890/)
+
 ### P050 · Disinhibition
 
 #### A045 · Inhibition · E050-01
@@ -1149,3 +1803,57 @@ In a survey of 515 community participants, higher scores on the triarchic Disinh
 **Limit** Participants rated their own abilities. The study did not test the accuracy of their judgments against another person’s account.
 
 [Dissociating cognitive and affective empathy across psychopathy dimensions: The role of interoception and alexithymia](https://pubmed.ncbi.nlm.nih.gov/37457066/)
+
+#### A064 · Evidence threshold · E050-03
+
+**Related study** · Experiment · Caswell (2013)
+
+In a study of 33 people, placing an extra demand on inhibitory control slowed stopping a prepared response. The researchers did not find a corresponding change on an information sampling task.
+
+**Limit** The experiment manipulated attention demands without measuring the triarchic Disinhibition scale. A task effect cannot establish an association with that trait.
+
+[Inhibitory control contributes to "motor"--but not "cognitive"--impulsivity](https://pubmed.ncbi.nlm.nih.gov/23628696/)
+
+## Open questions
+
+The following proposals have no paper linked here yet. The absence of a note does not establish that no study exists. The tests below are suggestions for future research.
+
+### P012 Intellectual giftedness · A030 Conceptual synthesis
+
+High scores on reasoning tests can be part of the selection criteria for giftedness. They leave open whether someone can combine information from unfamiliar fields.
+
+**Proposed test**
+
+Match prior knowledge and give each participant two short explanations from different fields. Have independent readers score whether the participant’s account connects the ideas accurately. Score rule discovery separately.
+
+### P016 Hypomanic traits · A048 Behavioral initiation
+
+Setting ambitious goals, feeling energetic and starting a project are different events. A questionnaire about aspirations cannot tell us how many ideas became actions.
+
+**Proposed test**
+
+Offer the same projects with different levels of opportunity. Record goals chosen, unprompted starts, time to first action and completion separately. Track sleep and current mood.
+
+### P043 Histrionic traits · A035 Persuasion
+
+A speaker can be expressive and willing to address a group without changing anyone’s mind. Ratings of sociability leave the effect on listeners unresolved.
+
+**Proposed test**
+
+Use matched arguments and measure listeners’ views privately before and after each talk. Compare changes in belief with ratings of expressiveness and with the speaker’s willingness to volunteer.
+
+### P045 Schizoid traits · A036 Interpersonal coordination
+
+The amount of contact someone wants gives little information about how well two people coordinate once they choose to work together.
+
+**Proposed test**
+
+Ask about preferred contact first. Then measure timing and errors on an optional joint task. Vary partner familiarity, record both partners’ actions and keep participation separate from performance.
+
+### P047 Dependent personality traits · A062 Belief revision
+
+Seeking advice or agreeing in public can occur without a change in private belief. People may also have good reason to trust an informed partner.
+
+**Proposed test**
+
+Record private confidence before and after a partner disagrees. Vary the quality of the partner’s evidence independently of whether the participant’s answer is visible. Compare private updates with public agreement.

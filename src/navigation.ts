@@ -6,6 +6,7 @@ export const pages = {
   attributes: 'Attributes',
   compare: 'Compare',
   evidence: 'Evidence',
+  models: 'Models',
   about: 'About',
 }
 export type Page = keyof typeof pages

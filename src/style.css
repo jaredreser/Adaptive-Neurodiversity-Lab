@@ -86,7 +86,7 @@ header { background: var(--nav); border-bottom: 1px solid var(--subtle) }
 .brand { font-size: 19px; font-weight: 590; letter-spacing: -.035em; gap: 12px; line-height: 1.12 }
 .brand img { width: 45px; height: auto }
 [data-theme=light] .brand img { filter: brightness(.7) }
-nav { gap: clamp(24px, 2.7vw, 40px); height: 100% }
+nav { gap: clamp(22px, 2.3vw, 36px); height: 100% }
 nav a { position: relative; height: 100%; font-size: 15px; font-weight: 500; color: var(--copy) }
 nav a:hover, .github:hover { color: var(--text) }
 nav a[aria-current] { color: var(--primary) }
@@ -245,14 +245,18 @@ footer button { flex-shrink: 0 }
   .nav-tools { gap: 12px }
   .github { padding-left: 18px }
 }
+@media (max-width: 1150px) {
+  .github span, .github .lucide { display: none }
+  .navbar { gap: 16px }
+  nav { gap: 19px }
+}
 @media (max-width: 1040px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .navbar { height: 70px }
   .brand { font-size: 17px; gap: 9px }
   .brand img { width: 39px }
-  nav { gap: 24px }
+  nav { gap: 18px }
   nav a { font-size: 14px }
-  .github span, .github .lucide { display: none }
   .stats { gap: 14px; font-size: 14px }
   .stats a + a::before { margin-right: 9px }
   .toolbar { gap: 10px }
@@ -262,11 +266,16 @@ footer button { flex-shrink: 0 }
   .list .card-bottom { gap: 16px }
   .hero-art img { width: 98% }
 }
+@media (min-width: 756px) and (max-width: 918px) {
+  .brand { max-width: 194px }
+  .navbar, nav { gap: 13px }
+  .nav-tools { gap: 5px }
+  .github { padding-left: 10px }
+}
 @media (max-width: 860px) {
   .hero .wrap { width: 91% }
   .navbar { gap: 12px }
-  nav { gap: 18px }
-  .brand { max-width: 208px }
+  nav { gap: 13px }
   .stats { font-size: 13px; gap: 10px; white-space: nowrap }
   .stats a + a::before { margin-right: 5px }
   .stats svg { margin-right: 1px; width: 16px; height: 16px }
@@ -356,6 +365,10 @@ footer button { flex-shrink: 0 }
   .browse { font-size: 0; gap: 0 }
   .results { padding-block: 18px 30px }
 }
+@media (min-width: 366px) and (max-width: 409px) {
+  nav { gap: 6px }
+  nav a { font-size: 13px }
+}
 @media (max-width: 399px) {
   .stats { font-size: 12px; gap: 10px }
   .stats a + a::before { margin-right: 5px }
@@ -368,8 +381,8 @@ footer button { flex-shrink: 0 }
   .stats svg { display: none }
   .brand { max-width: 190px }
   .hero-art { right: -16% }
-  nav { gap: 5px }
-  nav a { font-size: clamp(11.5px, 3.85vw, 13px) }
+  nav { gap: 4px }
+  nav a { font-size: clamp(11px, 3.62vw, 13px); letter-spacing: -.015em }
   .card { padding-inline: 16px }
   .list .identity { grid-template-columns: 1fr }
   .list .code { display: none }

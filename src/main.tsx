@@ -4,6 +4,7 @@ import { App } from './App'
 import './style.css'
 import './details.css'
 import './evidence.css'
+import './models.css'
 import './print.css'
 
 createRoot(document.getElementById('root')!).render(<App/>)

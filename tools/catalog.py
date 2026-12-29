@@ -138,9 +138,27 @@ def validate_evidence(notes, ps, attrs):
     return len(citations), len({(p, a) for p, a, _ in links})
 
 
+def validate_questions(questions, notes, ps):
+    proposed = {(p["id"], a) for p in ps for a in p["focus_attributes"].split()}
+    covered = {(s["profile_id"], s["attribute_id"]) for s in notes}
+    remaining = proposed - covered
+    for q in questions:
+        require(list(q) == ["id", "profile_id", "attribute_id", "reason", "test"] and
+                all(v and v == v.strip() and not re.search(r"[\r\n|]", v) and v[0] not in "=+-@"
+                    for v in q.values()),
+                "Malformed open question")
+        key = (q["profile_id"], q["attribute_id"])
+        require(key in remaining and q["id"] == "G" + key[0][1:] + "-" + key[1][1:],
+                f"Duplicate, mismatched or already covered open question {key}")
+        remaining.remove(key)
+    require(not remaining, f"Add a test or study note for the uncovered proposals {sorted(remaining)}")
+
+
 def render_evidence(ps, attrs):
     notes = read(ROOT / "data" / "evidence.csv")
     papers, pairs = validate_evidence(notes, ps, attrs)
+    questions = read(ROOT / "data" / "open_questions.csv")
+    validate_questions(questions, notes, ps)
     by_profile = groups(notes, "profile_id")
     lookup = {a["id"]: a for a in attrs}
     lines = ["# Study notes", "",
@@ -151,8 +169,11 @@ def render_evidence(ps, attrs):
              "A **direct match** studies the profile and measure. A **related study** differs in population, "
              "task or setting. Either can report mixed results or no clear difference. These labels describe "
              "scope. They cannot establish evidence quality or predict an individual’s behavior.", "",
+             "These AI-assisted summaries draw on abstracts and selected full texts. They have not had independent "
+             "expert review. Check the original paper before citing a result.", "",
              "This collection is selective. An unlisted pairing remains open. The original research questions "
-             "and the studies summarized here may concern different attributes.", ""]
+             "and the studies summarized here may concern different attributes.", "",
+             "[Proposals still missing study notes](#open-questions) · [Open questions CSV](data/open_questions.csv)", ""]
     collections = groups(ps, "group")
     lines.extend(f"- [{name}](#{anchor(name)})" for name in collections)
     for name, rows in collections.items():
@@ -168,6 +189,14 @@ def render_evidence(ps, attrs):
                           f"**{fit}** · {n['design']} · {n['first_author']} ({n['year']})", "",
                           n["finding"], "", "**Limit** " + n["limitation"], "",
                           f"[{n['title']}]({n['source_url']})"]
+    names = {p["id"]: p["name"] for p in ps}
+    lines += ["", "## Open questions", "",
+              "The following proposals have no paper linked here yet. The absence of a note does not establish "
+              "that no study exists. The tests below are suggestions for future research."]
+    for q in questions:
+        pid, aid = q["profile_id"], q["attribute_id"]
+        lines += ["", f"### {pid} {names[pid]} · {aid} {lookup[aid]['name']}", "", q["reason"], "",
+                  "**Proposed test**", "", q["test"]]
     print(f"Checked {len(notes)} notes from {papers} papers covering {pairs} pairings.")
     return "\n".join(lines) + "\n"
 

@@ -1,4 +1,5 @@
 import Papa from 'papaparse'
+import questionsCsv from '../data/open_questions.csv?raw'
 import csv from '../data/evidence.csv?raw'
 import { attributes, findAttribute, findProfile, normalize, profiles, read, type Attribute, type Profile } from './catalog'
 
@@ -32,6 +33,21 @@ export const studies: Study[] = read<StudyRow>(csv).map(row => {
   return { ...row, profile, attribute, searchText }
 })
 
+interface QuestionRow {
+  id: string
+  profile_id: string
+  attribute_id: string
+  reason: string
+  test: string
+}
+
+export const openQuestions = read<QuestionRow>(questionsCsv).map(q => {
+  const profile = findProfile(q.profile_id)
+  const attribute = findAttribute(q.attribute_id)
+  if (!profile || !attribute) throw new Error('Unknown catalog ID in ' + q.id)
+  return { ...q, profile, attribute }
+})
+
 export const fitLabels = {
   direct: 'Direct match',
   related: 'Related study',
@@ -40,9 +56,9 @@ export const fitLabels = {
 }
 
 export const topics = [
-  { name: 'Threat responses', ids: ['A012', 'A038', 'A049', 'A053'] },
-  { name: 'Iterative Updating', ids: ['A013', 'A014', 'A061', 'A062', 'A064', 'A011', 'A026', 'A030'] },
-  { name: 'Foraging', ids: ['A050', 'A051', 'A054', 'A070'] },
+  { name: 'Threat responses', model: 'threat', ids: ['A012', 'A038', 'A049', 'A053'] },
+  { name: 'Iterative Updating', model: 'updating', ids: ['A013', 'A014', 'A061', 'A062', 'A064', 'A011', 'A026', 'A030'] },
+  { name: 'Foraging', model: 'foraging', ids: ['A050', 'A051', 'A054', 'A070'] },
 ]
 
 export const papers = (entries: Study[]) => new Set(entries.map(s => s.source_url)).size
