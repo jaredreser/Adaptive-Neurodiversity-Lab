@@ -6,6 +6,34 @@ A research companion to Jared Reser’s [Adaptive Neurodiversity](https://adapti
 
 [Browse profiles and research questions](PROFILES.md) · [Explore attributes and tasks](ATTRIBUTES.md) · [Read the project brief](PROJECT_CONTEXT.md)
 
+## Interactive site
+
+Search **Profiles** by name, ID, research question or proposed attribute. Filter by group and profile type. In **Attributes**, browse the 12 domains, open a task and follow its links back to relevant profile questions. Press `/` to focus search and `Esc` to close a detail view.
+
+Select **Compare** on two profiles, or open the Compare tab for Autism and ADHD. Select a name to change it. The table shows which measures the questions propose. Unlisted measures have no implied value. Use **Copy link** to return to a pair and **Print** for a handout. **About** includes research examples, scope limits and downloads of both CSVs.
+
+### Run locally
+
+Use Node.js 22.13+ on the 22.x line or Node.js 24+, npm and Python 3.10+. From the repository root, run
+
+```sh
+npm ci
+npm run dev
+```
+
+| Command | Result |
+|---|---|
+| `npm run build` | Type-checks the site and builds `dist/` with a versioned offline cache. |
+| `npm run preview` | Serves the existing production build locally. |
+| `npm run standalone` | Also produces `standalone/Adaptive-Neurodiversity-Lab.html`. Open this single file directly in a browser, even offline. |
+| `npm test` | Validates the catalog, builds both versions and runs the browser and accessibility tests. |
+
+For tests, install Chromium once with `npx playwright install chromium`, or point `CHROMIUM_PATH` at an existing executable. The test server uses port 4173 on the loopback interface.
+
+The React and TypeScript app reads the two CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
+
+Search terms, filters and IDs can appear in the URL fragment of a copied link. The app uses local storage for the theme. It has no analytics, login or ratings service.
+
 ## A comparison to try
 
 Imagine scanning a trail for snakes. One observer calls out at nearly every curved stick. Another waits for movement. Count the snakes each observer spots and the sticks each mistakes for a snake. Now change how often snakes appear and how costly it is to miss one.
@@ -51,7 +79,7 @@ Each domain contains six attributes. Select a domain for definitions and example
 
 ## Working with the data
 
-The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. This release contains the catalog only. Ratings and the earlier interactive prototype are separate. These prompts for research cannot diagnose anyone or estimate an individual’s abilities.
+The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. The site uses the catalog only. Ratings and the earlier interactive prototype remain separate. These prompts for research cannot diagnose anyone or estimate an individual’s abilities.
 
 The first 23 profile IDs and 48 attribute IDs match the earlier draft. Additional entries have `origin=added`. Profile questions link to attributes through the space-separated IDs in `focus_attributes`.
 

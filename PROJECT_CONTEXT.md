@@ -49,6 +49,8 @@ The check reads the local file without copying it. It matches names to IDs and c
 
 The illustrative 1–10 scale is ordinal. Five was a chosen reference. Higher means more of the attribute. Preserve reasons and source links alongside any imported values. Never substitute a midpoint for an unknown or copy a composite rating to a related facet. Show evidence coverage beside any comparison. Vary the evidence filter and report when the conclusion changes. Avoid a single total score.
 
-## Suggested next build
+## Catalog website
 
-Start with a searchable offline catalog and a mobile-friendly side-by-side view. Load the CSVs with a proper CSV reader, preserve their stable IDs, and offer filters by group, kind and domain. Test keyboard navigation, narrow screens and blank scores. Keep the next step separate from longer-term ideas such as environmental simulations, complementary teams and exploratory clustering.
+The [website](README.md#interactive-site) reads the two CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
+
+Autism and ADHD illustrate a shared proposed measure, hyperfocus. Users can substitute any two distinct profiles. The About examples connect the trail scenario, Iterative Updating and evidence thresholds to task definitions. The site includes no ratings, estimates or rankings. Environmental simulations, team models and clustering remain proposals.
