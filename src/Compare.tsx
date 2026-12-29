@@ -70,7 +70,7 @@ function ComparisonCard({ profile: p, change }: { profile: Profile, change: () =
 }
 
 export function Compare({ pair }: { pair: [Profile, Profile] }) {
-  const [changing, setChanging] = useState<0 | 1 | null>(null)
+  const [changing, setChanging] = useState<Profile | null>(null)
   const [a, b] = pair
   const focus = [...new Set([...a.focus, ...b.focus])]
   const shared = focus.filter(item => a.focus.includes(item) && b.focus.includes(item))
@@ -86,8 +86,8 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
     </div>
     <p>Choose any two profiles to compare their research questions and proposed measures. No ratings are assigned.</p>
     <div className="pair">
-      <ComparisonCard profile={a} change={() => setChanging(0)}/>
-      <ComparisonCard profile={b} change={() => setChanging(1)}/>
+      <ComparisonCard key={a.id} profile={a} change={() => setChanging(a)}/>
+      <ComparisonCard key={b.id} profile={b} change={() => setChanging(b)}/>
       <a className="swap icon-btn" href={compareHref(b, a)} aria-label="Swap profiles" title="Swap profiles">
         <ArrowLeftRight size={17}/>
       </a>
@@ -115,9 +115,9 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
       </table>
       <p className="caution"><span className="screen-only">Select an attribute for its definition and example task. </span>Background sources provide context for the profiles. They do not establish comparative results.</p>
     </section>
-    {changing !== null && <Picker except={changing ? a : b} close={() => setChanging(null)}
+    {changing !== null && <Picker except={changing === a ? b : a} close={() => setChanging(null)}
       choose={p => {
-        location.hash = changing ? compareHref(a, p) : compareHref(p, b)
+        location.hash = changing === a ? compareHref(p, b) : compareHref(a, p)
         setChanging(null)
       }}/>}
   </div>

@@ -93,6 +93,7 @@ test('select, replace, compare, swap and reopen a shareable comparison without s
   await expect(page.getByText('Unlisted')).toHaveCount(2)
   await expect(page.locator('td')).not.toContainText([/\d/])
   await page.getByRole('link', {name:'Swap profiles'}).click()
+  await expect(page.locator('.choose b')).toHaveText(['ADHD', 'Autism'])
   await page.getByRole('button', {name:'Change profile, currently P001 Autism'}).click()
   await page.getByRole('dialog').getByRole('searchbox').fill('P050')
   await page.getByRole('dialog').getByText('Disinhibition', { exact: true }).click()
