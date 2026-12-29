@@ -155,6 +155,26 @@ test('a return visit prefers the public page and preserves the complete offline 
   await expect(page.getByText(/Reading the offline catalog/)).toBeVisible()
 })
 
+test('offline navigation accepts HTML cached after a static host redirect', async ({page, context}) => {
+  await page.goto('/#/about')
+  await expect(page.getByText(/ready for offline use/)).toBeVisible()
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
+  // The local test server redirects a directory without its trailing slash.
+  // Use that real redirect to reproduce a host canonicalizing /index.html to /.
+  const expected = await page.evaluate(async () => {
+    const cache = await caches.open((await caches.keys()).find(k => k.startsWith('adaptive-neurodiversity:'))!)
+    const redirected = await fetch('/assets')
+    const text = await redirected.clone().text()
+    await cache.put(new URL('index.html', document.baseURI), redirected)
+    return { redirected: redirected.redirected, text }
+  })
+  expect(expected.redirected).toBe(true)
+  await context.setOffline(true)
+  const reload = await page.reload()
+  expect(reload?.fromServiceWorker()).toBe(true)
+  expect(await reload?.text()).toEqual(expected.text)
+})
+
 test('narrow screens support selection and long clinical labels', async ({page}) => {
   for (const width of [320, 375, 430, 541, 768, 1024, 1280]) {
     await page.setViewportSize({width, height: 800})

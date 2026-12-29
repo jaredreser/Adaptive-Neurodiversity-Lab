@@ -40,6 +40,16 @@ self.addEventListener('fetch', event => {
       } catch { /* Use the precached page. */ }
     }
     const cache = await caches.open(cacheName)
-    return (await cache.match(key)) || fetch(request)
+    const saved = await cache.match(key)
+    if (!saved) return fetch(request)
+    // Static hosts can redirect /index.html to /. Browsers reject a response
+    // with a redirect history for a manual-redirect navigation, even offline.
+    // Return the final cached body and headers without the intermediate hop.
+    if (request.mode === 'navigate' && saved.redirected) {
+      return new Response(saved.body, {
+        status: saved.status, statusText: saved.statusText, headers: saved.headers,
+      })
+    }
+    return saved
   })())
 })
