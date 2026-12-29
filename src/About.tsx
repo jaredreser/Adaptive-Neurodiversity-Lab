@@ -5,6 +5,7 @@ import interpretationUrl from '../data/interpretations.csv?url'
 import profilesUrl from '../data/profiles.csv?url'
 import attributesUrl from '../data/attributes.csv?url'
 import { EvidenceDownloads } from './StudyNotes'
+import { RatingDownloads } from './Ratings'
 import { findAttribute, repository } from './catalog'
 import { ExternalLink } from './Controls'
 import { openDetail } from './navigation'
@@ -97,7 +98,8 @@ export function About() {
       <p><strong>Attributes describe what to measure.</strong> Each has a definition and an example task. The suggested links in Compare indicate what a research question asks about. An unlisted measure falls outside that question.</p>
       <p><strong>Study notes summarize selected papers.</strong> In the <a className="text-link" href="#/evidence">evidence library</a>, a direct match covers the profile and the attribute. A related study uses a different population, measure or setting. Both can report a difference, mixed results or no clear difference. These labels describe how closely a study fits the question.</p>
       <p><strong>Check the original paper.</strong> The AI-assisted notes draw on abstracts and selected full texts. They have not had independent expert review. Each note links to its source and describes a limitation. <a className="text-link" href="#/evidence?view=questions">Open questions</a> explain why some proposed measures still lack a study note.</p>
-      <p><strong>No scores or rankings.</strong> This collection is selective. It cannot establish scientific consensus, diagnose anyone or estimate an individual’s abilities. Several notes can come from the same paper, and reviews can cover some of the same participants as individual studies.</p>
+      <p><strong>Ratings are hypotheses.</strong> The <a className="text-link" href="#/ratings">ratings matrix</a> opens with research-supported directions. All numbers on the 1–10 scale are AI-assisted judgments. Indirect estimates (I) and speculative judgments (S) are both speculative. A 5 predicts similar performance in a particular setting. It does not establish equivalence.</p>
+      <p><strong>Keep the task in view.</strong> This collection is selective. It cannot establish consensus, rank groups, diagnose anyone or estimate an individual’s abilities. Several notes can come from the same paper, and reviews may overlap individual studies.</p>
     </section>
     <section>
       <h2>Data and sources</h2>
@@ -107,6 +109,7 @@ export function About() {
         <a className="action" download="attributes.csv" href={attributesUrl}><Download size={16}/>Attributes CSV</a>
         <a className="action" download="interpretations.csv" href={interpretationUrl}><Download size={16}/>Interpretations CSV</a>
         <EvidenceDownloads/>
+        <RatingDownloads/>
         <a className="action" href={questionsUrl} download="open_questions.csv"><Download size={16}/>Open questions CSV</a>
       </div>
       <Access/>

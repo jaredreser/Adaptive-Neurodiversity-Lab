@@ -42,7 +42,7 @@ interface InterpretationRow {
 }
 
 // Cite each paper once, even when a single paper contributes several measures.
-const byNote = new Map(studies.map(s => [s.id, s]))
+export const byNote = new Map(studies.map(s => [s.id, s]))
 export const interpretations = new Map(parseCsv<InterpretationRow>(interpretationCsv).map(row => {
   const citations = new Map<string, Study>()
   for (const id of row.note_ids.split(' ')) {

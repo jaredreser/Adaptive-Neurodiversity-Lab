@@ -1,0 +1,162 @@
+/* Evidence basis is redundant with the letter on every numerical estimate. */
+[data-basis="R"] { --basis: var(--primary) }
+[data-basis="I"] { --basis: hsl(259 92% var(--tint)) }
+[data-basis="S"] { --basis: var(--copy) }
+.ratings { padding-top: 40px }
+.ratings .library-intro { max-width: 833px }
+.rating-link { margin-top: 14px }
+.rating-methods .text-link { margin-top: 12px }
+.rating-filters, .rating-legend, .rating-status, .rating-comparison, .rating-mode, .rating-scope, .rating-mode button,
+.rating-scope button, .basis-key, .basis-key span, .rating-options, .rating-options label {
+  display: flex; align-items: center; gap: 8px;
+}
+.rating-filters, .rating-legend, .rating-comparison { justify-content: space-between; gap: 14px; flex-wrap: wrap }
+.rating-filters { margin: 24px 0 16px }
+.rating-mode { gap: 27px }
+.rating-mode button { color: var(--copy); font-weight: 510; min-height: 43px; border-bottom: 2px solid transparent; font-size: 15px }
+.rating-mode button[aria-pressed=true] { border-color: var(--primary); color: var(--primary) }
+.rating-mode button:hover, .rating-scope button:hover { color: var(--text) }
+.rating-scope { gap: 2px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 4px }
+.rating-scope button { min-height: 36px; padding: 8px 12px; border-radius: 8px; color: var(--copy); font-size: 14px; font-weight: 510; transition: none }
+.rating-scope button span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px }
+.rating-scope button[aria-pressed=true], .rating-scope button[aria-pressed=true] span { color: var(--ink); background: var(--button) }
+.rating-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px }
+.rating-controls.for-profile { grid-template-columns: repeat(4, minmax(0,1fr)) }
+.rating-controls .select { width: auto }
+.rating-controls .select.active { color: var(--text); border-color: var(--edge) }
+.rating-legend { margin-block: 14px 28px; min-height: 32px }
+.basis-key, .rating-options { flex-wrap: wrap; gap: 8px 21px; font-size: 13px; color: var(--copy) }
+.basis-key span { gap: 0 }
+.basis-key b { margin-right: 6px }
+.basis-key .full-key { display: inline; white-space: pre }
+.small-options { display: none }
+.basis-key b { color: var(--basis); background: color-mix(in srgb, var(--basis) 10%, var(--panel)); font-weight: 650;
+  font-size: 12px; width: 21px; height: 21px; display: grid; place-items: center; border-radius: 5px }
+.rating-options label { min-height: 32px; cursor: pointer; gap: 7px }
+.rating-options input { width: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: var(--button) }
+.rating-status { margin-bottom: 14px; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; overflow-wrap: anywhere }
+.rating-status h2 { font-size: clamp(20px, 2.2vw, 25px) }
+.rating-status [role=status] { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
+.expand-grid { margin-left: auto; font-size: 13px }
+.grid-jump { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; margin-bottom: 14px }
+.grid-jump .select { width: min(100%, 275px); height: 38px; font-size: 14px }
+.grid-jump p { font-size: 14px }
+.rating-table.full-grid tr > :nth-child(6n + 7) { border-right: 2px solid var(--edge) }
+.rating-comparison { margin: -4px 0 16px; gap: 7px }
+.rating-comparison p { font-size: 14px; line-height: 1.5; max-width: 730px }
+.rating-table { --row-label: 215px; --column-size: 120px; font-variant-numeric: tabular-nums }
+.rating-table td { height: 1px }
+.rating-table td a.open-rating { height: 100%; padding: 6px; min-height: 52px; gap: 14px }
+.rating-table td a:hover { background: color-mix(in srgb, var(--basis) 7%, var(--panel)) }
+.rating-table th button { padding-block: 12px; font-size: 14px }
+.rating-table tbody .code { display: inline; font-size: 11px; margin-right: 9px; color: var(--muted) }
+.rating-table th .code { font-size: 11px }
+.score-badge {
+  display: inline-flex; flex: none; align-items: baseline; gap: 5px; justify-content: center; color: var(--basis);
+  background: color-mix(in srgb, var(--basis) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--basis) 17%, var(--panel));
+  padding: 5px 10px; min-width: 57px; border-radius: 8px; font-weight: 620; font-size: 17px; line-height: 1.2;
+}
+.score-badge small { font-size: .69em; font-weight: 600 }
+[data-basis="S"] .score-badge { background: var(--surface); border-color: var(--line) }
+.open-rating:hover .score-badge { border-color: var(--basis) }
+.rating-table .excluded { color: var(--muted); font-size: 13px }
+.rating-table.list-ratings, .rating-table.duo { --row-label: 27% }
+.rating-table.list-ratings td a { justify-content: start; padding: 12px 17px }
+.rating-table .row-reason { text-align: left; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere }
+.rating-table .row-reason strong { display: block; font-size: 12px; color: var(--muted); margin-top: 3px }
+.rating-table.list-ratings thead th:nth-child(2) { text-align: left; padding-left: 8px }
+.rating-table.list-ratings thead .code, .rating-table.duo thead .code { display: inline; margin-right: 8px }
+.rating-scroll:has(.list-ratings, .duo) { scroll-padding-inline: 0 }
+.ratings .empty { padding: 46px 10px; border: 1px dashed var(--edge); border-radius: 14px }
+.ratings .empty h2 { font-size: 21px }
+.ratings .empty p { font-size: 15px }
+.rating-detail { overflow-wrap: anywhere }
+.rating-detail h2 { font-size: clamp(26px, 4vw, 34px) }
+.rating-detail h2 span { display: block; font-size: 17px; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 6px; color: var(--copy) }
+.rating-explanation { margin-top: 20px; border-radius: 14px; padding: 19px; background: color-mix(in srgb, var(--basis) 6%, var(--panel)); border: 1px solid var(--line) }
+.score-line { display: flex; align-items: center; gap: 14px; margin-bottom: 14px }
+.score-line .score-badge { font-size: 25px; min-width: 76px; padding-block: 10px }
+.score-line h3 { font-size: 17px; color: var(--basis); letter-spacing: -.01em }
+.score-line p { font-size: 13px; margin-top: 5px }
+.rating-explanation > p { font-size: 17px; color: var(--text) }
+.rating-explanation .basis-explanation { font-size: 14px; color: var(--copy); margin-top: 10px }
+.rating-detail > h3, .rating-detail section > h3 { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 22px 0 9px }
+.rating-detail h3 svg { color: var(--primary) }
+.rating-detail > p + p { margin-top: 8px }
+.rating-detail strong { color: var(--text); font-weight: 560; margin-right: 5px }
+.rating-detail .other-measure { color: var(--primary); margin-bottom: 12px; font-size: 14px }
+.rating-related { margin-top: 17px; display: flex; align-items: start; flex-direction: column; gap: 12px }
+@media (max-width: 1110px) {
+  .rating-mode { gap: 16px }
+  .rating-scope button { gap: 6px; padding-inline: 8px }
+  .rating-controls { gap: 10px }
+  .rating-legend, .rating-filters { gap: 10px }
+  .rating-legend { margin-bottom: 19px }
+}
+@media (max-width: 985px) {
+  .rating-filters { margin-top: 14px; gap: 14px }
+  .rating-scope { width: 100% }
+  .rating-scope button { flex: 1; justify-content: center }
+  .rating-controls.for-profile { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 755px) {
+  .rating-table { --row-label: 128px; --column-size: clamp(94px, 28vw, 120px) }
+  .rating-table :is(th,td) button { font-size: 13px; padding-inline: 8px }
+  .rating-table tbody .code { display: block; margin: 0 0 3px }
+  .rating-table.list-ratings { --row-label: 34% }
+  .rating-table.duo { --row-label: 35% }
+  .rating-table.list-ratings td a { align-items: start; flex-direction: column; height: auto; gap: 6px; padding: 10px }
+  .rating-table .row-reason { font-size: 13px }
+  .rating-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .rating-controls:not(.for-profile) .search { grid-column: 1 / -1 }
+  .rating-mode { width: 100%; justify-content: space-between }
+  .rating-status { margin-bottom: 10px; gap: 5px 14px }
+  .rating-mode button { font-size: 14px }
+  .ratings .section-title .save-view { display: none }
+  .rating-table.list-ratings thead th:nth-child(2) { padding-left: 2px }
+  .rating-scope button { font-size: 13px }
+  .rating-controls .field, .rating-controls .field.search { height: 42px }
+  .rating-mode { gap: 5px }
+  .rating-legend { margin-block: 12px 16px }
+  .rating-legend, .rating-options, .basis-key { gap: 7px 13px }
+  .ratings .rating-options { width: 100% }
+}
+@media (max-width: 540px) {
+  .rating-filters { gap: 10px; margin-bottom: 12px }
+  .rating-scope { align-items: stretch; padding: 3px }
+  .rating-scope button { font-size: clamp(12px, 3.2vw, 14px); flex-direction: column; padding: 6px 2px; gap: 4px; line-height: 1.2 }
+  .rating-scope button span { font-size: 12px }
+  .rating-controls { gap: 8px }
+  .rating-controls .select svg:first-child { display: none }
+  .ratings { padding-top: 24px }
+  .ratings .actions { flex: none; white-space: nowrap }
+  .ratings .section-title .eyebrow { font-size: 9px; letter-spacing: .09em }
+  .ratings .library-intro { font-size: 14px }
+  .ratings .rating-methods { font-size: 14px; margin-top: 7px }
+  .rating-filters { margin-top: 10px }
+  .small-options { display: inline-flex; font-size: 12px; min-height: 32px }
+  .small-options[aria-expanded=false] + .rating-options { display: none }
+  .small-options[aria-expanded=true] svg { transform: rotate(180deg) }
+  .rating-legend { margin-block: 8px 12px }
+  .basis-key .full-key { display: none }
+  .rating-controls.for-profile .search, .rating-controls.for-profile .select:nth-child(3) { grid-column: 1 / -1 }
+  .rating-mode button { gap: 5px; font-size: 13px }
+  .rating-options, .basis-key { font-size: 12px }
+  .rating-explanation { padding: 13px }
+  .score-line { gap: 10px }
+  .score-line h3 { font-size: 15px }
+  .score-line .score-badge { padding: 8px; min-width: 61px; font-size: 21px }
+  .rating-detail .rating-explanation > p:not(.basis-explanation) { font-size: 16px }
+  .rating-table.duo thead th button { font-size: 12px; padding-inline: 4px }
+  .rating-table.duo thead .code { display: block; margin: 0 0 4px }
+}
+@media (max-width: 385px) {
+  .ratings .section-title .eyebrow svg { display: none }
+  .rating-legend { gap: 0 }
+  .rating-mode svg { display: none }
+  .rating-scope button { font-size: 11px }
+  .rating-table { --row-label: 113px; --column-size: 91px }
+  .rating-table :is(th,td) button { font-size: 12px }
+  .rating-table.duo { --row-label: 36% }
+  .rating-detail .score-line { align-items: start }
+}

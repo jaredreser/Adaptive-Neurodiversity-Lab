@@ -1,0 +1,51 @@
+profile_id,profile,A001,A002,A003,A004,A005,A006,A007,A008,A009,A010,A011,A012,A013,A014,A015,A016,A017,A018,A019,A020,A021,A022,A023,A024,A025,A026,A027,A028,A029,A030,A031,A032,A033,A034,A035,A036,A037,A038,A039,A040,A041,A042,A043,A044,A045,A046,A047,A048,A049,A050,A051,A052,A053,A054,A055,A056,A057,A058,A059,A060,A061,A062,A063,A064,A065,A066,A067,A068,A069,A070,A071,A072
+P001,Autism,R,R,R,I,R,I,I,R,I,S,S,S,R,S,R,S,S,S,I,R,S,S,S,S,R,S,S,I,I,I,R,R,I,S,I,I,S,S,S,S,S,S,S,R,I,S,R,S,S,S,S,S,S,I,S,S,S,S,I,I,S,S,I,I,I,S,S,S,S,S,S,S
+P002,ADHD,S,S,S,S,S,R,R,I,S,S,S,S,R,S,I,S,I,S,S,S,S,S,S,S,I,S,S,S,S,S,R,S,S,I,S,S,S,S,I,S,S,R,I,R,R,I,R,S,S,I,I,S,S,I,S,S,S,S,S,S,I,S,S,S,S,S,I,R,S,I,S,S
+P003,AuDHD,S,S,S,S,S,S,I,I,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P004,Dyslexia,S,R,S,S,S,S,S,S,R,S,S,S,R,S,S,S,R,S,I,S,S,I,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,R,S,S,S,S,S,S,S,S,S
+P005,Dyscalculia,S,S,S,S,S,S,R,S,S,S,I,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P006,Dyspraxia / DCD,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,I,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,I,S,S,S,S,S,S
+P007,Tourette syndrome,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,R,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,R,I,S,S,S,S,S,S
+P008,Synesthesia,R,S,I,S,S,S,S,S,S,S,I,S,I,S,R,S,S,S,S,S,S,S,R,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P009,Aphantasia,S,S,S,S,S,S,S,S,S,S,S,S,I,S,R,S,S,I,S,S,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I
+P010,Hyperphantasia,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P011,Cognitive disengagement syndrome,S,S,S,S,S,S,R,S,S,I,I,S,R,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,S,S
+P012,Intellectual giftedness,S,S,S,S,S,S,R,S,S,I,I,S,I,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P013,Anxiety,S,S,S,S,S,S,S,S,S,S,I,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,I,I,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S
+P014,Obsessive-compulsive traits,S,S,S,S,I,S,S,S,S,S,I,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S
+P015,Depressive withdrawal,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S
+P016,Hypomanic traits,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,I,R,S,S,I,S,S,S,S,S,I,S,S,R,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P017,Schizotypy,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,I,I,S,R,S,S,R,I,I,I,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,I,S,S,S,S,S,S,S,S
+P018,Schizophrenia-related traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S
+P019,PTSD-related hypervigilance,S,S,S,I,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,I,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S
+P020,Borderline traits,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,R,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,I,S,S,I,S,S,S,S,S,S,I,I,S,S,S
+P021,Psychopathic traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S
+P022,Insomnia,S,S,S,S,S,S,I,S,S,I,S,S,R,S,R,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,I,I,S,S,S,S
+P023,High sensory sensitivity,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,I,S,S,S,S,S,S,S,R,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,I
+P024,Developmental language disorder,S,S,S,S,S,S,R,S,S,S,I,S,R,S,S,S,I,S,I,S,S,I,S,S,S,S,S,S,S,S,R,I,S,S,S,S,S,S,S,S,S,S,I,R,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S
+P025,Intellectual disability,S,S,S,S,S,S,S,S,S,I,S,S,R,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,R,R,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S
+P026,Down syndrome,S,S,S,S,S,S,I,S,S,I,S,S,R,S,S,S,I,I,S,S,S,I,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,R,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S
+P027,Williams syndrome,S,R,S,S,S,S,I,S,I,S,S,S,R,S,S,S,S,I,S,S,S,S,R,S,S,S,S,S,S,S,R,S,S,I,S,S,S,S,S,S,S,S,I,S,I,S,S,I,S,I,S,S,I,S,R,S,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S
+P028,Social anxiety under evaluation,S,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,R,S,S,S,I,S,I,S,S,S,I,I,S,S,S
+P029,OCD with contamination concerns,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,I,S,I,S,S,S,S,I,S,S,S,S,S,S,S,S,S,I,S,I,I,S,S,S,I,S,S,S
+P030,PTSD-related avoidance,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S
+P031,Dissociative detachment,S,S,S,S,S,S,I,S,S,S,I,S,I,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,R,S,S,I,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P032,Major depression with anhedonia,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,I,S,I,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,I,S,S
+P033,Bipolar disorder between episodes,S,S,S,S,S,I,I,S,S,I,R,S,R,S,R,S,S,I,S,S,S,S,S,I,S,S,S,S,S,S,I,R,S,S,S,S,I,S,S,R,S,S,I,S,R,I,S,S,S,S,S,I,S,I,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,S,I,I
+P034,Bipolar disorder during mania,S,S,S,S,S,S,I,S,S,S,S,S,R,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,S,S,S,I,S,I,S,S,S,S,S,I,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,S,S,I,S,S
+P035,Bipolar disorder during depression,S,S,S,S,S,S,R,S,S,I,S,S,R,S,I,S,S,R,S,S,S,S,I,S,S,S,I,S,S,S,R,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,I,S,S
+P036,Negative schizotypy,S,S,S,S,S,S,S,S,S,I,S,S,I,S,R,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,R,I,R,I,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,I,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S
+P037,Disorganized schizotypy,I,S,S,S,S,S,S,S,S,S,S,S,I,S,I,I,S,S,S,S,S,S,S,S,S,I,S,S,S,I,R,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P038,Schizophrenia with prominent positive symptoms,S,S,S,S,S,S,S,S,S,S,S,S,S,I,R,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S
+P039,Schizophrenia with prominent negative symptoms,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,S,S,S,S,I,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S
+P040,Schizophrenia in symptomatic remission,S,S,S,S,S,S,I,S,S,R,I,S,I,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,I,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,I,S,S
+P041,Borderline personality disorder,S,S,S,S,S,S,S,S,S,S,I,S,I,I,I,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,I,I,I,R,S,S,S,S,S,S,I,S,S,S,R,S,I,S,S,S,S,S,I,S,S,S,S,I,S,I,S,S,S,S,S,S,S,I,I,S,S,S
+P042,Grandiose narcissistic traits,S,S,S,S,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,I,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P043,Histrionic traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,I,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P044,Paranoid traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,R,S,S,I,S,S,S,I,S,S,S,S,S,S,S,S,R,S,I,S,I,S,I,S,S,S,S,S,S,S,S,I,S,I,S,S,S,S,S,S,S,S
+P045,Schizoid traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P046,Avoidant personality traits,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S
+P047,Dependent personality traits,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S
+P048,Boldness,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,I,S,S,S,S,I,S,S,I,S,S,S,S,S,I,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S
+P049,Meanness,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S
+P050,Disinhibition,S,S,S,S,S,S,I,S,S,S,S,S,I,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,I,I,S,S,S,S,S,S,S,S,S,S,S,I,S,S,S,S,S,S,S,S,S,S,S,S,S,S,S,I,S,S,I,S,S,S,I,S,S,S,S

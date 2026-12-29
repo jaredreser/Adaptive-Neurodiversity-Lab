@@ -1,5 +1,5 @@
 import { BookOpen, Circle, CircleDot, Download, Minus, Diamond } from 'lucide-react'
-import evidenceUrl from '../data/evidence.csv?url'
+import evidenceCsv from '../data/evidence.csv?raw'
 import type { Attribute, Profile } from './catalog'
 import { ExternalLink } from './Controls'
 import { coverageCsv, fitLabels, interpretations, notesFor, openQuestions, studyHref, type Study } from './evidence'
@@ -12,11 +12,13 @@ export function Match({ fit, label = true }: { fit: keyof typeof fitLabels, labe
     {label && fitLabels[fit]}</span>
 }
 
-function downloadMap() {
-  const url = URL.createObjectURL(new Blob([coverageCsv()], { type: 'text/csv;charset=utf-8' }))
+const evidenceUrl = URL.createObjectURL(new Blob([evidenceCsv], { type: 'text/csv;charset=utf-8' }))
+
+export function downloadCsv(filename: string, csv: string) {
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = 'evidence-map.csv'
+  anchor.download = filename
   document.body.append(anchor)
   anchor.click()
   anchor.remove()
@@ -26,7 +28,7 @@ function downloadMap() {
 export function EvidenceDownloads() {
   return <>
     <a className="action" download="evidence.csv" href={evidenceUrl}><Download size={16}/>Evidence CSV</a>
-    <button type="button" className="action" onClick={downloadMap}><Download size={16}/>Full map CSV</button>
+    <button type="button" className="action" onClick={() => downloadCsv('evidence-map.csv', coverageCsv())}><Download size={16}/>Full map CSV</button>
   </>
 }
 

@@ -2,11 +2,35 @@
 
 **[Open the public site](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/)** · [Study notes](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence) · [Evidence map](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?view=map) · [Open questions](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?view=questions) · [Models](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/models)
 
-**50 profiles · 72 attributes · 12 domains**
+**50 profiles · 72 attributes · 12 domains · 3,600 numerical estimates**
 
 A research companion to Jared Reser’s [Adaptive Neurodiversity](https://adaptiveneurodiversity.com/). The central question is when a trait helps, what it costs and how the answer changes across environments.
 
 [Browse profiles and research questions](PROFILES.md) · [Explore attributes and tasks](ATTRIBUTES.md) · [Read the project brief](PROJECT_CONTEXT.md)
+
+## Ratings matrix
+
+**[Open the full 50 × 72 matrix](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?domain=all&scope=all)** · [Research-supported directions only](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?domain=all) · [Tables by domain](RATINGS.md) · [Methods](PROJECT_CONTEXT.md#numerical-ratings)
+
+Each entry is an AI-assisted prediction for a particular task or scenario. Every numerical magnitude is a judgment. The ordinal scale runs from 1 to 10. Higher means more of that property. A 5 predicts similar performance under the stated conditions. All such predictions are speculative.
+
+| Code | Estimate | Reading the result |
+|---|---|---|
+| R | Research-supported direction | A selected study supports the direction on a closely matched task. Read the population, outcome and limitations. |
+| I | Indirect | A related, mixed or inconclusive finding informs a speculative prediction. |
+| S | Speculative | A hypothesis to test or an assumption used to define the example. |
+
+Select any visible score to read the rationale, definition, example task, source studies and other findings on that pairing. Try [pattern frequency and order in Tourette syndrome](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?profile=P007&scope=all&cell=P007-A063), [two profiles on all 72 attributes](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?profile=P001&with=P002&scope=all) or [the eight Iterative Updating measures](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?topic=Iterative+Updating&scope=all).
+
+The site opens Ratings with R only. **Include indirect** adds I, and **All estimates** adds S. A dash indicates an excluded estimate. With two profiles, **Paired rows only** retains measures visible on both sides. Use the row filters to remove reference predictions or selection assumptions. Export the current view or download the whole dataset. Keep blanks missing in every analysis. Avoid totals, rankings and individual predictions.
+
+The [long table](data/ratings.csv) holds all rationales and study IDs. The [numerical matrix](data/matrix.csv) and [basis codes](data/basis.csv) have identical row and column IDs. The [research-only matrix](data/research_only.csv) leaves I and S blank. These new estimates have not had independent expert review. The earlier 1,104 ratings were unavailable for this release and remain separate.
+
+Download the [December 2026 Excel workbook](data/ratings-2026-12.xlsx) to explore or edit a copy. Change a number on **Matrix** and check **Ratings** and **Supported**. A reversal of a research-supported direction is flagged and dropped from Supported. The rationale, evidence code and citations describe the original estimate.
+
+In the 72-column view, **Print by domain** makes a handout with six attributes per page. It preserves the evidence filter. In a PDF, each score links back to the explanation on the public site.
+
+Check [coverage across all 1,225 pairs](RATINGS.md#what-can-we-compare) before looking for patterns. The [pair coverage CSV](data/pair_coverage.csv) identifies attributes with an R for each profile and links to the corresponding view. For example, [Autism and ADHD](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?profile=P001&with=P002&pairs=only) share four, but the studies can use different tasks and comparison groups.
 
 ## Interactive site
 
@@ -44,11 +68,11 @@ npm run dev
 
 For tests, install Chromium once with `npx playwright install chromium`, or point `CHROMIUM_PATH` at an existing executable. The test server uses port 4173 on the loopback interface.
 
-The React and TypeScript app reads all five CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
+The React and TypeScript app reads the catalog CSVs at build time. After editing the catalog, regenerate the Markdown and CSV views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
 
-Printed comparisons and links copied from the standalone HTML point to the public site. If the site moves, change both `rel="canonical"` and `og:image` in `index.html`. Run `node tools/share-image.mjs` to render a new card after changing the artwork or catalog totals. This optional command uses the same Chromium installation as the tests.
+Printed comparisons and links copied from the standalone HTML point to the public site. If the site moves, update `rel="canonical"` and `og:image` in `index.html`, the links here and `SITE` in `tools/ratings.py`. Run `node tools/share-image.mjs` to render a new card after changing the artwork or catalog totals. This optional command uses the same Chromium installation as the tests.
 
-Search terms, filters and IDs can appear in the URL fragment of a copied link. The app uses local storage for the theme. It has no analytics, login or ratings service.
+Search terms, filters and IDs can appear in the URL fragment of a copied link. The app uses local storage for the theme. It has no analytics, login or server-side data collection.
 
 ## A comparison to try
 
@@ -99,4 +123,4 @@ The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data
 
 The first 23 profile IDs and 48 attribute IDs match the earlier draft. Additional entries have `origin=added`. Profile questions link to attributes through the space-separated IDs in `focus_attributes`.
 
-Run `python tools/catalog.py` with Python 3.10 or newer to validate the tables and their Markdown views. After editing the CSVs, run `python tools/catalog.py --write`. See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the optional compatibility check and research priorities.
+Run `python tools/catalog.py` with Python 3.10 or newer to validate the tables and their Markdown and CSV views. After editing the source tables, run `python tools/catalog.py --write`. Run `python -m unittest tools.test_ratings` for the direction checks and export tests. See [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the optional compatibility check and research priorities.

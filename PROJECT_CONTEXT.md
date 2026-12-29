@@ -29,6 +29,63 @@ This version fixes the catalog for the first 50 × 72 prototype. Each profile ha
 
 Jared Reser’s Iterative Updating hypothesis motivates a specific test. Present a cue, vary the number of intervening updates independently of elapsed time, and measure how strongly it biases a later judgment. Separately measure the rate at which obsolete items can be replaced accurately (A061) and the continued influence of the old cue (A014). Someone could update rapidly and still retain a strong influence from an earlier cue. A013 measures capacity. A062 measures revision of confidence. Avoid collapsing these four measures into one memory score.
 
+## Numerical ratings
+
+[Browse all domains](RATINGS.md) · [Review the full matrix](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/ratings?domain=all&scope=all) · [Research only](data/research_only.csv)
+
+This is a first, AI-assisted set of hypotheses for all 50 × 72 combinations, created in December 2026. The task was to make a numerical prediction for every pairing while separating the support for each one. Each judgment starts with the specific profile description, definition and example task. The earlier 1,104 ratings were unavailable and have not been imported or reconciled with this version. These estimates have not had independent expert review. A complete hypothesis table still leaves large gaps in the research.
+
+### What a number means
+
+The 1–10 scale is ordinal. A higher number means more of the named property. More responses to potential danger might raise both detections and false alarms. A higher error count can mean lower performance. Read the direction in terms of the attribute itself. None of these numbers measures a person, establishes a diagnosis or quantifies a clinical effect.
+
+Five is a **reference prediction**. It proposes similar performance on the named outcome under the stated conditions. It is always speculative. For example, the ADHD risk prediction asks what happens when choices have equivalent expected value and explicit probabilities. It makes no prediction about gambling in other circumstances. A null finding alone cannot demonstrate equivalence. To test a reference prediction, specify a meaningful equivalence margin and use a design capable of estimating it.
+
+For a study comparison the reference is the comparator actually studied, such as the comparison group or a lower trait score. For a new hypothesis, use a comparable participant or condition without the feature under discussion. Hold age, task exposure, opportunities and available supports comparable where feasible. Some predictions are within-person comparisons between conditions. There is no population norm or common control sample. Pooled differences across tasks can conceal substantial individual variation.
+
+| Illustrative rating | Interpretation relative to that comparison |
+|---|---|
+| 5 | A prediction of similar performance in a specified context |
+| 4 or 6 | Modestly less or more of the attribute |
+| 3 or 7 | A more pronounced prediction |
+| 2 or 8 | A marked prediction, used sparingly, including deliberately selected examples |
+| 1, 9 or 10 | Reserved for extreme assumptions |
+
+The distance from five reflects modeling judgment. The scale has no calibrated spacing, percentages or standardized units. A 7 carries no more evidential weight than a 6. Treat the numbers as separate predictions. Never sum them into an overall ability or rank.
+
+### How to read the evidence code
+
+1. **R, research-supported direction.** At least one identified study closely matches this profile and attribute and reports a directional result for the stated comparison. The number itself remains a judgment. Evidence can come from an association, questionnaire, small study or synthesis. R does not imply replication, causation or consensus. Check the population and outcome, especially when other studies differ.
+2. **I, indirect estimate.** A cited study informs an extrapolation. It may address a neighboring measure, a different context or an adjacent group. Mixed findings and studies with no clear difference can also motivate an I prediction. Treat it as speculative.
+3. **S, speculative judgment.** A prediction to test, based on the specific task and profile description. There is no study cited as its basis. A contextual note may still exist for that pairing. Some assumptions describe the choice of example itself.
+
+For example, two studies of Tourette syndrome found greater sensitivity to pattern frequencies or co-occurrence, while learning a precise order gave a different picture. A063 is coded R for the frequency result. It would be a mistake to infer a general sequence-learning advantage. In the ADHD foraging example, the online study used a symptom screen and a different task found no clear benefit. A051 is coded I. In the DCD example the assumed coordination difficulty helps define the profile, so its score is S with a selection flag.
+
+### Source files and reproducible checks
+
+| File | Contents |
+|---|---|
+| [ratings.csv](data/ratings.csv) | One row per `profile_id` and `attribute_id`. `score` is a 1–10 integer. `basis` is R, I or S. Each row has a task-specific `rationale`. |
+| [directions.csv](data/directions.csv) | The selected study note IDs and directions, `more` or `less` of the named attribute. Direction was assessed separately from magnitude. This is a subset of the notes. |
+| [matrix.csv](data/matrix.csv) and [basis.csv](data/basis.csv) | Generated numerical and evidence tables, both ordered by stable IDs. Keep them together. |
+| [research_only.csv](data/research_only.csv) | Generated numerical matrix with R entries only. All other cells are empty. Every included magnitude is still an estimate. |
+| [pair_coverage.csv](data/pair_coverage.csv) | One row per pair of different profile IDs with overlap counts, shared R attribute IDs and a link to inspect the pair. |
+| [Excel workbook](data/ratings-2026-12.xlsx) | December 2026 snapshot for exploring and editing a copy. The catalog generator updates the CSVs. Workbook releases are dated separately. |
+
+In the long table, `hypothesis` is `direction` for a proposed departure from five, `reference` for a conditional prediction of similar performance, or `selection` for a feature deliberately included in an example. Treat the selection flag as a warning about circularity. Further overlap with recruitment criteria can exist even for R entries. A `selection` entry always has basis S. A `reference` entry can be I or S.
+
+The space-separated `note_ids` name the papers used to make an R or I judgment via [evidence.csv](data/evidence.csv). For R the studies must be direct matches on both IDs and agree with the registered direction. For I the cited notes must belong to the same profile and may concern other attributes. For S this list stays empty. The site also displays the remaining notes on that exact pairing, including conflicting or inconclusive findings. Its long-form export includes citation URLs, all pairing note IDs and an R-only score.
+
+Edit the source rows and direction register together when research changes. Run `python tools/catalog.py --write`, `python tools/catalog.py` and `python -m unittest tools.test_ratings`. Automatic checks catch missing or duplicate pairs, invalid codes, mislinked citations, sign reversals, unsafe fields and stale generated tables. They cannot validate a scientific interpretation. A future correction can remove a direction from the research view and retain a speculative forecast with an explicit reason. Never use a reference score to replace missing evidence.
+
+### Analyses and exclusions
+
+The [coverage summary](RATINGS.md#what-can-we-compare) counts attributes with an R on each side (`both_r`). A second count allows each side to have either R or I (`both_r_or_i`). The last two counts ignore basis and require two directional hypotheses (`both_direction`) or two reference predictions (`both_reference`). These are overlapping filters. They never require the two scores to agree. Even matching attribute IDs can refer to different ages, tasks and comparators. Zero indicates no qualifying overlap in the current catalog.
+
+Start with the research-only view. Keep empty values missing and count how many attributes have support on both sides of each comparison. Even then, differences in controls, study designs, medication, supports, age or setting can invalidate a contrast. Next add I and then S as explicit sensitivity analyses. Repeat without reference predictions, without selection features, and without repeated representations of the same condition. The ratings page supports each of these cell filters. Select distinct profiles manually when testing repeated representations.
+
+A full-matrix correlation, cluster or principal component would mainly describe modeling choices. Conditional reference predictions can create artificial similarity. Shared definitions, common sources and selection criteria can do the same. Avoid estimating missing research observations from these forecasts or using model-derived patterns as evidence for an evolutionary explanation. Publish empirical effects, uncertainty intervals and study-level denominators separately if those data become available.
+
 ## Ratings and missing data
 
 The separate earlier draft has 1,104 profile–attribute records. To check a local copy against both tables, run the following from the repository root.
@@ -37,7 +94,7 @@ The separate earlier draft has 1,104 profile–attribute records. To check a loc
 python tools/catalog.py --original /path/to/Neurodiversity_Ratings.csv
 ```
 
-The check reads the local file without copying it. It matches names to IDs and checks all 1,104 unique pairs, original attribute definitions, tasks, evidence counts and handling of missing values. The public catalog does not contain those judgments. Leave ratings out unless the owner requests an import. The separate literature notes below can inform research without generating ratings.
+The check reads the local file without copying it. It matches names to IDs and checks all 1,104 unique pairs, original attribute definitions, tasks, evidence counts and handling of missing values. The public catalog does not contain those original judgments. Keep any future comparison with the earlier draft separate, reporting both versions, changes of direction, changes of code and missing values explicitly.
 
 | Earlier code | Count | Interpretation for any later import |
 |---|---:|---|
@@ -45,7 +102,7 @@ The check reads the local file without copying it. It matches names to IDs and c
 | I | 175 | Indirect inference from a related population, context or task. Speculative. |
 | S | 458 | Judgment proposed for investigation. Speculative. |
 | ? | 425 | Reviewed but direction unknown. Retain the original display code. Set analytical value to null. |
-| Unreviewed | 2,496 | New pairings outside the earlier grid. Leave both score and evidence empty until reviewed. |
+| Unreviewed | 2,496 | Outside the earlier grid. Preserve the absence of a rating in the earlier version. |
 
 The illustrative 1–10 scale is ordinal. Five was a chosen reference. Higher means more of the attribute. Preserve reasons and source links alongside any imported values. Never substitute a midpoint for an unknown or copy a composite rating to a related facet. Show evidence coverage beside any comparison. Vary the evidence filter and report when the conclusion changes. Avoid a single total score.
 
@@ -92,6 +149,6 @@ The [models](src/models.ts) use invented parameters. No equation consumes profil
 
 ## Catalog website
 
-The [website](README.md#interactive-site) reads the five CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
+The [website](README.md#interactive-site) reads the catalog CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
 
-Autism and ADHD illustrate a shared proposed measure, hyperfocus. Users can substitute any two distinct profiles. Compare separately offers measures with a study note for each profile. It defaults to the first shared proposal with notes on both sides, or shows up to two notes per profile if none qualify. A pair of papers does not establish a head-to-head difference. The site includes no profile ratings, estimates or rankings. Models of teams and clustering remain proposals.
+Autism and ADHD illustrate a shared proposed measure, hyperfocus. Users can substitute any two distinct profiles. Compare separately offers measures with a study note for each profile. It defaults to the first shared proposal with notes on both sides, or shows up to two notes per profile if none qualify. A pair of papers does not establish a head-to-head difference. Ratings provides a separate numerical view of the pair. Models of teams and clustering remain proposals.

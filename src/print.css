@@ -1,4 +1,5 @@
 .print-only { display: none }
+.domain-pages { display: none }
 @page { margin: 14mm }
 @media print {
   :root, :root[data-theme=light] {
@@ -11,6 +12,35 @@
   body { min-width: 0 }
   main { min-height: 0 }
   .wrap { width: 100%; max-width: none }
+  .ratings { padding-block: 0 }
+  .ratings .screen-only, .rating-methods { display: none }
+  .ratings .library-intro, .rating-comparison p { font-size: 9pt }
+  .ratings .rating-legend { margin-bottom: 11px }
+  .ratings .rating-scroll { overflow: visible; max-height: none; border: 0 }
+  .ratings .rating-table { min-width: 0 !important; --row-label: 19%; font-size: 8pt }
+  .ratings .rating-table th { position: static }
+  .ratings .rating-table tr { break-inside: avoid }
+  .ratings .rating-table th button, .ratings .rating-table td a.open-rating { padding: 4px; font-size: 8pt; height: auto; min-height: 0 }
+  .ratings .rating-table :is(.row-reason,.code,.score-badge) { font-size: 8pt; padding: 0; min-width: 0; border: 0 }
+  .ratings .rating-table .score-badge { color: var(--text); gap: 2px }
+  .ratings:has(> .domain-pages) > :not(.domain-pages) { display: none }
+  .domain-pages { display: block; color: #132a40; font-size: 8pt; line-height: 1.15 }
+  .domain-pages section + section { break-before: page }
+  .domain-pages .sheet-meta { display: flex; justify-content: space-between; color: #125e56; border-bottom: 1pt solid; padding-bottom: 4pt }
+  .domain-pages h2 { font-size: 14pt; margin: 5pt 0 4pt }
+  .domain-pages p { color: #213748; margin: 2pt 0; font-size: 8pt; line-height: 1.12 }
+  .domain-pages table { width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; margin: 5pt 0; border-collapse: collapse }
+  .domain-pages tr { break-inside: avoid; border-bottom: .5pt solid #cad5dd }
+  .domain-pages :is(th, td) { padding: .86pt 1.5pt; font-size: 7.7pt; line-height: 1.1; overflow-wrap: anywhere; text-align: center }
+  .domain-pages th:first-child { width: 37%; text-align: left }
+  .domain-pages th span { color: #365669; font-size: 7pt; margin-right: 3pt }
+  .domain-pages thead th { font-size: 7.2pt; vertical-align: bottom; padding-bottom: 3pt; border-inline-start: .5pt solid #cad5dd }
+  .domain-pages thead th:first-child { border: none }
+  .domain-pages thead span { display: block; margin: 0 0 2pt }
+  .domain-pages tbody th { font-weight: 500 }
+  .domain-pages a[data-basis=R], .domain-pages section > a { color: #045b53; font-weight: 720 }
+  .domain-pages a[data-basis=I] { color: #434781; font-weight: 590 }
+  .domain-pages section > a { display: inline-block; margin-top: 2pt; text-decoration: underline }
   header, footer, .skip, .tray, .actions, .swap, .comparison svg, .hero-art, .toolbar, .card-bottom { display: none }
   .comparison-page { display: flex; flex-direction: column; padding: 0; font-size: 10pt }
   .comparison-page::before { content: 'Adaptive Neurodiversity Lab'; display: block; color: var(--primary); margin: 0 0 4pt; font-weight: 600 }

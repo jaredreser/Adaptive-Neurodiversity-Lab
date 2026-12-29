@@ -5,6 +5,7 @@ export const pages = {
   profiles: 'Profiles',
   attributes: 'Attributes',
   compare: 'Compare',
+  ratings: 'Ratings',
   evidence: 'Evidence',
   models: 'Models',
   about: 'About',
@@ -49,7 +50,7 @@ export function compareHref(a: Profile, b: Profile, options?: { measure?: string
   return `#/compare/${a.id}/${b.id}` + (params.size ? '?' + params : '')
 }
 
-function updatedHash(changes: Record<string, string>) {
+export function updatedHash(changes: Record<string, string>) {
   const params = route().params
   for (const [key, value] of Object.entries(changes)) {
     if (value) params.set(key, value)

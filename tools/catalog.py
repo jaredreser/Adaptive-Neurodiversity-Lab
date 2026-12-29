@@ -6,6 +6,11 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
+if __package__:
+    from .ratings import rating_views
+else:
+    from ratings import rating_views
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -49,7 +54,7 @@ def render(ps, attrs, interpretations):
             "Expected 12 domains of six attributes")
     require(len(collections) == 7, "Expected seven navigation groups")
     lines = ["# 50 profiles", "",
-             "[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)", "",
+             "[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Ratings](RATINGS.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)", "",
              "Select a group to explore a comparison. Each question is a proposal for investigation. "
              "Background links introduce the topic and may cover a narrower population. "
              "The linked attributes are starting points for a test. They carry no implied score.", "",
@@ -81,7 +86,7 @@ def render(ps, attrs, interpretations):
                       "**How to test this**", "", reading["next_test"], ""]
     profiles = "\n".join(lines).rstrip() + "\n"
     lines = ["# 72 attributes", "",
-             "[Overview](README.md) · [50 profiles](PROFILES.md) · [Study notes](EVIDENCE.md) · [CSV](data/attributes.csv)", "",
+             "[Overview](README.md) · [50 profiles](PROFILES.md) · [Ratings](RATINGS.md) · [Study notes](EVIDENCE.md) · [CSV](data/attributes.csv)", "",
              "A001–A048 preserve the original definitions and examples. A049–A072 add four domains. "
              "Higher means more of the named property. A high error count, longer delay or bigger performance cost "
              "can mean **less** of a skill. Specify the scoring direction before collecting data.", "",
@@ -194,7 +199,7 @@ def render_evidence(ps, attrs, notes):
     related = len(proposed) - direct - len(questions)
     lines = ["# Study notes", "",
              "[Overview](README.md) · [Profiles](PROFILES.md) · [Attributes](ATTRIBUTES.md) · "
-             "[CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)", "",
+             "[Ratings](RATINGS.md) · [CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)", "",
              f"{len(notes)} notes from {papers} papers cover {pairs} of {len(ps)*len(attrs):,} pairings "
              f"across {len(by_profile)} profiles. Multiple notes can refer to the same paper.", "",
              f"Of the {len(proposed)} pairings in the original questions, {direct} have a direct match, "
@@ -253,12 +258,12 @@ def check_original(path, ps, attrs):
         require(r["Score excluding unknowns"] == usable, f"Check missing value for {key}")
     require(len(pairs) == 1104 and codes == {"R": 46, "I": 175, "S": 458, "?": 425},
             "Unexpected coverage for original draft")
-    print(f"{len(pairs):,} original pairs matched. {len(ps)*len(attrs)-len(pairs):,} new pairs are unreviewed.")
+    print(f"{len(pairs):,} original pairs matched. {len(ps)*len(attrs)-len(pairs):,} pairs fall outside the earlier draft.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="Rebuild the Markdown views")
+    parser.add_argument("--write", action="store_true", help="Rebuild Markdown views and wide rating tables")
     parser.add_argument("--original", type=Path, help="Check a local copy of Neurodiversity_Ratings.csv")
     options = parser.parse_args()
     ps = load("profiles", "P", 50, 23)
@@ -267,12 +272,14 @@ def main():
     evidence = render_evidence(ps, attrs, notes)
     views = render(ps, attrs, validate_interpretations(ps, notes))
     views["EVIDENCE.md"] = evidence
+    views.update(rating_views(read(ROOT / "data" / "ratings.csv"),
+                              read(ROOT / "data" / "directions.csv"), ps, attrs, notes))
     if options.original:
         check_original(options.original, ps, attrs)
     for filename, contents in views.items():
         path = ROOT / filename
         if options.write:
-            path.write_text(contents, encoding="utf-8")
+            path.write_text(contents, encoding="utf-8", newline="\n")
         else:
             require(path.read_text(encoding="utf-8") == contents, f"Regenerate {filename} with --write")
     print(f"Checked {len(ps)} profiles, {len(attrs)} attributes and all catalog views.")

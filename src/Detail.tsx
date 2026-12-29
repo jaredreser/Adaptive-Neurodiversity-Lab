@@ -1,5 +1,5 @@
 import { Interpretation, StudyNotes } from './StudyNotes'
-import { ArrowLeft, ChevronRight, CircleHelp, FlaskConical, Layers, X } from 'lucide-react'
+import { ArrowLeft, ChevronRight, CircleHelp, FlaskConical, Grid3X3, Layers, X } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { accent, profileIndex, Signature } from './Artwork'
 import { DomainIcon } from './Catalog'
@@ -54,11 +54,14 @@ function ProfileInfo({ p, selection }: { p: Profile, selection: Selection }) {
           <ChevronRight size={18}/>
         </button>)}
       </div>
+      <a className="text-link rating-link" href={'#/ratings?profile=' + p.id + '&scope=all'}>
+        <Grid3X3 size={16}/>Explore 72 estimated ratings<ChevronRight size={15}/>
+      </a>
       <Interpretation profile={p}/>
       <StudyNotes entry={p}/>
       <h3>Background reading</h3>
       <ExternalLink href={p.background_url}>{sourceName(p)}</ExternalLink>
-      <p className="caution">The source provides context. The proposed measures carry no ratings and cannot predict an individual’s abilities.</p>
+      <p className="caution">The source provides background. The separate numerical estimates are task hypotheses and cannot predict an individual’s abilities.</p>
     </div>
     <div className="modal-footer">
       <CopyLink/>
@@ -80,6 +83,9 @@ function AttributeInfo({ a }: { a: Attribute }) {
         <DomainIcon domain={a.domain}/>
       </div>
       <p>{a.definition}</p>
+      <a className="text-link rating-link" href={'#/ratings?attribute=' + a.id + '&scope=all'}>
+        <Grid3X3 size={16}/>Explore estimates across 50 profiles<ChevronRight size={15}/>
+      </a>
       <div className="prompt">
         <h3><FlaskConical size={18}/>Example task</h3>
         <p>{a.example_task}</p>

@@ -42,7 +42,9 @@ test('every study preserves the cited finding, limits, design and paper, includi
     citation: s.first_author + ' · ' + s.year,
   })))
   await page.getByRole('searchbox').fill('34296179')
-  await expect(page.getByRole('status')).toContainText('3 notes from 1 paper')
+  const repeated = sources.filter(n => n.source_url.endsWith('/34296179/'))
+  expect(repeated.length).toBeGreaterThan(1)
+  await expect(page.getByRole('status')).toContainText(repeated.length + ' notes from 1 paper')
 })
 
 test('all working interpretations show the correct profile, follow-up test and deduplicated sources', async ({page}) => {

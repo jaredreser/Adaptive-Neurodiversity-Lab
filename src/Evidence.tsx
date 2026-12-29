@@ -117,6 +117,7 @@ function LibraryView({ params }: Params) {
         <p className="caution">{profile.focus.includes(attribute)
           ? 'This measure is proposed in the profile’s research question.'
           : 'The original question does not list this measure.'} Open the attribute for a suggested task.</p>
+        <a className="text-link" href={'#/ratings?profile=' + profile.id + '&scope=all&cell=' + profile.id + '-' + attribute.id}>Read the numerical estimate and rationale</a>
       </div>
     </details>}
     {gap && <section className="gap-test">

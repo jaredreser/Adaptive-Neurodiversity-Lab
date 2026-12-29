@@ -1,6 +1,6 @@
 # 50 profiles
 
-[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)
+[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Ratings](RATINGS.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)
 
 Select a group to explore a comparison. Each question is a proposal for investigation. Background links introduce the topic and may cover a narrower population. The linked attributes are starting points for a test. They carry no implied score.
 
@@ -136,9 +136,9 @@ After matching practice, test sequence recognition and tapping separately. Add a
 
 **Working interpretation**
 
-In one unmedicated sample, an old response persisted after its reward lost value. Studies of sequence learning differed, and one extra gain faded overnight. That leaves open whether practice speeds useful actions enough to offset later errors.
+In two studies, people with Tourette syndrome were more sensitive to pattern frequencies. Results differed for learning a fixed order. In one unmedicated sample an old response persisted after its reward lost value. These findings leave open the trade-off between practice gains and errors when cues change.
 
-[Delorme (2016)](https://pubmed.ncbi.nlm.nih.gov/26490329/) · [Takács (2017)](https://pubmed.ncbi.nlm.nih.gov/28710940/) · [Takács (2018)](https://pubmed.ncbi.nlm.nih.gov/28964503/)
+[Delorme (2016)](https://pubmed.ncbi.nlm.nih.gov/26490329/) · [Takács (2017)](https://pubmed.ncbi.nlm.nih.gov/28710940/) · [Takács (2018)](https://pubmed.ncbi.nlm.nih.gov/28964503/) · [Tóth-Fáber (2021)](https://pubmed.ncbi.nlm.nih.gov/33715581/) · [Takacs (2024)](https://pubmed.ncbi.nlm.nih.gov/38826009/)
 
 **How to test this**
 
@@ -394,9 +394,9 @@ Use a mild simulated situation with a clear safety cue. Verify that participants
 
 **Working interpretation**
 
-A daytime study found no clear difference in sleepiness, and another found similar sustained attention during a laboratory visit. A small study found more lapses during unusually long wakefulness. How long participants have been awake matters to the comparison.
+In one insomnia study, participants reported more daytime sleepiness yet stayed awake longer on a laboratory test. A smaller study found no clear difference on either measure. Sustained attention looked similar during one laboratory visit, but another study found more lapses after unusually long wakefulness.
 
-[Shekleton (2014)](https://pubmed.ncbi.nlm.nih.gov/24470700/) · [Hansen (2019)](https://pubmed.ncbi.nlm.nih.gov/31849552/) · [Lichstein (1994)](https://pubmed.ncbi.nlm.nih.gov/7701180/)
+[Shekleton (2014)](https://pubmed.ncbi.nlm.nih.gov/24470700/) · [Hansen (2019)](https://pubmed.ncbi.nlm.nih.gov/31849552/) · [Lichstein (1994)](https://pubmed.ncbi.nlm.nih.gov/7701180/) · [Edinger (2008)](https://pubmed.ncbi.nlm.nih.gov/18517030/)
 
 **How to test this**
 
@@ -430,9 +430,9 @@ Collect an answer privately first. Then vary whether a participant can share it 
 
 **Working interpretation**
 
-In a broad OCD sample, people sometimes kept acting after they recognized that an action had become less effective. Findings on contamination concerns came from a different sample. It remains unclear whether safety beliefs and washing urges change together.
+In a broad OCD sample, people sometimes kept acting after recognizing that an action had become less effective. In contamination-related OCD, judgments of contamination faded more slowly across a chain of objects touching one another. Each contact supplied new information, so the result leaves the persistence of an old cue uncertain.
 
-[Gillan (2014)](https://pubmed.ncbi.nlm.nih.gov/23510580/) · [Vaghi (2019)](https://pubmed.ncbi.nlm.nih.gov/30545754/) · [Conley (2018)](https://pubmed.ncbi.nlm.nih.gov/29161610/)
+[Gillan (2014)](https://pubmed.ncbi.nlm.nih.gov/23510580/) · [Vaghi (2019)](https://pubmed.ncbi.nlm.nih.gov/30545754/) · [Conley (2018)](https://pubmed.ncbi.nlm.nih.gov/29161610/) · [Tolin (2004)](https://pubmed.ncbi.nlm.nih.gov/15210379/)
 
 **How to test this**
 
@@ -505,9 +505,9 @@ Keep the reward fixed and vary the number of setup steps. Track starts and compl
 
 **Working interpretation**
 
-Higher hypomanic personality scores went with more ambitious goals in student samples. The evidence concerns aspirations. It leaves open whether added opportunities lead to more starts or completions.
+Higher hypomanic trait scores went with more ambitious goals in students. In a separate sample, people with higher scores suggested more uses for an object, while judges rated the ideas lower on a combined measure of originality and usefulness. Neither study tracked which projects people completed.
 
-[Johnson (2006)](https://pubmed.ncbi.nlm.nih.gov/20198117/)
+[Johnson (2006)](https://pubmed.ncbi.nlm.nih.gov/20198117/) · [Koivisto (2026)](https://pubmed.ncbi.nlm.nih.gov/42485973/)
 
 **How to test this**
 
@@ -634,9 +634,9 @@ Vary threat content and distraction independently. Record how much evidence peop
 
 **Working interpretation**
 
-Separate samples linked higher negative schizotypy scores to less interest in company and to lower average accuracy interpreting filmed interactions. They leave open how well a person who prefers less contact understands a familiar partner.
+Higher negative schizotypy scores went with less interest in company in a diary study. In other samples, people with higher scores had more difficulty interpreting filmed interactions but performed similarly to peers on short verbal hints. Understanding a familiar partner may call for different skills.
 
-[Glisker (2025)](https://pubmed.ncbi.nlm.nih.gov/39719133/) · [Kwapil (2012)](https://pubmed.ncbi.nlm.nih.gov/22716971/)
+[Glisker (2025)](https://pubmed.ncbi.nlm.nih.gov/39719133/) · [Kwapil (2012)](https://pubmed.ncbi.nlm.nih.gov/22716971/) · [Pflum (2013)](https://pubmed.ncbi.nlm.nih.gov/23588225/)
 
 **How to test this**
 
@@ -670,9 +670,9 @@ Give everyone the same set of ideas. Measure their semantic distance and have in
 
 **Working interpretation**
 
-Some studies linked current delusions to decisions after fewer clues, and one linked delusion severity to judgments after contradictory information. A final judgment cannot reveal how much confidence changed. Evidence about delusions may not apply to hallucinations alone.
+Some studies linked delusions to decisions after fewer clues. Others found no clear difference by delusion status. One sample with a history of delusions made larger revisions while still gathering evidence. Revising a first impression and reversing a settled judgment need separate tests.
 
-[Doherty (2025)](https://pubmed.ncbi.nlm.nih.gov/40592007/) · [Sanford (2014)](https://pubmed.ncbi.nlm.nih.gov/25065271/)
+[Doherty (2025)](https://pubmed.ncbi.nlm.nih.gov/40592007/) · [Sanford (2014)](https://pubmed.ncbi.nlm.nih.gov/25065271/) · [Menon (2006)](https://pubmed.ncbi.nlm.nih.gov/17354086/) · [Langdon (2010)](https://pubmed.ncbi.nlm.nih.gov/18622010/)
 
 **How to test this**
 

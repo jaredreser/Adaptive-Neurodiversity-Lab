@@ -9,6 +9,7 @@ import mark from './mark.svg'
 import { LightMode } from './Artwork'
 import { Models } from './Models'
 import { Evidence } from './Evidence'
+import { Ratings } from './Ratings'
 import { About } from './About'
 
 function Header({ page, compareLink, choosePartner, light, switchTheme }: {
@@ -110,6 +111,7 @@ export function App() {
     <main id="main" tabIndex={-1}>
       {page === 'about' ? <About/> :
         page === 'compare' ? <Compare pair={pair} params={params} /> :
+        page === 'ratings' ? <Ratings params={params}/> :
         page === 'models' ? <Models params={params}/> :
         page === 'evidence' ? <Evidence params={params}/> :
         <Catalog isProfiles={page === 'profiles'} params={params} selection={selection}/>}

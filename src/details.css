@@ -8,7 +8,7 @@ dialog {
 }
 dialog::backdrop { background: #010611a8; backdrop-filter: blur(6px) }
 dialog[open] { animation: arrive .18s ease-out }
-@keyframes arrive { from { opacity: .3; transform: translateY(6px) } }
+@keyframes arrive { from { transform: translateY(6px) } }
 .modal { --pad: 31px }
 .modal-bar, .modal-footer {
   position: sticky; background: var(--panel); display: flex; align-items: center; gap: 16px;

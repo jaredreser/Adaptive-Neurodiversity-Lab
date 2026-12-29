@@ -93,7 +93,9 @@ export function Compare({ pair, params }: { pair: [Profile, Profile], params: UR
         <CopyLink/>
       </div>
     </div>
-    <p>Compare research questions, proposed measures and selected study findings. No ratings are assigned.</p>
+    <p>Compare research questions, proposed measures and selected study findings. <a
+      className="text-link screen-only" href={'#/ratings?profile=' + a.id + '&with=' + b.id + '&scope=all'}>
+      See all 72 estimated ratings side by side <ArrowRight size={16}/></a></p>
     <div className="pair">
       <ComparisonCard key={a.id} profile={a} change={() => setChanging(a)}/>
       <ComparisonCard key={b.id} profile={b} change={() => setChanging(b)}/>

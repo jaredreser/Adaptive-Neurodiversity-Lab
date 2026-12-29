@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build && node tools/offline.mjs",
     "preview": "vite preview",
     "standalone": "npm run build && node tools/standalone.mjs",
-    "test": "python tools/catalog.py && npm run standalone && playwright test"
+    "test": "python tools/catalog.py && python -m unittest tools.test_ratings && npm run standalone && playwright test"
   },
   "engines": {
     "node": "^22.13.0 || >=24"
