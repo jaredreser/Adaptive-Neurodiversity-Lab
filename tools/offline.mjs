@@ -1,4 +1,4 @@
-// Precache only the production files in this site, including both CSV downloads.
+// Precache only the production files in this site, including CSV downloads.
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

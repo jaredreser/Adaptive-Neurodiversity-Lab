@@ -1,6 +1,7 @@
 """Validate the catalog, regenerate GitHub views and check an optional original CSV."""
 import argparse
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -48,7 +49,7 @@ def render(ps, attrs):
             "Expected 12 domains of six attributes")
     require(len(collections) == 7, "Expected seven navigation groups")
     lines = ["# 50 profiles", "",
-             "[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [CSV](data/profiles.csv)", "",
+             "[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)", "",
              "Select a group to explore a comparison. Each question is a proposal for investigation. "
              "Background links introduce the topic and may cover a narrower population. "
              "The linked attributes are starting points for a test. They carry no implied score.", "",
@@ -72,7 +73,7 @@ def render(ps, attrs):
                       f"*{p['research_question']}*", "", " · ".join(links), ""]
     profiles = "\n".join(lines).rstrip() + "\n"
     lines = ["# 72 attributes", "",
-             "[Overview](README.md) · [50 profiles](PROFILES.md) · [CSV](data/attributes.csv)", "",
+             "[Overview](README.md) · [50 profiles](PROFILES.md) · [Study notes](EVIDENCE.md) · [CSV](data/attributes.csv)", "",
              "A001–A048 preserve the original definitions and examples. A049–A072 add four domains. "
              "Higher means more of the named property. A high error count, longer delay or bigger performance cost "
              "can mean **less** of a skill. Specify the scoring direction before collecting data.", "",
@@ -101,6 +102,74 @@ def render(ps, attrs):
     front = readme.split(start)[0] + start + "\n\n" + "\n".join(index)
     readme = front + "\n\n" + end + readme.split(end)[1]
     return {"PROFILES.md": profiles, "ATTRIBUTES.md": "\n".join(lines) + "\n", "README.md": readme}
+
+
+def validate_evidence(notes, ps, attrs):
+    """Validate literature links independently of proposed measures or any ratings."""
+    fields = "id profile_id attribute_id fit design finding limitation first_author year title source_url".split()
+    designs = {"Group comparison", "Association study", "Experiment", "Meta-analysis", "Review",
+               "Systematic review", "Longitudinal study", "Diary study", "Practice study"}
+    profile_ids = {p["id"] for p in ps}
+    attribute_ids = {a["id"] for a in attrs}
+    seen, citations, links = set(), {}, set()
+    for n in notes:
+        key = n.get("id")
+        require(list(n) == fields and all(v and v == v.strip() and not re.search(r"[\r\n|]", v)
+                                          and v[0] not in "=+-@" for v in n.values()),
+                f"Malformed evidence row {key}")
+        pid, aid = n["profile_id"], n["attribute_id"]
+        require(pid in profile_ids and aid in attribute_ids, f"Unknown profile or attribute in {key}")
+        require(re.fullmatch("E" + pid[1:] + r"-[0-9]{2,}", key) and key not in seen,
+                f"Duplicate or invalid study note ID {key}")
+        seen.add(key)
+        require(n["fit"] in {"direct", "related"} and n["design"] in designs,
+                f"Check evidence fit and design in {key}")
+        require(re.fullmatch(r"(19|20)\d{2}", n["year"]), f"Check publication year in {key}")
+        url = n["source_url"]
+        require(re.fullmatch(r"https://(pubmed\.ncbi\.nlm\.nih\.gov/\d+/|"
+                             r"pmc\.ncbi\.nlm\.nih\.gov/articles/PMC\d+/|doi\.org/10\.\d{4,9}/\S+)", url),
+                f"Expected a canonical PubMed, PMC or DOI source in {key}")
+        citation = n["first_author"], n["year"], n["title"], n["design"]
+        require(citations.setdefault(url, citation) == citation, f"Inconsistent source details for {key}")
+        link = pid, aid, url
+        require(link not in links, f"Repeated study for {pid} and {aid} in {key}")
+        links.add(link)
+    require(notes, "No study notes")
+    return len(citations), len({(p, a) for p, a, _ in links})
+
+
+def render_evidence(ps, attrs):
+    notes = read(ROOT / "data" / "evidence.csv")
+    papers, pairs = validate_evidence(notes, ps, attrs)
+    by_profile = groups(notes, "profile_id")
+    lookup = {a["id"]: a for a in attrs}
+    lines = ["# Study notes", "",
+             "[Overview](README.md) · [Profiles](PROFILES.md) · [Attributes](ATTRIBUTES.md) · "
+             "[CSV](data/evidence.csv) · [Selection and interpretation](PROJECT_CONTEXT.md#study-notes)", "",
+             f"{len(notes)} notes from {papers} papers cover {pairs} of {len(ps)*len(attrs):,} pairings "
+             f"across {len(by_profile)} profiles. Multiple notes can refer to the same paper.", "",
+             "A **direct match** studies the profile and measure. A **related study** differs in population, "
+             "task or setting. Either can report mixed results or no clear difference. These labels describe "
+             "scope. They cannot establish evidence quality or predict an individual’s behavior.", "",
+             "This collection is selective. An unlisted pairing remains open. The original research questions "
+             "and the studies summarized here may concern different attributes.", ""]
+    collections = groups(ps, "group")
+    lines.extend(f"- [{name}](#{anchor(name)})" for name in collections)
+    for name, rows in collections.items():
+        lines += ["", "## " + name]
+        for p in rows:
+            lines += ["", f"### {p['id']} · {p['name']}"]
+            if p["id"] not in by_profile:
+                lines += ["", "No study note yet."]
+            for n in by_profile.get(p["id"], []):
+                a = lookup[n["attribute_id"]]
+                fit = "Direct match" if n["fit"] == "direct" else "Related study"
+                lines += ["", f"#### {a['id']} · {a['name']} · {n['id']}", "",
+                          f"**{fit}** · {n['design']} · {n['first_author']} ({n['year']})", "",
+                          n["finding"], "", "**Limit** " + n["limitation"], "",
+                          f"[{n['title']}]({n['source_url']})"]
+    print(f"Checked {len(notes)} notes from {papers} papers covering {pairs} pairings.")
+    return "\n".join(lines) + "\n"
 
 
 def check_original(path, ps, attrs):
@@ -133,6 +202,7 @@ def main():
     ps = load("profiles", "P", 50, 23)
     attrs = load("attributes", "A", 72, 48)
     views = render(ps, attrs)
+    views["EVIDENCE.md"] = render_evidence(ps, attrs)
     if options.original:
         check_original(options.original, ps, attrs)
     for filename, contents in views.items():

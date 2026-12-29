@@ -46,8 +46,8 @@ test('keyboard can traverse linked details and return to the filtered catalog', 
   await expect(dialog).toContainText('Find a red T among red Ls and green Ts.')
   await page.goBack()
   await expect(dialog).toContainText('Research question')
-  await dialog.getByText('Hyperfocus').click()
-  await dialog.getByText('ADHD', {exact: true}).click()
+  await dialog.getByRole('button', { name: /^Hyperfocus / }).click()
+  await dialog.getByRole('button', { name: /^ADHD P002/ }).click()
   await expect(dialog).toContainText('mixed attention')
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
@@ -71,7 +71,7 @@ test('all domains load their six attributes with task details and reverse links'
   const dialog = page.getByRole('dialog')
   await expect(dialog).toContainText('Record episodes of losing track of time')
   await expect(dialog.locator('.related button')).toHaveCount(3)
-  await dialog.getByText('Autism', {exact:true}).click()
+  await dialog.getByRole('button', { name: /^Autism P001/ }).click()
   await expect(dialog).toContainText('Developmental condition')
   await dialog.getByRole('button', {name:'Close dialog'}).click()
   await expect(page.locator('article')).toHaveCount(6)
@@ -109,13 +109,13 @@ test('select, replace, compare, swap and reopen a shareable comparison without s
   await expect(page).toHaveURL(/compare\/P002\/P050$/)
 })
 
-test('the production site and both original CSVs work offline', async ({page, context}) => {
+test('the production site and all CSVs work offline', async ({page, context}) => {
   await page.goto('/#/about')
   await expect(page.getByText(/ready for offline use/)).toBeVisible()
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByText(/Reading the offline catalog/)).toBeVisible()
-  for (const file of ['profiles.csv', 'attributes.csv']) {
+  for (const file of ['profiles.csv', 'attributes.csv', 'evidence.csv']) {
     const download = page.waitForEvent('download')
     await page.locator('a[download="' + file + '"]').click()
     const path = await (await download).path()
@@ -159,7 +159,7 @@ for (const theme of ['dark', 'light']) {
   test('accessibility checks in ' + theme + ' mode', async ({page}) => {
     test.setTimeout(60_000)
     await page.addInitScript(theme => localStorage.setItem('anl-theme', theme), theme)
-    for (const route of ['profiles', 'attributes', 'profiles?detail=P041', 'compare/P001/P002', 'about']) {
+    for (const route of ['profiles', 'attributes', 'profiles?detail=P041', 'compare/P001/P002', 'evidence?topic=Threat+responses', 'evidence?view=map', 'about']) {
       await page.goto('/#/' + route)
       await expect(page.locator('h1')).toBeVisible()
       const result = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze()
@@ -186,11 +186,14 @@ test('a downloaded HTML copy is usable offline without any other files', async (
   await page.getByRole('searchbox').fill('P003')
   await expect(page.locator('article')).toHaveCount(1)
   await page.getByRole('button', {name: 'AuDHD', exact:true}).click()
-  await page.getByRole('dialog').getByText('Switching speed').click()
+  await page.getByRole('dialog').getByRole('button', { name: /^Switching speed / }).click()
   await expect(page.getByRole('dialog')).toContainText('repeat trials')
   await page.keyboard.press('Escape')
   await page.getByRole('navigation').getByText('Compare').click()
   await expect(page.locator('.comparison')).toHaveCount(2)
+  await page.getByRole('navigation').getByText('Evidence').click()
+  await page.getByRole('searchbox').fill('Barack')
+  await expect(page.locator('.study').first()).toContainText('Foraging efficiency')
   await page.getByRole('navigation').getByText('About').click()
   const download = page.waitForEvent('download')
   await page.getByText('Attributes CSV').click()
@@ -248,7 +251,7 @@ test('the visible profile action opens details, including from a copied link', a
   const other = await context.newPage()
   await other.goto(link)
   await expect(other.getByRole('dialog')).toContainText('Reading and spelling')
-  await other.getByRole('dialog').getByText('Verbal reasoning').click()
+  await other.getByRole('dialog').getByRole('button', { name: /^Verbal reasoning / }).click()
   await other.keyboard.press('Escape')
   await expect(other.getByRole('dialog')).toHaveCount(0)
   await expect(other.getByRole('searchbox')).toHaveValue('P004')

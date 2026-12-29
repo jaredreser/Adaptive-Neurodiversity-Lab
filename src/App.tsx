@@ -7,6 +7,7 @@ import { Detail } from './Detail'
 import { Compare, Tray, Picker } from './Compare'
 import mark from './mark.svg'
 import { LightMode } from './Artwork'
+import { Evidence } from './Evidence'
 import { About } from './About'
 
 function Header({ page, compareLink, choosePartner, light, switchTheme }: {
@@ -45,7 +46,7 @@ function Header({ page, compareLink, choosePartner, light, switchTheme }: {
 function Footer() {
   return <footer>
     <div className="wrap">
-      <p>Research questions and proposed tasks only. No individual assessment or diagnosis. <a href="#/about">About the lab</a></p>
+      <p>Findings describe specific groups and tasks. This site cannot assess or diagnose individuals. <a href="#/about">About the lab</a></p>
       <button className="text-link" onClick={() => {
         window.scrollTo(0, 0)
         document.querySelector<HTMLAnchorElement>('header a')?.focus()
@@ -106,6 +107,7 @@ export function App() {
     <main id="main" tabIndex={-1}>
       {page === 'about' ? <About/> :
         page === 'compare' ? <Compare pair={pair} /> :
+        page === 'evidence' ? <Evidence params={params}/> :
         <Catalog isProfiles={page === 'profiles'} params={params} selection={selection}/>}
     </main>
     <Footer/>

@@ -1,0 +1,71 @@
+import { BookOpen, Circle, CircleDot, Download, Minus, Diamond } from 'lucide-react'
+import evidenceUrl from '../data/evidence.csv?url'
+import type { Attribute, Profile } from './catalog'
+import { ExternalLink } from './Controls'
+import { coverageCsv, fitLabels, notesFor, studyHref, type Study } from './evidence'
+
+const symbols = { direct: CircleDot, related: Diamond, proposed: Circle, unreviewed: Minus }
+
+export function Match({ fit, label = true }: { fit: keyof typeof fitLabels, label?: boolean }) {
+  const Symbol = symbols[fit]
+  return <span className={'match ' + fit}><Symbol size={16} aria-hidden="true"/>
+    {label && fitLabels[fit]}</span>
+}
+
+function downloadMap() {
+  const url = URL.createObjectURL(new Blob([coverageCsv()], { type: 'text/csv;charset=utf-8' }))
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = 'evidence-map.csv'
+  document.body.append(anchor)
+  anchor.click()
+  anchor.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 30_000)
+}
+
+export function EvidenceDownloads() {
+  return <>
+    <a className="action" download="evidence.csv" href={evidenceUrl}><Download size={16}/>Evidence CSV</a>
+    <button type="button" className="action" onClick={downloadMap}><Download size={16}/>Full map CSV</button>
+  </>
+}
+
+export function Finding({ study }: { study: Study }) {
+  return <div className="finding">
+    <p>{study.finding}</p>
+    <p><strong>Limit</strong> {study.limitation}</p>
+  </div>
+}
+
+export function Reference({ study: s, compact }: { study: Study, compact?: boolean }) {
+  return <div className="reference">
+    <ExternalLink href={s.source_url}>{s.first_author} · {s.year}</ExternalLink>
+    <span>{s.design}</span>
+    {!compact && <cite>{s.title}</cite>}
+  </div>
+}
+
+export function StudyNotes({ entry, pair = false }: { entry: Profile | Attribute, pair?: boolean }) {
+  const isProfile = 'focus' in entry
+  const href = isProfile ? studyHref(entry) : studyHref(undefined, entry)
+  const notes = notesFor(entry)
+  if (!notes.length) return <section className="short-studies">
+    <h3>Study notes</h3>
+    <p>No study note for this {isProfile ? 'profile' : 'attribute'} yet. A gap in this collection leaves the question open.</p>
+  </section>
+  return <section className="short-studies">
+    <h3>{pair ? entry.name : 'Study notes'}</h3>
+    <a className="text-link" href={href}><BookOpen size={16}/>
+      {notes.length === 1 ? 'Read study note' : 'See all ' + notes.length + ' study notes'}</a>
+    {!pair && <p className="caution">A direct match covers the profile and measure. Related studies differ in their sample or task. Neither label rates the strength of the evidence.</p>}
+    {notes.slice(0, 2).map(s =>
+      <div key={s.id} className="short-study">
+        <div className="note-heading">
+          <h4>{isProfile ? s.attribute.name : s.profile.name}</h4>
+          <Match fit={s.fit}/>
+        </div>
+        <Finding study={s} />
+        <Reference study={s} compact/>
+      </div>)}
+  </section>
+}

@@ -1,0 +1,141 @@
+.evidence { padding-block: 50px 64px }
+.evidence .section-title { margin-bottom: 15px; align-items: end }
+.evidence h1 { font-size: clamp(36px, 4vw, 52px); margin-top: 12px }
+.library-intro, .map-intro { max-width: 800px; text-wrap: pretty }
+.evidence strong, .finding strong { color: var(--text); font-weight: 570 }
+.evidence-tabs { display: flex; align-items: center; gap: 30px; margin: 23px 0 21px; border-bottom: 1px solid var(--line) }
+.evidence-tabs a { display: flex; align-items: center; gap: 8px; height: 50px; color: var(--copy); font-weight: 530; border-bottom: 2px solid transparent }
+.evidence-tabs a[aria-current] { color: var(--primary); border-color: var(--primary) }
+.evidence-tabs a:hover { color: var(--text) }
+.topics, .topics button, .map-caption, .map-caption label, .map-key, .match, .study-footer h2, .reference {
+  display: flex; align-items: center; gap: 8px;
+}
+.topics { flex-wrap: wrap; margin: 18px 0; color: var(--muted); font-size: 14px }
+.topics span { margin-right: 5px }
+.topics button { color: var(--copy); border-radius: 18px; border: 1px solid var(--line); padding: 7px 13px }
+.topics button:hover { color: var(--text); border-color: var(--edge) }
+.topics [aria-pressed=true] { color: var(--primary); border-color: var(--primary); background: var(--mint-bg) }
+.study-tools { display: grid; grid-template-columns: minmax(290px, 2.1fr) 1fr 1fr minmax(167px, .85fr) }
+.study-tools .select, .map-tools .select { width: auto }
+.study-list { border-top: 1px solid var(--line) }
+.study { display: grid; grid-template-columns: 21% 1fr 23%; gap: 4%; padding-block: 28px; border-bottom: 1px solid var(--line) }
+.study > *, .reference { min-width: 0; overflow-wrap: anywhere }
+.match { font-size: 14px; font-weight: 500; line-height: 1.4; gap: 6px; color: var(--copy) }
+.match.direct { color: var(--primary) }
+.match.related { color: hsl(264 96% var(--tint)) }
+.match.related svg { fill: currentColor }
+.match.proposed { color: hsl(205 82% var(--tint)) }
+.match.unreviewed { color: var(--muted) }
+.study .note-heading h2 { display: grid; font-size: 21px; margin-top: 13px; gap: 6px }
+.study h2 button, .cell-context button { text-align: left; font-weight: 560; letter-spacing: -.02em }
+.study h2 button + button { color: var(--copy); font-weight: 470; font-size: 16px; line-height: 1.4 }
+.study h2 button:hover, .coverage button:hover, .cell-context button:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 3px }
+.finding p { color: var(--text); font-size: 16px; line-height: 1.55; text-wrap: pretty }
+.finding p + p { color: var(--copy); margin-top: 10px; font-size: 15px }
+.finding strong { font-size: 14px; margin-right: 5px }
+.reference { flex-wrap: wrap; align-self: start; gap: 5px 14px; color: var(--muted); font-size: 13px; line-height: 1.45 }
+.reference cite { font-size: 14px; margin-top: 3px; font-style: normal; color: var(--copy); width: 100% }
+.pair-details { margin: -4px 0 19px }
+.pair-details summary { color: var(--primary); cursor: pointer; font-size: 15px; font-weight: 500 }
+.cell-context { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; border-radius: 14px; background: var(--surface); padding: 20px; margin-bottom: 16px }
+.cell-context button { font-size: 18px; margin-bottom: 6px }
+.cell-context .caution { grid-column: 1 / -1; margin: 0 }
+.map-tools { display: grid; gap: 14px; grid-template-columns: 1fr 1fr 1.3fr }
+.map-key { margin: 20px 0 12px; flex-wrap: wrap; gap: 10px 24px }
+.map-caption { color: var(--copy); font-size: 14px; font-weight: 500; margin: 12px 0; justify-content: space-between; flex-wrap: wrap }
+.map-caption label { font-weight: 440; cursor: pointer; min-height: 32px }
+.map-caption input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; margin: 0 }
+.map-scroll {
+  position: relative; isolation: isolate;
+  border-radius: 14px; border: 1px solid var(--edge); overflow: auto; max-height: max(370px, 72svh);
+  scrollbar-width: thin; scrollbar-color: var(--edge) var(--panel); scroll-padding: 135px 8px 8px 216px;
+}
+.coverage { --row-label: 202px; --column-size: 125px; width: 100%; border-spacing: 0; table-layout: fixed; font-size: 14px; line-height: 1.32; background: var(--panel) }
+.coverage th, .coverage td { text-align: center; border-bottom: 1px solid var(--line); padding: 0; border-right: 1px solid var(--line) }
+.coverage th { position: sticky; font-weight: 510; overflow-wrap: anywhere; background: var(--surface); z-index: 1 }
+.coverage thead th { top: 0 }
+.coverage thead th:first-child { z-index: 2; padding-left: 16px; color: var(--muted) }
+.coverage th:first-child { text-align: left; width: var(--row-label); left: 0 }
+.coverage thead th:last-child, .coverage td:last-child { border-right: 0 }
+.coverage tr:last-child > * { border-bottom: 0 }
+.coverage th button { text-align: inherit; line-height: inherit; padding: 11px 9px; width: 100%; min-height: 48px }
+.coverage tbody button { padding-inline: 16px }
+.coverage .code { display: block; margin-bottom: 5px }
+.coverage tbody tr:hover { background: var(--hover) }
+.coverage .match { justify-content: center }
+.coverage td a { display: flex; gap: 5px; align-items: center; justify-content: center; min-height: 48px; color: var(--copy) }
+.coverage td a:hover { background: var(--mint-bg) }
+.coverage td a:focus-visible, .coverage button:focus-visible { outline-offset: -3px }
+.coverage td a svg { width: 20px; height: 20px }
+.coverage small { font-size: 13px }
+.study-footer { margin-top: 42px }
+.study-footer p { font-size: 15px; max-width: 800px; margin-top: 12px }
+.study-footer .downloads { margin-block: 16px }
+.study-footer svg { color: var(--primary) }
+
+/* Detail windows and side-by-side excerpts use the same wording as the library. */
+.short-studies { margin-top: 26px; min-width: 0 }
+.short-studies h3 { font-size: 19px; margin-bottom: 10px }
+.short-studies .text-link { gap: 6px }
+.short-study { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px }
+.short-study .note-heading { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 9px }
+.short-study h4 { font-size: 16px; font-weight: 590; margin: 0 }
+.short-study .reference { margin-top: 12px }
+.paired-studies { margin-top: 44px }
+.paired-studies > p { margin-top: 12px }
+.paired-studies > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px }
+.paired-studies .short-studies { background: var(--panel); border-radius: 14px; border: 1px solid var(--line); padding: 22px }
+.paired-studies .short-studies h3 { font-size: 22px; overflow-wrap: anywhere }
+.paired-studies .finding p { font-size: 15px }
+.short-study .finding p + p { font-size: 14px }
+
+@media (max-width: 1000px) {
+  .study-tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) }
+  .study-tools .search { grid-column: 1 / -1 }
+  html:has(.study-tools) { scroll-padding-top: 132px }
+  .study { grid-template-columns: 27% 1fr; gap: 14px 5% }
+  .study .note-heading { grid-row: 1 / 3 }
+  .study .reference { grid-column: 2 }
+  .map-tools { grid-template-columns: 1fr 1fr 1fr; gap: 10px }
+}
+@media (max-width: 755px) {
+  .evidence { padding-block: 34px }
+  .evidence .section-title { gap: 8px }
+  .evidence h1 { font-size: clamp(25px, 6.5vw, 36px); margin-top: 7px }
+  .evidence .section-title .action { padding-inline: 10px; font-size: 13px; min-height: 36px }
+  .library-intro, .map-intro { font-size: 15px }
+  .evidence-tabs { margin-block: 15px; gap: 23px; font-size: 15px }
+  .topics { gap: 7px; margin: 14px 0 }
+  .topics span { display: none }
+  .topics button { font-size: 13px; padding: 7px 10px }
+  .map-tools, .cell-context { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  .map-tools .search, .cell-context > div { grid-column: 1 / -1 }
+  .map-key { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+  .map-scroll { scroll-padding-left: 133px }
+  .coverage { --row-label: 124px; --column-size: clamp(98px, 28vw, 126px) }
+  .coverage tbody button { padding: 9px }
+  .coverage { font-size: 13px }
+  .coverage thead button { padding: 11px 6px; hyphens: auto }
+  .study h2 button + button { font-size: 15px }
+  .paired-studies > div { grid-template-columns: 1fr; gap: 0 }
+  .paired-studies .short-studies { padding: 17px }
+  .study-tools .select { padding-inline: 10px; gap: 6px }
+  .study-tools .select svg:first-child { display: none }
+}
+@media (max-width: 630px) {
+  .study { display: flex; flex-direction: column; gap: 14px; padding-block: 22px }
+  .study .note-heading h2 { margin-top: 8px; font-size: 22px; gap: 4px }
+  .study .reference { gap: 5px 10px }
+  .study .reference cite { font-size: 13px }
+  .study-tools { position: static; grid-template-columns: 1fr 1fr; gap: 8px }
+  .study-tools .select:last-child { grid-column: 1 / -1 }
+  .study-tools .select svg:first-child { display: block }
+  html:has(.study-tools) { scroll-padding-top: 0 }
+}
+@media (max-width: 400px) {
+  .evidence .section-title .action svg, .study-tools .select svg:first-child { display: none }
+  .topics { gap: 5px }
+  .topics button { padding-inline: 8px }
+  .evidence-tabs { font-size: 14px; gap: 17px }
+  .evidence-tabs a { gap: 5px }
+}

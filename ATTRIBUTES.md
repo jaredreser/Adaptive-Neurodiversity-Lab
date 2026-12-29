@@ -1,6 +1,6 @@
 # 72 attributes
 
-[Overview](README.md) · [50 profiles](PROFILES.md) · [CSV](data/attributes.csv)
+[Overview](README.md) · [50 profiles](PROFILES.md) · [Study notes](EVIDENCE.md) · [CSV](data/attributes.csv)
 
 A001–A048 preserve the original definitions and examples. A049–A072 add four domains. Higher means more of the named property. A high error count, longer delay or bigger performance cost can mean **less** of a skill. Specify the scoring direction before collecting data.
 

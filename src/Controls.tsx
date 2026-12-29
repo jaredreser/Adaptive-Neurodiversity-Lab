@@ -34,12 +34,13 @@ export function SearchBox({ value, set, placeholder, shortcut = false }: {
   )
 }
 
-export function Select({ value, set, options, label, icon: Icon }: {
+export function Select({ value, set, options, label, icon: Icon, required = false }: {
   value: string
   set: (value: string) => void
   options: string[]
   label: string
   icon: LucideIcon
+  required?: boolean
 }) {
   return (
     <label className={'select field' + (value ? ' active' : '')}>
@@ -47,7 +48,7 @@ export function Select({ value, set, options, label, icon: Icon }: {
       <span>{value || label}</span>
       <ChevronDown size={16} />
       <select aria-label={label} value={value} onChange={e => set(e.target.value)}>
-        <option value="">{label}</option>
+        {!required && <option value="">{label}</option>}
         {options.map(item => <option key={item}>{item}</option>)}
       </select>
     </label>

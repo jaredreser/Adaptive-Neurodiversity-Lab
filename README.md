@@ -1,5 +1,7 @@
 # Adaptive Neurodiversity Lab
 
+**[Open the public site](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/)** · [Study notes](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence) · [Evidence map](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?view=map)
+
 **50 profiles · 72 attributes · 12 domains**
 
 A research companion to Jared Reser’s [Adaptive Neurodiversity](https://adaptiveneurodiversity.com/). The central question is when a trait helps, what it costs and how the answer changes across environments.
@@ -10,7 +12,11 @@ A research companion to Jared Reser’s [Adaptive Neurodiversity](https://adapti
 
 Search **Profiles** by name, ID, research question or proposed attribute. Filter by group and profile type. In **Attributes**, browse the 12 domains, open a task and follow its links back to relevant profile questions. Press `/` to focus search and `Esc` to close a detail view.
 
-Select **Compare** on two profiles, or open the Compare tab for Autism and ADHD. Select a name to change it. The table shows which measures the questions propose. Unlisted measures have no implied value. Use **Copy link** to return to a pair and **Print** for a handout. **About** includes research examples, scope limits and downloads of both CSVs.
+Select **Compare** on two profiles, or open the Compare tab for Autism and ADHD. Select a name to change it. The table shows which measures the questions propose. Unlisted measures have no implied value. Use **Copy link** to return to a pair and **Print** for a handout. The handout keeps research proposals and study excerpts on separate pages.
+
+**Evidence** connects each study note with a profile, an attribute, a published source and a limit on interpretation. Search by author, ID or term. Compare [two foraging tasks](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?profile=P002&attribute=A051) or follow the [threat response](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?topic=Threat+responses) and [Iterative Updating](https://adaptive-neurodiversity-lab.scalykiwi8.chatgpt.site/#/evidence?topic=Iterative+Updating) topics across profiles. See the [readable index](EVIDENCE.md) on GitHub.
+
+The **Evidence map** displays one domain or topic at a time. The four symbols distinguish direct matches, related studies, proposals without notes and gaps. The number beside a symbol counts notes. Use **Full map CSV** to export all 3,600 combinations with separate proposal and study fields. **About** includes task ideas, scope limits and all data downloads.
 
 ### Run locally
 
@@ -30,7 +36,9 @@ npm run dev
 
 For tests, install Chromium once with `npx playwright install chromium`, or point `CHROMIUM_PATH` at an existing executable. The test server uses port 4173 on the loopback interface.
 
-The React and TypeScript app reads the two CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
+The React and TypeScript app reads all three CSVs at build time. After editing the catalog, regenerate the Markdown views and rebuild the site. Host the contents of `dist/` together at a root or subdirectory on a static HTTPS host. Routes such as `#/compare/P020/P041` need no server rewrites. On HTTPS or localhost, open **About** and check for the offline-ready message before disconnecting. Offline availability depends on browser storage. External reading links still require internet access.
+
+The sharing preview uses the public URL in `index.html`. If the site moves, change `og:image` there. Run `node tools/share-image.mjs` to render a new card after changing the artwork or catalog totals. This optional command uses the same Chromium installation as the tests.
 
 Search terms, filters and IDs can appear in the URL fragment of a copied link. The app uses local storage for the theme. It has no analytics, login or ratings service.
 
@@ -38,7 +46,7 @@ Search terms, filters and IDs can appear in the URL fragment of a copied link. T
 
 Imagine scanning a trail for snakes. One observer calls out at nearly every curved stick. Another waits for movement. Count the snakes each observer spots and the sticks each mistakes for a snake. Now change how often snakes appear and how costly it is to miss one.
 
-The catalog lets us separate **how often someone checks** (A012), **how well they distinguish snakes from sticks** (A049) and **how readily they raise an alarm** (A053). Each can change independently. The example makes no predictions about a particular diagnosis.
+The catalog lets us separate **how often someone checks** (A012), **how strongly possible threats draw attention** (A038), **how well they distinguish snakes from sticks** (A049) and **how readily they raise an alarm** (A053). Each can change independently. The example makes no predictions about a particular diagnosis.
 
 ## 50 profiles
 
@@ -79,7 +87,7 @@ Each domain contains six attributes. Select a domain for definitions and example
 
 ## Working with the data
 
-The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. The site uses the catalog only. Ratings and the earlier interactive prototype remain separate. These prompts for research cannot diagnose anyone or estimate an individual’s abilities.
+The two UTF-8 tables [profiles.csv](data/profiles.csv) and [attributes.csv](data/attributes.csv) define 3,600 possible pairings. The separate [evidence.csv](data/evidence.csv) table connects these IDs to published findings. The [project brief](PROJECT_CONTEXT.md#study-notes) documents the selection process and limitations. Earlier ratings and the original application remain separate. The catalog cannot diagnose anyone or estimate an individual’s abilities.
 
 The first 23 profile IDs and 48 attribute IDs match the earlier draft. Additional entries have `origin=added`. Profile questions link to attributes through the space-separated IDs in `focus_attributes`.
 

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import './style.css'
 import './details.css'
+import './evidence.css'
 import './print.css'
 
 createRoot(document.getElementById('root')!).render(<App/>)

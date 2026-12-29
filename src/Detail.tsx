@@ -1,3 +1,4 @@
+import { StudyNotes } from './StudyNotes'
 import { ArrowLeft, ChevronRight, CircleHelp, FlaskConical, Layers, X } from 'lucide-react'
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { accent, profileIndex, Signature } from './Artwork'
@@ -53,6 +54,7 @@ function ProfileInfo({ p, selection }: { p: Profile, selection: Selection }) {
           <ChevronRight size={18}/>
         </button>)}
       </div>
+      <StudyNotes entry={p}/>
       <h3>Background reading</h3>
       <ExternalLink href={p.background_url}>{sourceName(p)}</ExternalLink>
       <p className="caution">The source provides context. The proposed measures carry no ratings and cannot predict an individual’s abilities.</p>
@@ -89,6 +91,7 @@ function AttributeInfo({ a }: { a: Attribute }) {
           <ChevronRight size={18}/>
         </button>)}
       </div> : <p>No profile currently lists this attribute as a focus.</p>}
+      <StudyNotes entry={a}/>
       <p className="caution">This task is a research proposal. Individual assessment would require a validated instrument, appropriate accommodations and a reference population.</p>
     </div>
     <div className="modal-footer">

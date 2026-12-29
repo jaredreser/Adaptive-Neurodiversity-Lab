@@ -29,7 +29,7 @@ function Hero({ isProfiles }: { isProfiles: boolean }) {
         <div className="eyebrow"><AudioLines size={19} />Research catalog</div>
         <h1 className={isProfiles ? '' : 'attribute-title'}>{isProfiles ? 'Profile explorer' : 'Attribute explorer'}</h1>
         <p>{isProfiles
-          ? 'Explore cognitive and behavioral profiles, their research questions, and the attributes that connect them.'
+          ? 'Explore cognitive and behavioral profiles, the questions they raise and what studies have found.'
           : 'Explore what each attribute measures and how researchers could investigate it in a specific task.'}</p>
         <div className="stats">
           <a href="#/profiles"><Users /> <b>{profiles.length}</b> Profiles</a>

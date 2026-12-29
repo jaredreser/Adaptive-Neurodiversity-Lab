@@ -6,7 +6,7 @@
 
 How can a cognitive or behavioral tendency help in one situation and impose a cost in another? The project pairs the side-by-side format of a comic book comparison panel with hypotheses from [Adaptive Neurodiversity, tables 1.3 and 1.4](https://adaptiveneurodiversity.com/evolutionary-medicine-and-mental-disorder/). A useful comparison names the task, the relevant environment, the time horizon, who benefits and who bears a cost. A present-day performance difference alone cannot establish ancestral selection.
 
-This version fixes the catalog for the first 50 × 72 prototype. Each profile has a scope, an exploratory question and background reading. Each attribute has a definition and a task sketch. The profile questions and tasks are design proposals. The citations provide context and do not validate a numerical rating or imply that a source tested the proposed task.
+This version fixes the catalog for the first 50 × 72 prototype. Each profile has a scope, an exploratory question and background reading. Each attribute has a definition and a task sketch. The profile questions and tasks are design proposals. The profile background citations provide context and do not validate a numerical rating or imply that a source tested the proposed task.
 
 ## Decisions behind the catalog
 
@@ -37,7 +37,7 @@ The separate earlier draft has 1,104 profile–attribute records. To check a loc
 python tools/catalog.py --original /path/to/Neurodiversity_Ratings.csv
 ```
 
-The check reads the local file without copying it. It matches names to IDs and checks all 1,104 unique pairs, original attribute definitions, tasks, evidence counts and handling of missing values. The public catalog does not contain those judgments. Without a supplied ratings file, display definitions and research questions only.
+The check reads the local file without copying it. It matches names to IDs and checks all 1,104 unique pairs, original attribute definitions, tasks, evidence counts and handling of missing values. The public catalog does not contain those judgments. Leave ratings out unless the owner requests an import. The separate literature notes below can inform research without generating ratings.
 
 | Earlier code | Count | Interpretation for any later import |
 |---|---:|---|
@@ -49,8 +49,31 @@ The check reads the local file without copying it. It matches names to IDs and c
 
 The illustrative 1–10 scale is ordinal. Five was a chosen reference. Higher means more of the attribute. Preserve reasons and source links alongside any imported values. Never substitute a midpoint for an unknown or copy a composite rating to a related facet. Show evidence coverage beside any comparison. Vary the evidence filter and report when the conclusion changes. Avoid a single total score.
 
+## Study notes
+
+[Read the evidence index](EVIDENCE.md) · [Download the notes](data/evidence.csv)
+
+The first literature pass in December 2026 sought papers relevant to the 50 profiles and their proposed measures. Searches also followed the questions about foraging, social threat and memory updating. The collection draws on publication records, abstracts and selected full texts. It includes reviews, group comparisons and associations with continuous trait scores. It is a selective reading list. The searches were not exhaustive, studies were not independently graded for bias, and notes should be checked against the articles before use in research. A study count gives no estimate of consensus or certainty.
+
+Each note in `data/evidence.csv` joins one profile and one attribute to one paper. More than one paper can address a pairing, and one study can address several pairings. Paper counts deduplicate the canonical source URL. A review may include a study cited elsewhere in the catalog. Multiple papers can also report on one cohort.
+
+| Field | Meaning |
+|---|---|
+| `id` | Stable note ID. E002-01 is the first note assigned to P002. Append new IDs without renumbering. |
+| `profile_id`, `attribute_id` | Catalog IDs. The pairing need not be in the profile’s proposed measures. |
+| `fit` | `direct` when both population and measure closely fit. `related` when the study concerns an adjacent population, task, state or outcome. |
+| `design` | Design most relevant to interpreting the result. A group comparison during an experiment does not establish that a diagnosis caused the difference. |
+| `finding`, `limitation` | What the authors observed in that setting and what remains open. Retain null findings, mixed directions, and discrepancies between measures. |
+| `first_author`, `year`, `title`, `source_url` | First author’s surname, publication year, paper title and a link to the publication record or article. Use one consistent URL per source. Publication years can differ between online and issue dates. |
+
+A direct match can still involve a small sample or a self-report. A related study can be a large meta-analysis. Fit is independent of evidence quality and effect direction. A direct match need not implement the example task exactly. For example, the definition of A008 concerns frequency of absorption, so a frequency questionnaire is relevant even when objective task performance is unknown. The online foraging study used a screening threshold rather than a clinical assessment, so its ADHD link is marked related.
+
+The map uses `direct` if any direct note exists. Otherwise it shows `related` if there is a study, `proposed` if only the question links the pair, and `unreviewed` for an empty cell. The downloadable map preserves the independent `proposed` flag and all `evidence_ids`. Empty cells make no assertion about the literature. No status maps to the original draft’s codes or to a numerical value. Do not cluster profiles using the presence of notes. That would largely reflect editorial choices and research coverage.
+
+Before adding a note, identify the comparison population, task, outcome and result in the paper. Check how recruitment, medication, support, phase, age, selection variables and measurement overlap affect interpretation. Record conflicting findings separately and identify null results explicitly. Run `python tools/catalog.py --write` and `python tools/catalog.py`. The validator checks joins, IDs, source formats and citation consistency. Scientific interpretation still requires reading the source.
+
 ## Catalog website
 
-The [website](README.md#interactive-site) reads the two CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
+The [website](README.md#interactive-site) reads the three CSVs with Papa Parse and uses the original IDs in links. Compare shows the union of the two questions’ `focus_attributes`. A shared attribute means both questions propose investigating that measure. An unlisted attribute means the question does not name that measure. Neither status represents an observation, an ability or a rating. The abstract drawings and accent colors are decorative.
 
 Autism and ADHD illustrate a shared proposed measure, hyperfocus. Users can substitute any two distinct profiles. The About examples connect the trail scenario, Iterative Updating and evidence thresholds to task definitions. The site includes no ratings, estimates or rankings. Environmental simulations, team models and clustering remain proposals.

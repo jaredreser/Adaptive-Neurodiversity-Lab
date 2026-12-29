@@ -42,3 +42,21 @@
   .measures .caution { font-size: 8pt }
   .card { break-inside: avoid; padding-bottom: 10pt }
 }
+@media print {
+  .paired-studies { break-before: page; margin-top: 0 }
+  .paired-studies > div { display: block }
+  .paired-studies .short-studies { border: 0; margin-top: 12pt; padding: 0 }
+  .paired-studies .short-studies > a, .reference svg, .evidence-tabs, .topics, .map-tools, .downloads { display: none }
+  .short-study { break-inside: avoid; margin-top: 6pt; padding-top: 6pt }
+  .short-study .finding p, .short-study h4, .short-study .match, .short-study .finding strong { font-size: 9pt }
+  .paired-studies .short-studies h3 { font-size: 13pt; break-after: avoid }
+  .short-study .finding p + p, .short-study .reference, .short-study .note-heading { margin-block: 3pt }
+  .reference a { display: block; font-size: 8pt }
+  .reference a::after { content: ' · ' attr(href); color: var(--muted); word-break: break-all }
+  .study { display: block; break-inside: avoid }
+  .map-scroll { overflow: visible; max-height: none; border: 0 }
+  .coverage { min-width: 0 !important; font-size: 8pt }
+  .coverage th { position: static }
+  .coverage th:first-child { width: 95pt }
+  .coverage td a, .coverage th button { min-height: 22pt; padding: 2pt }
+}

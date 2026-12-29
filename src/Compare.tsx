@@ -1,3 +1,4 @@
+import { StudyNotes } from './StudyNotes'
 import { useState } from 'react'
 import { ArrowLeftRight, ArrowRight, Check, ChevronDown, ChevronRight, CircleHelp, Columns2, Plus, Printer, X } from 'lucide-react'
 import { accent, profileIndex, Signature } from './Artwork'
@@ -84,7 +85,7 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
         <CopyLink/>
       </div>
     </div>
-    <p>Choose any two profiles to compare their research questions and proposed measures. No ratings are assigned.</p>
+    <p>Compare research questions, proposed measures and selected study findings. No ratings are assigned.</p>
     <div className="pair">
       <ComparisonCard key={a.id} profile={a} change={() => setChanging(a)}/>
       <ComparisonCard key={b.id} profile={b} change={() => setChanging(b)}/>
@@ -114,6 +115,11 @@ export function Compare({ pair }: { pair: [Profile, Profile] }) {
         </tbody>
       </table>
       <p className="caution"><span className="screen-only">Select an attribute for its definition and example task. </span>Background sources provide context for the profiles. They do not establish comparative results.</p>
+    </section>
+    <section className="paired-studies">
+      <h2>Study notes</h2>
+      <p>These papers may use different tasks or populations. Reading them side by side cannot establish a difference between the two profiles. Direct matches cover the profile and measure. Related studies differ in sample or task.</p>
+      <div>{pair.map(p => <StudyNotes key={p.id} entry={p} pair/>)}</div>
     </section>
     {changing !== null && <Picker except={changing === a ? b : a} close={() => setChanging(null)}
       choose={p => {

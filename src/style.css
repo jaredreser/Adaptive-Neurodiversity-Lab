@@ -286,9 +286,9 @@ footer button { flex-shrink: 0 }
   .list .card-bottom { justify-content: flex-end }
   .list .task { display: none }
 }
-@media (max-width: 710px) {
+@media (max-width: 755px) {
   .navbar { flex-wrap: wrap; height: auto; padding-top: 12px; row-gap: 4px }
-  nav { order: 1; width: 100%; justify-content: space-between; height: 46px }
+  nav { gap: 8px; order: 1; width: 100%; justify-content: space-between; height: 46px }
   .brand { max-width: none; font-size: clamp(14px,4vw,17px); gap: 7px }
   .brand img { width: 33px }
   .github { padding-inline: 12px 2px }
@@ -368,8 +368,8 @@ footer button { flex-shrink: 0 }
   .stats svg { display: none }
   .brand { max-width: 190px }
   .hero-art { right: -16% }
-  nav { gap: 12px }
-  nav a { font-size: 13px }
+  nav { gap: 5px }
+  nav a { font-size: clamp(11.5px, 3.85vw, 13px) }
   .card { padding-inline: 16px }
   .list .identity { grid-template-columns: 1fr }
   .list .code { display: none }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, ChevronDown, Download, FlaskConical, WifiOff } from 'lucide-react'
 import profilesUrl from '../data/profiles.csv?url'
 import attributesUrl from '../data/attributes.csv?url'
+import { EvidenceDownloads } from './StudyNotes'
 import { findAttribute, repository } from './catalog'
 import { ExternalLink } from './Controls'
 import { openDetail } from './navigation'
@@ -54,7 +55,7 @@ function Access() {
     {ready && (online ? <CheckCircle2 size={17}/> : <WifiOff size={17}/>)}
     {ready
       ? (online ? 'Catalog ready for offline use.' : 'Reading the offline catalog.') + ' External references require internet access.'
-      : 'Download the two CSV files to keep a local copy of the catalog.'}
+      : 'Download the CSV files to keep a local copy of the catalog.'}
   </p>
 }
 
@@ -81,15 +82,17 @@ export function About() {
     <section>
       <h2>How to read the catalog</h2>
       <p><strong>Profiles can overlap.</strong> The seven groups include conditions, traits, states and research scenarios. A person may fit several descriptions or move between states. The drawings are decorative.</p>
-      <p><strong>Attributes describe what to measure.</strong> Each has a definition and an example task. The suggested links in Compare indicate what a research question asks about. Unlisted links are unknown.</p>
-      <p><strong>No scores or rankings.</strong> The catalog contains no measured results. References provide background and may address different populations or tasks. These materials cannot diagnose anyone or estimate an individual’s abilities.</p>
+      <p><strong>Attributes describe what to measure.</strong> Each has a definition and an example task. The suggested links in Compare indicate what a research question asks about. An unlisted measure falls outside that question.</p>
+      <p><strong>Study notes summarize selected papers.</strong> In the <a className="text-link" href="#/evidence">evidence library</a>, a direct match covers the profile and the attribute. A related study uses a different population, measure or setting. Both can report a difference, mixed results or no clear difference. These labels describe how closely a study fits the question.</p>
+      <p><strong>No scores or rankings.</strong> This collection is selective. It cannot establish scientific consensus, diagnose anyone or estimate an individual’s abilities. Several notes can come from the same paper, and reviews can cover some of the same participants as individual studies.</p>
     </section>
     <section>
       <h2>Data and sources</h2>
-      <p>The catalog uses two tables connected by stable IDs. The browser handles searches and comparisons locally. When you share a link, it can include filters, search terms and profile IDs.</p>
+      <p>Stable IDs connect profiles, attributes and study notes. The complete map lists every pairing, including those with no study note. The browser handles searches and comparisons locally. When you share a link, it can include filters, search terms and profile IDs.</p>
       <div className="downloads">
         <a className="action" download="profiles.csv" href={profilesUrl}><Download size={16}/>Profiles CSV</a>
         <a className="action" download="attributes.csv" href={attributesUrl}><Download size={16}/>Attributes CSV</a>
+        <EvidenceDownloads/>
       </div>
       <Access/>
       <div className="resources">

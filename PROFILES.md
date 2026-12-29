@@ -1,6 +1,6 @@
 # 50 profiles
 
-[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [CSV](data/profiles.csv)
+[Overview](README.md) · [72 attributes](ATTRIBUTES.md) · [Study notes](EVIDENCE.md) · [CSV](data/profiles.csv)
 
 Select a group to explore a comparison. Each question is a proposal for investigation. Background links introduce the topic and may cover a narrower population. The linked attributes are starting points for a test. They carry no implied score.
 

@@ -27,7 +27,7 @@ export interface Profile extends ProfileRow {
   focus: Attribute[]
 }
 
-function read<T extends Entry>(source: string) {
+export function read<T extends { id: string }>(source: string) {
   const { data, errors } = Papa.parse<T>(source, { header: true, skipEmptyLines: true })
   if (errors.length) throw new Error(errors[0].message)
   return data.sort((a, b) => a.id.localeCompare(b.id))
@@ -49,7 +49,9 @@ export const groups = [...new Set(profiles.map(p => p.group))]
 export const kinds = [...new Set(profiles.map(p => p.kind))].sort()
 export const repository = 'https://github.com/jaredreser/Adaptive-Neurodiversity-Lab'
 
-const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+export function normalize(s: string) {
+  return s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+}
 
 // Search each term across fields, including the proposed measures on each profile.
 export function matches(entry: Profile | Attribute, query: string) {
